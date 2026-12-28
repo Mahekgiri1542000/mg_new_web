@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { savePalettes, saveTheme, undoTheme } from "@/app/admin/actions";
 import { Art } from "@/components/site/A";
-import { DEFAULT_THEME, FONTS, MONOS, PALETTES, contrast, themeProblem, themeVars, type Palette, type Theme } from "@/lib/theme";
+import { DEFAULT_THEME, FONTS, LABELS, MONOS, PALETTES, contrast, themeProblem, themeVars, type Palette, type Theme } from "@/lib/theme";
 import { Note, Sure, useAct } from "./ui";
 
 const same = (a: Palette | Theme, b: Palette | Theme) => a.ink === b.ink && a.paper === b.paper && a.accent === b.accent;
@@ -29,6 +29,6 @@ export function Design({ theme, saved, canUndo }: { theme: Theme; saved: Palette
       <div className="acts" style={{ marginTop: 16 }}><input className="in" aria-label="Name for this combination" placeholder="Name this combination" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} /><button type="button" className="ab1" disabled={busy || !!bad || !name.trim()} onClick={() => { keep([...mine, { name: name.trim(), ink: t.ink, paper: t.paper, accent: t.accent }]); setName(""); }}>Save combination</button></div></section>
       <section className="card"><h2 className="h3">Shape and motion</h2>{([["corners", "Corners", [["square", "Square"], ["soft", "Soft"], ["round", "Round"]]], ["motion", "Animation", [["full", "On"], ["calm", "Off"]]], ["mode", "First visit opens in", [["dark", "Dark"], ["light", "Light"], ["auto", "Visitor's device setting"]]]] as const).map(([k, label, o]) => <div key={k} className="seg" role="group" aria-label={label}><span className="lb">{label}</span><div>{o.map(([v, n]) => <button key={v} type="button" aria-pressed={t[k] === v} onClick={() => change({ [k]: v })}>{n}</button>)}</div></div>)}</section></div>
       <section className="card stick"><h2 className="h3">Preview</h2><Sample t={t} mode="dark" /><Sample t={t} mode="light" /></section></div>
-    <section className="card"><h2 className="h3">Fonts</h2><p className="hint">Fonts load from your own website, so nothing is shared with Google when people visit.</p><Pick label="Headings" value={t.head} list={FONTS} set={(head) => change({ head })} sample="Let's ship" /><Pick label="Text" value={t.body} list={FONTS} set={(body) => change({ body })} sample="Readable" /><Pick label="Menu and code" value={t.mono} list={MONOS} set={(mono) => change({ mono })} sample="./services" /></section>
+    <section className="card"><h2 className="h3">Fonts</h2><p className="hint">Fonts load from your own website, so nothing is shared with Google when people visit.</p><Pick label="Headings" value={t.head} list={FONTS} set={(head) => change({ head })} sample="Let's ship" /><Pick label="Text" value={t.body} list={FONTS} set={(body) => change({ body })} sample="Readable" /><Pick label="Menu and small labels" value={t.label} list={LABELS} set={(label) => change({ label })} sample="./services" /><Pick label="Code" value={t.mono} list={MONOS} set={(mono) => change({ mono })} sample="git push" /></section>
     <Sure label="Back to the original design" ask="Click again to reset the design" busy={busy} onYes={() => apply(DEFAULT_THEME)} /></>;
 }

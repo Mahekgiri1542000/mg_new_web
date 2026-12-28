@@ -1,7 +1,7 @@
 /** The whole look of the site comes from three colours, three fonts and a few switches. */
-export type Theme = { ink: string; paper: string; accent: string; body: string; head: string; mono: string; corners: "square" | "soft" | "round"; motion: "full" | "calm"; mode: "dark" | "light" | "auto" };
+export type Theme = { ink: string; paper: string; accent: string; body: string; head: string; label: string; mono: string; corners: "square" | "soft" | "round"; motion: "full" | "calm"; mode: "dark" | "light" | "auto" };
 export type Palette = { name: string; ink: string; paper: string; accent: string };
-export const DEFAULT_THEME: Theme = { ink: "#000000", paper: "#FFFFFF", accent: "#F96300", body: "archivo", head: "archivo", mono: "jetbrains", corners: "square", motion: "full", mode: "dark" };
+export const DEFAULT_THEME: Theme = { ink: "#000000", paper: "#FFFFFF", accent: "#F96300", body: "inter", head: "jakarta", label: "same", mono: "jetbrains", corners: "square", motion: "full", mode: "dark" };
 
 export const PALETTES: Palette[] = [
   { name: "Black and orange", ink: "#000000", paper: "#FFFFFF", accent: "#F96300" },
@@ -19,8 +19,9 @@ export const PALETTES: Palette[] = [
 ];
 /** Every font is served from this site. Only the chosen ones are downloaded by visitors. */
 export const FONTS: { id: string; name: string; note: string; css: string }[] = [
-  { id: "archivo", name: "Archivo", note: "The original. Wide and bold.", css: "var(--n-archivo)" },
-  { id: "inter", name: "Inter", note: "Neutral and very readable.", css: "var(--n-inter)" },
+  { id: "jakarta", name: "Plus Jakarta Sans", note: "From the design. Best for headings.", css: "var(--n-jakarta)" },
+  { id: "inter", name: "Inter", note: "From the design. Very readable.", css: "var(--n-inter)" },
+  { id: "archivo", name: "Archivo", note: "Wide and bold.", css: "var(--n-archivo)" },
   { id: "manrope", name: "Manrope", note: "Modern and friendly.", css: "var(--n-manrope)" },
   { id: "grotesk", name: "Space Grotesk", note: "Technical, with character.", css: "var(--n-grotesk)" },
   { id: "bricolage", name: "Bricolage Grotesque", note: "Expressive headings.", css: "var(--n-bricolage)" },
@@ -34,8 +35,11 @@ export const MONOS = [
   { id: "jetbrains", name: "JetBrains Mono", css: "var(--n-jetbrains)" },
   { id: "plexmono", name: "IBM Plex Mono", css: "var(--n-plexmono)" },
   { id: "spacemono", name: "Space Mono", css: "var(--n-spacemono)" },
-  { id: "same", name: "Same as text", css: "" },
 ];
+/** Menus and small labels. */
+export const LABELS = [{ id: "same", name: "Same as text", css: "" }, ...MONOS];
+/** Wide fonts get a slightly smaller hero so the longest line still fits. */
+const HERO: Record<string, number> = { archivo: 0.97, sora: 0.96 };
 
 const HEX = /^#[0-9a-f]{6}$/i;
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -49,7 +53,7 @@ const hue = (h: string) => { const [r, g, b] = rgb(h).map((v) => v / 255), mx = 
 
 export function cleanTheme(v: any): Theme {
   const pick = <T extends string>(x: unknown, ok: readonly string[], or: T) => (ok.includes(x as string) ? (x as T) : or), D = DEFAULT_THEME, col = (x: unknown, or: string) => (HEX.test(String(x)) ? String(x).toUpperCase() : or), F = FONTS.map((f) => f.id);
-  return { ink: col(v?.ink, D.ink), paper: col(v?.paper, D.paper), accent: col(v?.accent, D.accent), body: pick(v?.body, F, D.body), head: pick(v?.head, F, D.head), mono: pick(v?.mono, MONOS.map((m) => m.id), D.mono), corners: pick(v?.corners, ["square", "soft", "round"], D.corners), motion: pick(v?.motion, ["full", "calm"], D.motion), mode: pick(v?.mode, ["dark", "light", "auto"], D.mode) };
+  return { ink: col(v?.ink, D.ink), paper: col(v?.paper, D.paper), accent: col(v?.accent, D.accent), body: pick(v?.body, F, D.body), head: pick(v?.head, F, D.head), label: pick(v?.label, LABELS.map((m) => m.id), D.label), mono: pick(v?.mono, MONOS.map((m) => m.id), D.mono), corners: pick(v?.corners, ["square", "soft", "round"], D.corners), motion: pick(v?.motion, ["full", "calm"], D.motion), mode: pick(v?.mode, ["dark", "light", "auto"], D.mode) };
 }
 /** Returns a problem to show, or an empty string. */
 export function themeProblem(t: Theme) {
@@ -66,7 +70,7 @@ export function themeVars(t: Theme): { shared: Vars; dark: Vars; light: Vars } {
   const hk = original ? "#FF7A1F" : readable(accent, ink, paper, 5), hw = original ? "#BF4600" : readable(accent, paper, ink, 4.8), h = hue(accent);
   const f = (id: string) => FONTS.find((x) => x.id === id)!.css, sans = f(t.body);
   return {
-    shared: { "--ink": ink, "--paper": paper, "--hv": accent, "--hk": hk, "--hw": hw, "--on": on, "--on2": on2, "--turn": `${h === null ? 0 : Math.round(h - 24)}deg`, "--rad": { square: "0px", soft: "10px", round: "999px" }[t.corners], "--rad2": { square: "0px", soft: "10px", round: "20px" }[t.corners], "--f-sans": sans, "--f-head": f(t.head), "--f-mono": MONOS.find((x) => x.id === t.mono)!.css || sans },
+    shared: { "--ink": ink, "--paper": paper, "--hv": accent, "--hk": hk, "--hw": hw, "--on": on, "--on2": on2, "--turn": `${h === null ? 0 : Math.round(h - 24)}deg`, "--rad": { square: "0px", soft: "10px", round: "999px" }[t.corners], "--rad2": { square: "0px", soft: "10px", round: "20px" }[t.corners], "--f-sans": sans, "--f-head": f(t.head), "--f-mono": MONOS.find((x) => x.id === t.mono)!.css, "--f-label": LABELS.find((x) => x.id === t.label)!.css || sans, "--str": t.head === "archivo" ? "108%" : "100%", "--hs": String(HERO[t.head] ?? 1) },
     dark: { "--bg": ink, "--fg": paper, "--mut": mix(paper, ink, 0.741), "--line": mix(paper, ink, 0.29), "--ht": hk, "--ob": accent, "--ot": on, "--fb": accent, "--ft": contrast(accent, paper) >= 3 ? paper : on, "--sb": ink, "--st": hk },
     light: { "--bg": paper, "--fg": ink, "--mut": mix(ink, paper, 0.73), "--line": mix(ink, paper, 0.267), "--ht": hw, "--ob": ink, "--ot": hk, "--fb": accent, "--ft": contrast(accent, ink) >= 3 ? ink : on, "--sb": accent, "--st": on },
   };

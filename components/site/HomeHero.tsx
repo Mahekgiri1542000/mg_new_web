@@ -58,9 +58,9 @@ export function HomeHero(p: P) {
   return (
     <section>
       <div className="toy">
-        <Lens>
+        <div className="hero">
           <h1>{p.before} <br className="brk" /><span className="wd" style={{ width: width ? width + 1 : undefined }}><span className="roll" ref={roll} aria-hidden="true" style={{ transform: `translateY(${-1.44 * idx}em)` }}>{words.map((w) => <span key={w}><span style={{ display: "inline-block", margin: 0, padding: "0 .1em", whiteSpace: "nowrap" }}>{w}</span></span>)}</span><span className="vh">{words.join(", ")}</span></span> <br />{p.line2} <br className="brk" />{p.line3}</h1>
-        </Lens>
+        </div>
         <div className="intro"><div><p>{p.intro}</p>{p.note && <p className="mut" style={{ fontSize: 18, marginTop: 14, maxWidth: "none" }}>{p.note}</p>}</div>
           <div className="cta">{p.buttons.map((b, i) => <A key={b.label} href={b.href} className={i ? "o b ln" : "f b"}>{b.label}</A>)}</div></div>
         <div className="bx" ref={box}>
@@ -71,13 +71,5 @@ export function HomeHero(p: P) {
         <button type="button" className="pz o" aria-label={auto ? "Pause" : "Play"} onClick={() => setAuto(!auto)}><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" aria-hidden="true"><path d={auto ? "M6 4v12M14 4v12" : "M6 4l9 6-9 6z"} /></svg></button>
       </div>
     </section>
-  );
-}
-
-export function Lens({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="hero" onMouseMove={(e) => { if (reduced()) return; const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3)); el.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3)); }}>
-      {children}<span className="lens" aria-hidden="true" />
-    </div>
   );
 }

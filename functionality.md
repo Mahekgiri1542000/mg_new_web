@@ -14,6 +14,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Locations | Country, city and local service pages, each listing every service |
 | Every service, anywhere | Pick a country to see all services, local time and shared hours |
 | Footer clock | Live time in Rajkot, working status and the visitor's own time |
+| Footer animation | A moving line of website parts in the chosen colours. Pauses under the mouse, stays still for visitors who prefer less motion, and can be switched off in Settings |
 | Sitemap page | Every published page in one list, updated automatically |
 | Blog | Search, featured guide, topic filters and a "show more" button |
 | Blog topics | A page for each topic with a reading order and quick answers |

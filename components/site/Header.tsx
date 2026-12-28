@@ -68,7 +68,7 @@ export function Header(p: Props) {
       {mega === "services" && (
         <div className="mg dk"><div className="mgs">
           {p.services.map((s) => <A key={s.path} href={s.path} className="mi"><Art k={s.art} /><span style={{ minWidth: 0 }}><b>{s.name}</b><i>{s.tip}</i></span></A>)}
-        </div><div className="mga inv"><h3>{p.title}</h3><p>{p.text}</p><a className="t" style={{ fontWeight: 700 }} href={`mailto:${p.email}`}>{p.email}</a><A href="/contact/" className="f b">Start a project</A></div></div>
+        </div><div className="mga inv"><h3>{p.title}</h3><p>{p.text}</p><a className="t" style={{ fontWeight: 600 }} href={`mailto:${p.email}`}>{p.email}</a><A href="/contact/" className="f b">Start a project</A></div></div>
       )}
       {mega === "work" && (
         <div className="mg mw dk"><div className="mc">

@@ -22,6 +22,16 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### New fonts and footer from the updated design
+
+- Headings now use Plus Jakarta Sans and text uses Inter. JetBrains Mono is kept for code.
+- Lighter headings with more open spacing, as in the design. The circle that followed the mouse in the home page heading is gone.
+- New footer animation: a moving line of website parts (Figma, PHP, WordPress, CMS, SEO, AI, SaaS, Ads, GHL). It pauses under the mouse, follows the chosen colours, and stays still for visitors who prefer less motion. It can be switched off in Settings.
+- The large `mahekgiri` name in the footer matches the design's new size.
+- Checked: 65 pages and 91 links, 154 page and screen size combinations, accessibility, sign-in, admin and forms. No problems found.
+- To confirm: the server drawing in the footer is labelled ".asb", as in the design. It may be a typing mistake.
+- Not on the live site yet: waiting for "push in the both".
+
 ### Design control and form builder
 
 - New Design page: 12 colour combinations that change the whole site in one click, custom colours, saved combinations, 10 fonts, corners, animation and starting mode, with undo.

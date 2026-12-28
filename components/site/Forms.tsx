@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Art } from "./A";
-import { Lens } from "./HomeHero";
 import { hear } from "./bus";
 import { BRIEF_KINDS, KINDS } from "@/lib/schema";
 import { KNOWN, blank, fieldProblem, type Answers, type FormDef, type FormField } from "@/lib/forms";
@@ -44,14 +43,14 @@ function Field({ q, s, form, look }: { q: FormField; s: S; form: string; look?: 
     const g = { role: "group", "aria-labelledby": `${id}-l`, id, tabIndex: -1 };
     if (look === "tiles") return <div className="wd2"><span id={`${id}-l`} className="vh">{q.label}</span><div className="tg" {...g}>{q.options.map((o) => <button key={o} type="button" aria-pressed={on(o)} onClick={() => pick(o)}>{picOf(o) ? <Art k={picOf(o)} eager /> : <i aria-hidden="true">?</i>}{o}<svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="square" aria-hidden="true"><path d="M3 10l5 5 9-10" /></svg></button>)}</div>{E}</div>;
     if (look === "bars") return <div className="wd2"><span id={`${id}-l`} className="vh">{q.label}</span><div className="bd2" {...g} style={{ gridTemplateColumns: `repeat(${Math.max(1, q.options.length)}, minmax(0, 1fr))` }}>{q.options.map((o, i) => <button key={o} type="button" style={{ "--i": i } as React.CSSProperties} aria-pressed={on(o)} onClick={() => pick(o)}>{cap(o)}</button>)}</div>{E}</div>;
-    return <div className="wd2">{look === "tabs" ? <h3 id={`${id}-l`}>{q.label}</h3> : <span id={`${id}-l`} style={{ fontWeight: 700 }}>{q.label}</span>}<div className={look === "tabs" ? "lc2" : "tps"} {...g}>{q.options.map((o) => <button key={o} type="button" aria-pressed={on(o)} onClick={() => pick(o)}>{look === "tabs" ? cap(o) : o}</button>)}</div>{E}</div>;
+    return <div className="wd2">{look === "tabs" ? <h3 id={`${id}-l`}>{q.label}</h3> : <span id={`${id}-l`} style={{ fontWeight: 600 }}>{q.label}</span>}<div className={look === "tabs" ? "lc2" : "tps"} {...g}>{q.options.map((o) => <button key={o} type="button" aria-pressed={on(o)} onClick={() => pick(o)}>{look === "tabs" ? cap(o) : o}</button>)}</div>{E}</div>;
   }
   return <label className={q.kind === "area" ? "wd2" : undefined}>{q.label}
     {q.kind === "area" ? <textarea className="in" rows={form === "brief" ? 4 : 3} placeholder={q.placeholder} maxLength={5000} value={v as string} onChange={set} {...aria} />
       : q.kind === "select" ? <select className="in" value={v as string} onChange={set} {...aria}>{!q.required && <option value="">Choose…</option>}{q.options.map((o) => <option key={o}>{o}</option>)}</select>
       : <input className="in" type={{ phone: "tel", url: "url", email: "email", number: "number", date: "date" }[q.kind as string] ?? "text"} step={q.kind === "number" ? "any" : undefined} autoComplete={AUTO[q.id] ?? (q.kind === "phone" ? "tel" : q.kind === "email" ? "email" : undefined)} placeholder={q.placeholder} maxLength={300} value={v as string} onChange={set} {...aria} />}{E}</label>;
 }
-const Status = ({ s }: { s: S }) => <>{s.state === "sent" && <p role="status" style={{ fontWeight: 700 }}>{s.note}</p>}{s.state === "fail" && <p role="alert" className="er">{s.note}</p>}</>;
+const Status = ({ s }: { s: S }) => <>{s.state === "sent" && <p role="status" style={{ fontWeight: 600 }}>{s.note}</p>}{s.state === "fail" && <p role="alert" className="er">{s.note}</p>}</>;
 const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
 export function Ticket({ title, intro, def, children }: { title: string; intro: string; def: FormDef; children: React.ReactNode }) {
@@ -92,7 +91,7 @@ export function Brief(p: { title: string; intro: string; status: string; def: Fo
   const errs = def.fields.filter((q) => q.step === step && s.err[q.id]).length > 0;
   const lookOf = (q: FormField) => (q.id === "kind" ? "tiles" : q.id === "budget" ? "bars" : q.kind === "choice" || q.kind === "multi" ? "tabs" : "plain") as "tiles" | "bars" | "tabs" | "plain";
   return (
-    <section><Lens><h1 className="hc" style={{ whiteSpace: "normal" }}>{p.title}</h1></Lens>
+    <section><div className="hero"><h1 className="hc" style={{ whiteSpace: "normal" }}>{p.title}</h1></div>
       <div className="lh"><p>{p.intro}</p>{p.status && <p className="st8"><i />{p.status}</p>}</div>
       <form method="post" className="bf" id="contact" noValidate onSubmit={(e) => { e.preventDefault(); if (sent) return; if (next) go(next); else s.send(); }}><div className="bfl inv">
         <div className="stp" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>{steps.map((n, i) => <button key={n} type="button" aria-current={step === n ? "step" : undefined} onClick={() => go(n)}><b>{i + 1}</b>{STEPS[n - 1]}</button>)}</div>
@@ -101,7 +100,7 @@ export function Brief(p: { title: string; intro: string; status: string; def: Fo
           {(errs || s.state === "fail") && <p className="ers" role="alert" style={{ marginTop: 14 }}>{errs ? "Please check the marked fields." : s.note}</p>}
           <div className="nx2">{sent ? <button type="button" className="f b" onClick={() => { s.reset(); go(steps[0]); }}>Write another</button> : next ? <button type="button" className="f b" onClick={() => go(next)}>{next === 3 && step === 1 ? "Next: about you" : HEAD[step - 1][2]}</button> : <button type="submit" className="f b" disabled={s.state === "busy"}>{s.state === "busy" ? "Sending…" : def.button}</button>}{!sent && prev && <button type="button" className="bk2" onClick={() => go(prev)}>Back</button>}</div>
         </div></div>
-        <div className="bfr"><div className="stg"><p style={{ fontSize: 20, fontWeight: 700, marginBottom: 22 }} role="status">{sent ? s.note : have === parts.length ? "All set. Seal the envelope to send it." : `Your letter writes itself: ${have} of ${parts.length} parts done`}</p>
+        <div className="bfr"><div className="stg"><p style={{ fontSize: 20, fontWeight: 600, marginBottom: 22 }} role="status">{sent ? s.note : have === parts.length ? "All set. Seal the envelope to send it." : `Your letter writes itself: ${have} of ${parts.length} parts done`}</p>
           <div style={{ position: "relative", overflow: "clip" }}><div className="pap inv" style={{ "--dn": sent ? "42%" : `${(parts.length - have) * 9}px` } as React.CSSProperties}><p className="hi2">Hi Mahek,</p>
             <p>{has("name") && <>I&apos;m <B v={text(s.f.name)} or="your name" />{text(s.f.company) && ` from ${text(s.f.company)}`}. </>}{has("kind") && <>I need help with <B v={pick.join(", ")} or="pick a service" />.</>}</p>
             {(has("budget") || has("launch")) && <p>{has("budget") && <>My budget is <b>{text(s.f.budget)}</b></>}{has("budget") && has("launch") && " and "}{has("launch") && <>I&apos;d like to launch <b>{text(s.f.launch)}</b></>}.</p>}
