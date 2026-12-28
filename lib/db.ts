@@ -43,6 +43,8 @@ function open(): Promise<Client> {
     // Columns added after the first release.
     const cols = (await c.execute("PRAGMA table_info(users)")).rows.map((x) => String(x.name));
     if (!cols.includes("backup")) await c.execute("ALTER TABLE users ADD COLUMN backup TEXT NOT NULL DEFAULT '[]'").catch((e) => { if (!/duplicate/i.test(String(e))) throw e; });
+    if (!cols.includes("username")) await c.execute("ALTER TABLE users ADD COLUMN username TEXT").catch((e) => { if (!/duplicate/i.test(String(e))) throw e; });
+    await c.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_username ON users(username)");
     return c;
   })());
 }

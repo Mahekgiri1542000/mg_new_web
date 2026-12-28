@@ -21,6 +21,12 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### Usernames and one-step publishing
+
+- People can sign in with a username or their email. Both share one attempt limit, and two-step sign-in still applies.
+- The build can move an unused super admin to a new email set in Hostinger. Accounts already in use are never changed.
+- Saying "push in the both" updates GitHub and Hostinger together, then the live site is checked.
+
 ### Hostinger setup
 
 - Test site: `early-gray-heron-71.hostingersite.com`. The current site at `mahekgiri.com` is unchanged.

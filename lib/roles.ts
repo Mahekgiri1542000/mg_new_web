@@ -6,6 +6,10 @@ export const ROLES = {
 } as const;
 export type Role = keyof typeof ROLES;
 
+/** Usernames are lower case and never look like an email, so the two cannot be confused. */
+export const cleanUsername = (v: unknown) => String(v ?? "").trim().toLowerCase();
+export const usernameOk = (v: string) => /^[a-z0-9][a-z0-9._-]{2,29}$/.test(v);
+
 /** People who can change the whole site have to use two-step sign-in. */
 export const needsTwoStep = (role: Role) => role === "super_admin" || role === "admin";
 

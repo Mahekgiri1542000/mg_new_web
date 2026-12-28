@@ -12,7 +12,7 @@ import { checkPassword, hashPassword, passwordProblem, seal, sha, unseal } from 
 import { cleanBlocks, cleanFields, safeUrl, slugify } from "@/lib/clean";
 import { SEO_FIELDS, TYPES, isType, pathOf, type TypeKey } from "@/lib/schema";
 import { LINK_FIELDS, SETTING_GROUPS } from "@/lib/settings";
-import { ROLES, can, needsTwoStep, type Permission, type Role } from "@/lib/roles";
+import { ROLES, can, cleanUsername, needsTwoStep, usernameOk, type Permission, type Role } from "@/lib/roles";
 import { UPLOADS } from "@/lib/uploads";
 
 export type Result = { ok: boolean; note: string; id?: number; src?: string; at?: number; [k: string]: unknown };
@@ -51,12 +51,13 @@ async function useBackupCode(userId: number, code: string) {
   return (await run("UPDATE users SET backup=? WHERE id=? AND backup=?", [JSON.stringify(list.filter((x) => x !== h)), userId, r!.backup])).changes === 1;
 }
 export async function login(f: { email: string; password: string; code?: string }): Promise<Result> {
-  const email = String(f.email ?? "").trim().toLowerCase().slice(0, 200), pw = String(f.password ?? "").slice(0, 200), ip = await clientIp();
-  const okIp = await allow(`ip:${ip}`, 30, 9e5), okUser = await allow(`login:${email}`, 8, 9e5);
+  const typed = String(f.email ?? "").trim().toLowerCase().slice(0, 200), pw = String(f.password ?? "").slice(0, 200), ip = await clientIp();
+  const u = await one<{ id: number; email: string; name: string; pass: string; active: number; totp: string; totp_on: number }>("SELECT id,email,name,pass,active,totp,totp_on FROM users WHERE email=? OR username=?", [typed, typed]);
+  // Counted per account, so switching between email and username gives no extra guesses.
+  const email = u?.email ?? typed, okIp = await allow(`ip:${ip}`, 30, 9e5), okUser = await allow(`login:${email}`, 8, 9e5);
   if (!okIp || !okUser) return no("Too many attempts. Wait 15 minutes, then try again.");
-  const u = await one<{ id: number; name: string; pass: string; active: number; totp: string; totp_on: number }>("SELECT id,name,pass,active,totp,totp_on FROM users WHERE email=?", [email]);
   const good = await checkPassword(pw, u?.pass ?? (await DUMMY));
-  if (!u || !u.active || !good) { await audit(null, "Failed sign-in", email, ip); return no("That email and password don't match."); }
+  if (!u || !u.active || !good) { await audit(null, "Failed sign-in", email, ip); return no("Those sign-in details don't match."); }
   if (u.totp_on) {
     if (!f.code) return { ok: false, note: "", needCode: true };
     const code = String(f.code).slice(0, 20), byApp = await codeOk(u.id, email, u.totp, code), byBackup = !byApp && (await useBackupCode(u.id, code));
@@ -87,6 +88,14 @@ async function mine(fn: (u: User) => Promise<Result>): Promise<Result> {
   try { return await fn(u); } catch (e) { console.error(e); return no("Something went wrong and nothing was saved. Please try again."); }
 }
 const samePassword = async (u: User, pw: string) => checkPassword(String(pw).slice(0, 200), (await one<{ pass: string }>("SELECT pass FROM users WHERE id=?", [u.id]))!.pass);
+export async function setUsername(value: string): Promise<Result> {
+  return mine(async (u) => {
+    const name = cleanUsername(value);
+    if (name && !usernameOk(name)) return no("Use 3 to 30 letters, numbers, dots, dashes or underscores.");
+    if (name && (await one("SELECT id FROM users WHERE username=? AND id<>?", [name, u.id]))) return no("That username is taken.");
+    await run("UPDATE users SET username=? WHERE id=?", [name || null, u.id]); await log(u, "Changed own username", name || "removed"); return yes(name ? "Username saved. You can sign in with it now." : "Username removed.");
+  });
+}
 export async function startTwoStep(): Promise<Result> {
   return mine(async (u) => {
     if (u.totp_on) return no("Two-step sign-in is already on.");
@@ -258,13 +267,16 @@ export async function deleteLead(id: number): Promise<Result> { return guard("le
 
 /* ---------- people (super admin only) ---------- */
 const lastSuper = async (id: number) => !(await one("SELECT id FROM users WHERE role='super_admin' AND active=1 AND id<>?", [id]));
-export async function createUser(f: { name: string; email: string; role: string }): Promise<Result> {
+export async function createUser(f: { name: string; email: string; username?: string; role: string }): Promise<Result> {
   return guard("users", async (u) => {
     const email = String(f.email).trim().toLowerCase(), name = String(f.name).trim().slice(0, 100);
     if (!name || !/^\S+@\S+\.\S+$/.test(email)) return no("Add a name and a valid email."); if (!(f.role in ROLES)) return no("Choose a role.");
     if (await one("SELECT id FROM users WHERE email=?", [email])) return no("Someone with that email already has access.");
+    const username = cleanUsername(f.username);
+    if (username && !usernameOk(username)) return no("Usernames use 3 to 30 letters, numbers, dots, dashes or underscores.");
+    if (username && (await one("SELECT id FROM users WHERE username=?", [username]))) return no("That username is taken.");
     const pw = randomBytes(12).toString("base64url");
-    await run("INSERT INTO users(email,name,role,pass,must_change,created_at) VALUES(?,?,?,?,1,?)", [email, name, f.role, await hashPassword(pw), Date.now()]);
+    await run("INSERT INTO users(email,username,name,role,pass,must_change,created_at) VALUES(?,?,?,?,?,1,?)", [email, username || null, name, f.role, await hashPassword(pw), Date.now()]);
     await log(u, `Added ${ROLES[f.role as Role].name}`, email); return yes(`${name} can sign in now.`, { password: pw });
   });
 }

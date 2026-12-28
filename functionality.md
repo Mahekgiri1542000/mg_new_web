@@ -37,9 +37,9 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Leads | Read, reply, set a status and delete |
 | Redirects | Send old addresses to new ones. Added automatically when a published address changes |
 | Settings | Business details, brand colour, footer, search and AI access |
-| People | Add people, change roles, reset sign-in and turn off access |
+| People | Add people with an email and an optional username, change roles, reset sign-in and turn off access |
 | Activity | Record of sign-ins and changes |
-| My account | Password, two-step sign-in, backup codes and signed-in devices |
+| My account | Username, password, two-step sign-in, backup codes and signed-in devices |
 
 ## Roles
 
