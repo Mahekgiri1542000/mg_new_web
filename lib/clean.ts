@@ -6,6 +6,9 @@ export function safeUrl(v: unknown): string {
   const s = String(v ?? "").trim().replace(/[\u0000-\u001f\s]+/g, "");
   if (!s) return "";
   if (/^\/(?![\/\\])/.test(s) || s.startsWith("#")) return s.slice(0, 1000);
+  // People often type "example.com" or an email address. Complete it instead of dropping it.
+  if (/^[^\s@:/]+@[^\s@:/]+\.[a-z]{2,}$/i.test(s)) return `mailto:${s}`.slice(0, 1000);
+  if (/^(?:[a-z0-9-]+\.)+[a-z]{2,}(?:[/?#]|$)/i.test(s)) return `https://${s}`.slice(0, 1000);
   try {
     const u = new URL(s);
     return ["https:", "http:", "mailto:", "tel:"].includes(u.protocol) ? s.slice(0, 1000) : "";

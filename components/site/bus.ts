@@ -8,3 +8,5 @@ export const hear = (fn: (m: Msg) => void) => {
   return () => window.removeEventListener("mg", h);
 };
 export const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Follows an on-page link only when its section exists. Otherwise opens the full page. */
+export const orGo = (e: { preventDefault(): void }, id: string, path: string) => { if (!document.getElementById(id)) { e.preventDefault(); window.location.assign(path); } };

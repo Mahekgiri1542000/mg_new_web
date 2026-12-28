@@ -25,3 +25,4 @@
 .gate{display:grid;place-items:center;padding:30px 20px}.gate>div{width:min(460px,100%)}.gl0{display:flex;align-items:center;gap:18px;margin-bottom:36px}.gl0 .mk{height:84px}.pvb{background:#F96300;color:#000;padding:10px 20px;margin:0;font:700 16px/1.4 var(--f-sans),sans-serif;text-align:center}
 @media (max-width:960px){.ag,.two,.fs{grid-template-columns:minmax(0,1fr)}.ag aside{border-right:0;position:static;height:auto;border-bottom:2px solid var(--fg)}.an{display:none}.an.op{display:block}.who3{display:none}.adm .nb{display:inline-flex}}
 @media (min-width:961px){.adm .nb{display:none}}
+.adm{box-sizing:border-box}.ag aside{scrollbar-width:thin;scrollbar-color:var(--line) transparent}.adm main>p+.card,.adm main>p+form,.adm main>p+.tw{margin-top:22px}.card>.hint:first-child{margin-bottom:18px}.two>.card>.fs+select.in{margin-top:12px}

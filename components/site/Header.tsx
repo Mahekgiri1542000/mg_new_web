@@ -25,7 +25,7 @@ export function Header(p: Props) {
   const q = (c: string) => `/work/?industry=${encodeURIComponent(c)}`;
 
   return (
-    <header className="top" ref={root} onMouseEnter={() => clearTimeout(timer.current)} onMouseLeave={() => { timer.current = setTimeout(() => setMega(""), 220); }}
+    <header className="top" ref={root} onClick={(e) => { if ((e.target as HTMLElement).closest("a")) { show(""); setMenu(false); setSub(""); } }} onMouseEnter={() => clearTimeout(timer.current)} onMouseLeave={() => { timer.current = setTimeout(() => setMega(""), 220); }}
       onKeyDown={(e) => { if (e.key === "Escape" && mega) { root.current?.querySelector<HTMLElement>('.bar [aria-expanded="true"]')?.focus(); show(""); } }}
       onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) show(""); }}>
       <div className="bar">

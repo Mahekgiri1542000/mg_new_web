@@ -15,7 +15,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Blog | Quick answer, contents list, questions, author and related posts |
 | Editor demo | Visitors edit a sample section and see the code change |
 | Backup picker | Interactive demo of the MG True Backup plugin |
-| Time zones | Live chart of shared working hours |
+| Time zones | Live chart of shared working hours, using the hours in Settings |
 | Contact forms | Short ticket on the home page and full brief on the contact page |
 
 ## Admin (`/admin/`)
@@ -27,6 +27,8 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Blog | Write, preview, publish, unpublish and schedule posts |
 | Services, locations, work | Add, edit and reorder |
 | History | Keeps the last 25 versions of each item |
+| Unsaved changes | Asks before you leave the editor without saving |
+| Links | Completes addresses typed without `https://`, and email addresses |
 | Menus | Edit the main and footer menus |
 | Media | Upload pictures, which are resized and converted to WebP |
 | Leads | Read, reply, set a status and delete |

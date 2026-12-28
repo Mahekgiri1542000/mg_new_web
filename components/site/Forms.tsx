@@ -39,7 +39,7 @@ export function Ticket({ title, intro, children }: { title: string; intro: strin
   return (
     <section id="contact" className="ct"><div className="w ctl"><h2 className="ttl">{title}</h2><p style={{ fontSize: 21, maxWidth: "28em" }}>{intro}</p>
       <div className="tc" aria-hidden="true"><div className="tcr"><div className="tcc inv"><div className="tcb"><span className="m">your ticket</span><b>{f.type}</b><p className="tcm">{f.message.trim() || "Your message appears here as you type."}</p><div className="tcf m"><span>from: {f.name.trim() || "your name"}</span><span>reply to: {f.email.trim() || "you@company.com"}</span></div></div><div className="tcs"><span>{s.state === "sent" ? "sent" : left ? `${left} to fill in` : "ready to send"}</span></div></div><Art k={KINDS.find((k) => k[0] === f.type)?.[1]} className={`tca n${tn % 2}`} /></div></div></div>
-      <form className="inv w" noValidate onSubmit={go}>
+      <form method="post" className="inv w" noValidate onSubmit={go}>
         <label>Name<input className="in" type="text" autoComplete="name" placeholder="Your name" maxLength={120} value={f.name} onChange={set("name")} {...ar("name")} />{E("name")}</label>
         <label>Email<input className="in" type="email" autoComplete="email" placeholder="you@company.com" maxLength={200} value={f.email} onChange={set("email")} {...ar("email")} />{E("email")}</label>
         <div role="group" aria-labelledby="b-type"><span id="b-type" style={{ fontWeight: 700 }}>Type</span><div className="tps">{KINDS.map(([k]) => <button key={k} type="button" aria-pressed={f.type === k} onClick={() => { setTn(tn + 1); setF({ ...f, type: k }); }}>{k}</button>)}</div></div>
@@ -67,7 +67,7 @@ export function Brief(p: { title: string; intro: string; status: string; formTit
   return (
     <section><Lens><h1 className="hc" style={{ whiteSpace: "normal" }}>{p.title}</h1></Lens>
       <div className="lh"><p>{p.intro}</p>{p.status && <p className="st8"><i />{p.status}</p>}</div>
-      <form className="mad inv" id="contact" noValidate onSubmit={go}><h2>{p.formTitle}</h2>
+      <form method="post" className="mad inv" id="contact" noValidate onSubmit={go}><h2>{p.formTitle}</h2>
         <p className="say">Hi Mahek, I'm <input type="text" aria-label="Your name, required" autoComplete="name" placeholder="your name" maxLength={120} value={f.name} onChange={set("name")} {...ar("name")} /> from <input type="text" aria-label="Company, optional" autoComplete="organization" placeholder="company, if any" maxLength={160} value={f.company} onChange={set("company")} />. I need help with</p>
         <div className="tys" role="group" aria-label="Project type, pick any">{BRIEF_KINDS.map(([k]) => <button key={k} type="button" aria-pressed={pick.includes(k)} onClick={() => setPick(pick.includes(k) ? pick.filter((y) => y !== k) : [...pick, k])}>{k}</button>)}</div>
         <div className="tray" aria-hidden="true">{art.map((k) => <Art key={k} k={k} eager />)}{!art.length && <span>Pick any that fit. Each one drops in here.</span>}</div>

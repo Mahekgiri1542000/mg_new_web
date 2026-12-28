@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { A } from "./A";
 import { defs, world } from "./physics";
-import { reduced, say } from "./bus";
+import { orGo, reduced, say } from "./bus";
 
 const CHIP_SERVICE = [0, 5, 6, 8, 3, 4, 7];
 type P = { before: string; words: string[]; line2: string; line3: string; intro: string; note: string; buttons: { label: string; href: string }[] };
@@ -65,7 +65,7 @@ export function HomeHero(p: P) {
           <div className="cta">{p.buttons.map((b, i) => <A key={b.label} href={b.href} className={i ? "o b ln" : "f b"}>{b.label}</A>)}</div></div>
         <div className="bx" ref={box}>
           {defs.map((d: any, i: number) => d.t
-            ? <a key={i} className="bd ch" href="#services" draggable={false} data-i={i} data-on={d.s === idx} onClick={() => say({ svc: CHIP_SERVICE[d.s] })} onMouseEnter={() => over(d.s)} onMouseLeave={off} style={{ width: d.w, height: d.h }}>{d.t}</a>
+            ? <a key={i} className="bd ch" href="#services" draggable={false} data-i={i} data-on={d.s === idx} onClick={(e) => { say({ svc: CHIP_SERVICE[d.s] }); orGo(e, "services", "/services/"); }} onMouseEnter={() => over(d.s)} onMouseLeave={off} style={{ width: d.w, height: d.h }}>{d.t}</a>
             : <span key={i} className="bd" data-i={i} data-on={d.s === idx} aria-hidden="true" onMouseEnter={() => over(d.s)} onMouseLeave={off} style={{ width: d.w, height: d.h }}><img src={`/art/${d.k}.webp`} alt="" draggable={false} /></span>)}
         </div>
         <button type="button" className="pz o" aria-label={auto ? "Pause" : "Play"} onClick={() => setAuto(!auto)}><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" aria-hidden="true"><path d={auto ? "M6 4v12M14 4v12" : "M6 4l9 6-9 6z"} /></svg></button>

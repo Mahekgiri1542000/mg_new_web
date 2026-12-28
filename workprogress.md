@@ -23,6 +23,19 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ### 28 December 2026
 
+- Tested the site and admin in Chrome, both automatically and by hand through the Claude extension.
+- Fixed bugs found in testing:
+  - The menu button was cut off on small phones.
+  - Menus stayed open after clicking the current page.
+  - Leaving the editor with unsaved changes gave no warning.
+  - Links typed without `https://` were silently removed.
+  - Clearing a scheduled date did not publish the post.
+  - "Start with this" did nothing on pages without a form.
+  - LinkedIn and working hours from Settings did not show everywhere.
+  - The "Published." message could vanish after the first save.
+  - New pages opened slightly scrolled down, which could hide the heading.
+  - Bright scrollbars on the dark design, and tight spacing in the admin.
+- Stopped loading one font file that English pages do not need.
 - Rehearsed going live on the local computer in Chrome, using a fresh copy of the GitHub code and a new empty database. All 37 admin, form and security checks passed, plus 48 pages and 74 links. Not tested: Turso, the hosting itself and lead emails.
 - Pushed the first version to GitHub.
 - Read the design and chose the black and white version for the whole site.

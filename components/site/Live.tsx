@@ -2,7 +2,7 @@
 /** Interactive sections. */
 import { useEffect, useRef, useState } from "react";
 import { A, Arrow, Art } from "./A";
-import { hear, say } from "./bus";
+import { hear, orGo, say } from "./bus";
 import { LAYOUT_PLAN } from "./drawings";
 
 type Svc = { name: string; code: string; text: string; art: string; kind: string; slider: boolean; path: string };
@@ -31,7 +31,7 @@ export function Shelf({ items }: { items: Svc[] }) {
                   <div style={{ display: "flex", justifyContent: "center", gap: 8 }}><button type="button" className="f b" onClick={() => setSplit(98)}>Figma</button><button type="button" className="f b" onClick={() => setSplit(2)}>WordPress</button></div>
                 </div>
               )}
-            </div><a href="#contact" className="f b" onClick={() => say({ ticket: { type: s.kind } })}>Start with this</a></div>
+            </div><a href="#contact" className="f b" onClick={(e) => { say({ ticket: { type: s.kind } }); orGo(e, "contact", "/contact/"); }}>Start with this</a></div>
           </div>
         </div>
       ))}
@@ -88,7 +88,7 @@ export function BackupPicker({ title }: { title: string }) {
 
 export function AskBox() {
   const [v, set] = useState("");
-  return <div className="ask"><label>Your own question<textarea className="in" rows={2} placeholder="Can you…" value={v} onChange={(e) => { set(e.target.value); say({ ticket: { message: e.target.value } }); }} /></label><a href="#contact" className="f b">Add it to my ticket</a></div>;
+  return <div className="ask"><label>Your own question<textarea className="in" rows={2} placeholder="Can you…" value={v} onChange={(e) => { set(e.target.value); say({ ticket: { message: e.target.value } }); }} /></label><a href="#contact" className="f b" onClick={(e) => orGo(e, "contact", "/contact/")}>Add it to my ticket</a></div>;
 }
 
 type V = { v: string; when: string; role: string; org: string; span: string; art: string; notes: string[] };
@@ -126,16 +126,18 @@ function mins(d: Date, tz: string) {
   new Intl.DateTimeFormat("en-GB", { timeZone: tz, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(d).forEach((x) => { p[x.type] = +x.value; });
   return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) / 60000;
 }
-export function Zones({ title, intro }: { title: string; intro: string }) {
+const clock = (v: string, or: number) => { const m = /^(\d{1,2}):(\d{2})$/.exec(v); return m && +m[1] < 24 && +m[2] < 60 ? +m[1] * 60 + +m[2] : or; };
+export function Zones({ title, intro, opens, closes }: { title: string; intro: string; opens: string; closes: string }) {
+  const o = clock(opens, 600), c1 = Math.max(o + 60, clock(closes, 1140)), mine = `${hm(o)} to ${hm(c1)}`;
   const [now, set] = useState<Date | null>(null);
   useEffect(() => { set(new Date()); const i = setInterval(() => set(new Date()), 15000); return () => clearInterval(i); }, []);
-  const d = now ?? new Date(Date.UTC(2026, 0, 5, 6, 0)), ist = mins(d, "Asia/Kolkata"), today = mod(ist), day = new Date(ist * 60000).getUTCDay(), open = day > 0 && day < 6 && today >= 600 && today < 1140;
+  const d = now ?? new Date(Date.UTC(2026, 0, 5, 6, 0)), ist = mins(d, "Asia/Kolkata"), today = mod(ist), day = new Date(ist * 60000).getUTCDay(), open = day > 0 && day < 6 && today >= o && today < c1;
   return (
     <><div className="hd"><h2 className="h2 ttl">{title}</h2><p style={{ maxWidth: "34em" }}>{intro} {now && `It's ${hm(today)} in Rajkot now, ${open ? "inside" : "outside"} my working hours.`}</p></div>
       <div className="tzb"><div className="tz ax2" aria-hidden="true"><div className="tn"><span className="m">Rajkot time</span></div><div className="tl m">{["00:00", "03:00", "06:00", "09:00", "12:00", "15:00", "18:00", "21:00"].map((x) => <span key={x}>{x}</span>)}</div></div>
-        {CITIES.map(([city, tz], i) => { const off = mins(d, tz) - ist, at = i ? mod(540 - off) : 600, over = Math.max(0, at + 540 - 1440), c = i ? "" : "me"; return (
-          <div className="tz" key={city}><div className="tn"><b>{city} {now ? hm(today + off) : ""}</b><span>{i ? (now ? `My day is ${hm(600 + off)} to ${hm(1140 + off)} there` : "") : "Monday to Friday, 10:00 to 19:00"}</span></div>
-            <div className="tl" aria-hidden="true"><span className="zn" /><i className={c} style={{ left: pc(at), width: pc(540 - over) }} /><i className={c} style={{ left: 0, width: pc(over) }} />{now && <u style={{ left: pc(today) }} />}</div></div>); })}</div>
-      <p className="key"><span><i style={{ background: "var(--hv)" }} />My hours, 10:00 to 19:00 IST</span><span><i />A 09:00 to 18:00 day in your city</span><span><i style={{ background: "var(--ht)", width: 4 }} />Right now</span></p></>
+        {CITIES.map(([city, tz], i) => { const off = mins(d, tz) - ist, at = i ? mod(540 - off) : o, len = i ? 540 : c1 - o, over = Math.max(0, at + len - 1440), c = i ? "" : "me"; return (
+          <div className="tz" key={city}><div className="tn"><b>{city} {now ? hm(today + off) : ""}</b><span>{i ? (now ? `My day is ${hm(o + off)} to ${hm(c1 + off)} there` : "") : `Monday to Friday, ${mine}`}</span></div>
+            <div className="tl" aria-hidden="true"><span className="zn" style={{ left: pc(o), width: pc(c1 - o) }} /><i className={c} style={{ left: pc(at), width: pc(len - over) }} /><i className={c} style={{ left: 0, width: pc(over) }} />{now && <u style={{ left: pc(today) }} />}</div></div>); })}</div>
+      <p className="key"><span><i style={{ background: "var(--hv)" }} />My hours, {mine} IST</span><span><i />A 09:00 to 18:00 day in your city</span><span><i style={{ background: "var(--ht)", width: 4 }} />Right now</span></p></>
   );
 }

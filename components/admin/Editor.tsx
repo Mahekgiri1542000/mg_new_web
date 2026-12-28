@@ -9,6 +9,8 @@ import { Fields, Move, swap } from "./Fields";
 import { Note, Sure, useAct, when } from "./ui";
 
 type Item = { id?: number; slug: string; title: string; status: string; data: Record<string, any>; seo: Record<string, any>; published_at: number | null; updated_at?: number };
+/** A new item gets its own address after the first save, which reopens the editor. This keeps the result message visible. */
+let carried: { ok: boolean; note: string } | null = null;
 const uid = () => Math.random().toString(36).slice(2, 10);
 const local = (t: number | null) => { if (!t) return ""; const d = new Date(t); return new Date(t - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
 
@@ -16,9 +18,14 @@ export function Editor({ type, item, site, titleEnd, canPublish, revisions }: { 
   const T = TYPES[type], [x, setX] = useState(item), [tab, setTab] = useState<"content" | "seo" | "history">("content"), [dirty, setDirty] = useState(false), [open, setOpen] = useState(""), [adding, setAdding] = useState(false);
   const { busy, msg, act, setMsg } = useAct(), router = useRouter(), touched = useRef(!!item.id), home = type === "page" && item.slug === "home";
   const set = (p: Partial<Item>) => { setX((o) => ({ ...o, ...p })); setDirty(true); setMsg(null); };
-  useEffect(() => { const h = (e: BeforeUnloadEvent) => { if (dirty) e.preventDefault(); }; window.addEventListener("beforeunload", h); return () => window.removeEventListener("beforeunload", h); }, [dirty]);
+  useEffect(() => { const h = (e: BeforeUnloadEvent) => { if (dirty) e.preventDefault(); }; window.addEventListener("beforeunload", h);
+    // Links inside the admin do not reload the page, so the browser's own warning never appears for them.
+    const c = (e: MouseEvent) => { const l = (e.target as HTMLElement).closest?.("a"); if (dirty && l && l.target !== "_blank" && !e.ctrlKey && !e.metaKey && !window.confirm("You have unsaved changes. Leave without saving?")) { e.preventDefault(); e.stopPropagation(); } };
+    document.addEventListener("click", c, true);
+    return () => { window.removeEventListener("beforeunload", h); document.removeEventListener("click", c, true); }; }, [dirty]);
+  useEffect(() => { if (carried && item.id) { setMsg(carried); const t = setTimeout(() => { carried = null; }, 0); return () => clearTimeout(t); } }, [item.id, setMsg]);
   const checks = useMemo(() => seoChecks({ type, title: x.title, data: x.data, seo: x.seo, titleEnd }), [type, x, titleEnd]), good = checks.filter((c) => c.ok).length;
-  const save = (status: string) => act(() => saveItem({ id: x.id, type, slug: x.slug, title: x.title, status, publishAt: x.published_at, data: x.data, seo: x.seo, seen: x.updated_at }), (r) => { setDirty(false); setX((o) => ({ ...o, id: r.id, updated_at: r.at, status: r.status as string, slug: r.slug as string })); if (!x.id) router.replace(`/admin/content/${type}/${r.id}/`); });
+  const save = (status: string) => act(() => saveItem({ id: x.id, type, slug: x.slug, title: x.title, status, publishAt: x.published_at, data: x.data, seo: x.seo, seen: x.updated_at }), (r) => { setDirty(false); setX((o) => ({ ...o, id: r.id, updated_at: r.at, status: r.status as string, slug: r.slug as string })); if (!x.id) carried = { ok: true, note: r.note }; if (!x.id) router.replace(`/admin/content/${type}/${r.id}/`); });
   useEffect(() => { const h = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); save(x.status); } }; window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h); });
   const blocks: Block[] = x.data.blocks ?? [], setBlocks = (b: Block[]) => set({ data: { ...x.data, blocks: b } });
   const path = home ? "/" : `/${T.prefix}${x.slug || "…"}/`, live = x.status === "published", groups = [...new Set(Object.values(BLOCKS).map((b) => b.group))];

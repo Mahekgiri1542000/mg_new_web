@@ -31,3 +31,5 @@ button:disabled{opacity:.6;cursor:progress}
 @media (max-width:480px){.plf>div:nth-child(even){border-left:0}}
 @media (prefers-reduced-motion:reduce){.pg *,.adm *{animation-duration:.01s!important}}
 @media (min-width:961px) and (max-width:1300px){.mos .cap b{font-size:20px}}
+@media (max-width:385px){.bar .logo{gap:10px;padding-right:8px;font-size:16px}}@media (max-width:340px){.bar .logo{gap:8px;font-size:13px}}
+html.dark{color-scheme:dark}html.light{color-scheme:light}

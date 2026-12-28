@@ -122,7 +122,7 @@ export async function saveItem(x: Input): Promise<Result> {
     const data: any = cleanFields(T.fields, x.data); if (T.blocks) data.blocks = cleanBlocks(x.data?.blocks);
     const status = x.status === "published" && can(u.role, "publish") ? "published" : "draft";
     if (home && status !== "published") return no("The home page has to stay published.");
-    const now = Date.now(), when = Number(x.publishAt) || 0, pub = status === "published" ? (when > 0 ? when : old?.published_at ?? now) : old?.published_at ?? null;
+    const now = Date.now(), when = Number(x.publishAt) || 0, pub = status === "published" ? (when > 0 ? when : old?.published_at && old.published_at <= now ? old.published_at : now) : old?.published_at ?? null;
     let id = old?.id as number;
     if (old) {
       await run("INSERT INTO revisions(content_id,snapshot,user_name,created_at) VALUES(?,?,?,?)", [id, JSON.stringify({ title: old.title, slug: old.slug, data: old.data, seo: old.seo }), u.name, now]);
