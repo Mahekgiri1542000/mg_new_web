@@ -22,6 +22,12 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### Contact form fix
+
+- Tested both forms on the live test site. Found and fixed a bug in the project brief: the click on "Next" also pressed "Send". Visitors saw errors before typing, and going Back and then Next sent the message by itself.
+- Test entries marked "TEST please delete" are in the live admin under Entries and can be removed.
+- Not on the live site yet: waiting for the owner to say push.
+
 ### New fonts and footer from the updated design
 
 - Headings now use Plus Jakarta Sans and text uses Inter. JetBrains Mono is kept for code.
