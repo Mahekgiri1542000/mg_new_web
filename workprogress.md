@@ -29,7 +29,7 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 - New footer animation: a moving line of website parts (Figma, PHP, WordPress, CMS, SEO, AI, SaaS, Ads, GHL). It pauses under the mouse, follows the chosen colours, and stays still for visitors who prefer less motion. It can be switched off in Settings.
 - The large `mahekgiri` name in the footer matches the design's new size.
 - Checked: 65 pages and 91 links, 154 page and screen size combinations, accessibility, sign-in, admin and forms. No problems found.
-- To confirm: the server drawing in the footer is labelled ".asb", as in the design. It may be a typing mistake.
+- Compared again with the design, text by text, on six pages (desktop, phone, dark and light). Fixed five small differences: common question headings and code in blog posts, the footer clock line, one contact page link and the related page links.
 - Not on the live site yet: waiting for "push in the both".
 
 ### Design control and form builder
