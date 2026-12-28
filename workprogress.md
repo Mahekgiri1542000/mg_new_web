@@ -8,7 +8,8 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 | Task | Waiting on |
 |---|---|
-| Choose hosting (Node.js 22+, keeps files on disk, such as a VPS) | Owner |
+| Confirm which hosting is being used, and change picture storage if it does not keep files | Owner |
+| Create the online database (Turso), run the setup steps against it, then test it | Owner |
 | Read and approve the service, country, city, blog and privacy text | Owner |
 | Confirm experience: the site says "4+ years", the old site says "5+ years" | Owner |
 | Replace the temporary York Chutes link (`tempurl.host`) | Owner |
@@ -22,6 +23,8 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ### 28 December 2026
 
+- Rehearsed going live on the local computer in Chrome, using a fresh copy of the GitHub code and a new empty database. All 37 admin, form and security checks passed, plus 48 pages and 74 links. Not tested: Turso, the hosting itself and lead emails.
+- Pushed the first version to GitHub.
 - Read the design and chose the black and white version for the whole site.
 - Built the public site: home, about, contact, work, services, locations, blog and privacy.
 - Imported 14 case studies from the current WordPress site and kept their addresses.
