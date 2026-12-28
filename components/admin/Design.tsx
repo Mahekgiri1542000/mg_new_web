@@ -1,0 +1,34 @@
+"use client";
+import { useMemo, useState } from "react";
+import { savePalettes, saveTheme, undoTheme } from "@/app/admin/actions";
+import { Art } from "@/components/site/A";
+import { DEFAULT_THEME, FONTS, MONOS, PALETTES, contrast, themeProblem, themeVars, type Palette, type Theme } from "@/lib/theme";
+import { Note, Sure, useAct } from "./ui";
+
+const same = (a: Palette | Theme, b: Palette | Theme) => a.ink === b.ink && a.paper === b.paper && a.accent === b.accent;
+function Swatch({ p, on, busy, onPick, onRemove }: { p: Palette; on: boolean; busy: boolean; onPick: () => void; onRemove?: () => void }) {
+  return <div className="sw"><button type="button" aria-pressed={on} disabled={busy} onClick={onPick}><span aria-hidden="true"><i style={{ background: p.ink }} /><i style={{ background: p.paper }} /><i style={{ background: p.accent }} /></span><b>{p.name}</b>{on && <em>in use</em>}</button>{onRemove && <button type="button" className="ic" aria-label={`Remove ${p.name}`} onClick={onRemove}>×</button>}</div>;
+}
+function Sample({ t, mode }: { t: Theme; mode: "dark" | "light" }) {
+  const v = themeVars(t), a = { ...v.shared, ...v[mode] } as React.CSSProperties, b = v[mode === "dark" ? "light" : "dark"] as React.CSSProperties;
+  return <div className="smp" style={a}><div><h3>I build <mark>WordPress</mark> that behaves.</h3><p>Text people read, with <a>a link</a> and quieter <small>small print</small>.</p><p><span className="sb1">Start a project</span><span className="sb2">Accent</span></p></div><div style={b}><code>git commit</code><h4>Section heading</h4><p>The other half of the page swaps the colours.</p><Art k="blocks" eager /></div></div>;
+}
+const Pick = ({ label, value, list, set, sample }: { label: string; value: string; list: { id: string; name: string; note?: string; css: string }[]; set: (v: string) => void; sample: string }) => <fieldset className="fp"><legend className="lb">{label}</legend><div>{list.map((f) => <button key={f.id} type="button" aria-pressed={value === f.id} onClick={() => set(f.id)}><span style={{ fontFamily: f.css || "var(--f-sans)" }}>{sample}</span><b>{f.name}</b>{f.note && <small>{f.note}</small>}</button>)}</div></fieldset>;
+
+export function Design({ theme, saved, canUndo }: { theme: Theme; saved: Palette[]; canUndo: boolean }) {
+  const [t, setT] = useState(theme), [mine, setMine] = useState(saved), [name, setName] = useState(""), [live, setLive] = useState(theme), { busy, msg, setMsg, act } = useAct();
+  const change = (p: Partial<Theme>) => { setT({ ...t, ...p }); setMsg(null); }, bad = useMemo(() => themeProblem(t), [t]), dirty = JSON.stringify(t) !== JSON.stringify(live);
+  const apply = (n: Theme) => { setT(n); act(() => saveTheme(n), () => setLive(n)); };
+  const keep = (l: Palette[]) => { setMine(l); act(() => savePalettes(l)); };
+  const colors: ["ink" | "paper" | "accent", string, string][] = [["ink", "Dark colour", "Backgrounds in dark mode, text in light mode."], ["paper", "Light colour", "Text in dark mode, backgrounds in light mode."], ["accent", "Accent", "Buttons, highlights and the 3D pictures."]];
+  return <><div className="bar2"><div><b>{dirty ? "Not applied yet" : "This design is live"}</b></div><Note m={bad && dirty ? { ok: false, note: bad } : msg} /><div className="acts">{canUndo && <button type="button" className="ab1" disabled={busy} onClick={() => act(undoTheme, (r) => { setT(r.theme as Theme); setLive(r.theme as Theme); })}>Undo last change</button>}<button type="button" className="ab1 on" disabled={busy || !dirty || !!bad} onClick={() => apply(t)}>{busy ? "Applying…" : "Apply to the whole website"}</button></div></div>
+    <h2 className="h3">Colour combinations</h2><p className="hint">One click changes the entire website straight away. Use Undo to go back.</p>
+    <div className="sws">{PALETTES.map((p) => <Swatch key={p.name} p={p} busy={busy} on={same(p, live)} onPick={() => apply({ ...t, ink: p.ink, paper: p.paper, accent: p.accent })} />)}{mine.map((p, i) => <Swatch key={`m${i}`} p={p} busy={busy} on={same(p, live)} onPick={() => apply({ ...t, ink: p.ink, paper: p.paper, accent: p.accent })} onRemove={() => keep(mine.filter((_, k) => k !== i))} />)}</div>
+    <div className="two dz"><div><section className="card"><h2 className="h3">Your own colours</h2>{colors.map(([k, label, note]) => <div className="cp1" key={k}><label className="lb" htmlFor={`c-${k}`}>{label}</label><small>{note}</small><div><input id={`c-${k}`} type="color" value={t[k]} onChange={(e) => change({ [k]: e.target.value.toUpperCase() })} /><input className="in m" aria-label={`${label} code`} defaultValue={t[k]} key={t[k]} maxLength={7} onBlur={(e) => { const v = e.target.value.trim().replace(/^#?/, "#").toUpperCase(); if (/^#[0-9A-F]{6}$/.test(v)) change({ [k]: v }); else e.target.value = t[k]; }} /></div></div>)}
+      <p className="hint">Text contrast {contrast(t.ink, t.paper).toFixed(1)} to 1 (needs 7). Text shades are adjusted for you, so everything stays readable.</p>
+      <div className="acts" style={{ marginTop: 16 }}><input className="in" aria-label="Name for this combination" placeholder="Name this combination" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} /><button type="button" className="ab1" disabled={busy || !!bad || !name.trim()} onClick={() => { keep([...mine, { name: name.trim(), ink: t.ink, paper: t.paper, accent: t.accent }]); setName(""); }}>Save combination</button></div></section>
+      <section className="card"><h2 className="h3">Shape and motion</h2>{([["corners", "Corners", [["square", "Square"], ["soft", "Soft"], ["round", "Round"]]], ["motion", "Animation", [["full", "On"], ["calm", "Off"]]], ["mode", "First visit opens in", [["dark", "Dark"], ["light", "Light"], ["auto", "Visitor's device setting"]]]] as const).map(([k, label, o]) => <div key={k} className="seg" role="group" aria-label={label}><span className="lb">{label}</span><div>{o.map(([v, n]) => <button key={v} type="button" aria-pressed={t[k] === v} onClick={() => change({ [k]: v })}>{n}</button>)}</div></div>)}</section></div>
+      <section className="card stick"><h2 className="h3">Preview</h2><Sample t={t} mode="dark" /><Sample t={t} mode="light" /></section></div>
+    <section className="card"><h2 className="h3">Fonts</h2><p className="hint">Fonts load from your own website, so nothing is shared with Google when people visit.</p><Pick label="Headings" value={t.head} list={FONTS} set={(head) => change({ head })} sample="Let's ship" /><Pick label="Text" value={t.body} list={FONTS} set={(body) => change({ body })} sample="Readable" /><Pick label="Menu and code" value={t.mono} list={MONOS} set={(mono) => change({ mono })} sample="./services" /></section>
+    <Sure label="Back to the original design" ask="Click again to reset the design" busy={busy} onYes={() => apply(DEFAULT_THEME)} /></>;
+}

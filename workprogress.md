@@ -22,6 +22,15 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### Design control and form builder
+
+- New Design page: 12 colour combinations that change the whole site in one click, custom colours, saved combinations, 10 fonts, corners, animation and starting mode, with undo.
+- Text shades are worked out from the chosen colours, so text stays readable. Combinations that would be hard to read are refused.
+- New Forms page: add, remove, reorder and edit fields, and make new forms for any page.
+- Form entries: every answer is stored, with search, filters, status and spreadsheet export.
+- The server checks each submission against the form as it is saved, so changed or made-up answers are refused.
+- Not on the live site yet: waiting for "push in the both".
+
 ### Services everywhere, live clock and hidden admin
 
 - New "Every service, anywhere" section: all nine services for each country, with live local time and shared hours. It opens on the visitor's own country.

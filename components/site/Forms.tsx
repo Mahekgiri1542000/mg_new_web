@@ -5,102 +5,109 @@ import { Art } from "./A";
 import { Lens } from "./HomeHero";
 import { hear } from "./bus";
 import { BRIEF_KINDS, KINDS } from "@/lib/schema";
+import { KNOWN, blank, fieldProblem, type Answers, type FormDef, type FormField } from "@/lib/forms";
 import { sendLead } from "@/app/(site)/actions";
 
-const MAIL = /^\S+@\S+\.\S+$/;
+/** Pictures for the options the design knows. New options get the bolt. */
+const PIC = new Map([...KINDS, ...BRIEF_KINDS]);
+const picOf = (o: string) => (PIC.has(o) ? PIC.get(o)! : "bolt");
+const cap = (v: string) => v.charAt(0).toUpperCase() + v.slice(1);
 /** Hidden from people. Bots that fill it in are ignored. */
 const Trap = ({ r }: { r: React.RefObject<HTMLInputElement | null> }) => <div className="vh" aria-hidden="true"><label>Leave this empty<input ref={r} type="text" name="website2" tabIndex={-1} autoComplete="off" /></label></div>;
 
-function useSend() {
-  const [state, set] = useState<"" | "busy" | "sent" | "fail">(""), [note, setNote] = useState(""), trap = useRef<HTMLInputElement>(null), born = useRef(0), page = usePathname();
+/** Answers, checks and sending, shared by every form. */
+function useForm(def: FormDef, before?: (id: string) => void) {
+  const [f, setF] = useState<Answers>(() => blank(def)), [err, setErr] = useState<Record<string, string>>({}), [state, setState] = useState<"" | "busy" | "sent" | "fail">(""), [note, setNote] = useState("");
+  const trap = useRef<HTMLInputElement>(null), born = useRef(0), page = usePathname();
   useEffect(() => { born.current = Date.now(); }, []);
-  const send = async (d: Record<string, unknown>) => {
-    set("busy");
-    try { const r = await sendLead({ ...d, page, trap: trap.current?.value ?? "", ms: Date.now() - born.current }); set(r.ok ? "sent" : "fail"); setNote(r.note); return r.ok; }
-    catch { set("fail"); setNote("That didn't go through. Check your connection and try again."); return false; }
+  const put = (id: string, v: Answers[string]) => { setF((o) => ({ ...o, [id]: v })); setErr((o) => ({ ...o, [id]: "" })); setState((s) => (s === "busy" ? s : "")); };
+  const send = async () => {
+    if (state === "busy") return false;
+    const x = Object.fromEntries(def.fields.map((q) => [q.id, fieldProblem(q, f[q.id])]).filter((q) => q[1])); setErr(x);
+    const first = Object.keys(x)[0]; if (first) { before?.(first); setTimeout(() => document.getElementById(`${def.id}-${first}`)?.focus(), 30); return false; }
+    setState("busy");
+    try { const r = await sendLead({ form: def.id, values: f, page, trap: trap.current?.value ?? "", ms: Date.now() - born.current }); setState(r.ok ? "sent" : "fail"); setNote(r.note); return r.ok; }
+    catch { setState("fail"); setNote("That didn't go through. Check your connection and try again."); return false; }
   };
-  return { state, note, send, trap, reset: () => set("") };
+  return { f, put, err, state, note, send, trap, reset: () => { setF(blank(def)); setErr({}); setState(""); } };
 }
+type S = ReturnType<typeof useForm>;
+const AUTO: Record<string, string> = { name: "name", email: "email", company: "organization" };
 
-export function Ticket({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
-  const blank = { name: "", email: "", type: KINDS[0][0], message: "" };
-  const [f, setF] = useState(blank), [err, setErr] = useState<Record<string, string>>({}), [tn, setTn] = useState(0), s = useSend();
-  useEffect(() => hear((m) => { if (m.ticket) { setF((x) => ({ ...x, ...m.ticket })); if (m.ticket.type) setTn((n) => n + 1); } }), []);
-  const set = (k: string) => (e: { target: { value: string } }) => { setF({ ...f, [k]: e.target.value }); setErr({ ...err, [k]: "" }); if (s.state !== "busy") s.reset(); };
-  const left = [f.name.trim(), MAIL.test(f.email), f.message.trim()].filter((x) => !x).length;
-  const go = async (e: React.FormEvent) => {
-    e.preventDefault(); const x: Record<string, string> = {};
-    if (!f.name.trim()) x.name = "Enter your name."; if (!MAIL.test(f.email)) x.email = "Enter an email like you@company.com."; if (!f.message.trim()) x.message = "Add a line about the project.";
-    setErr(x); if (Object.keys(x).length) { document.getElementById(`t-${Object.keys(x)[0]}`)?.focus(); return; }
-    if (await s.send({ name: f.name, email: f.email, message: f.message, kinds: [f.type] })) setF({ ...blank, type: f.type });
-  };
-  const E = (k: string) => err[k] ? <span id={`e-${k}`} role="alert" className="er">{err[k]}</span> : null;
-  const ar = (k: string) => ({ id: `t-${k}`, "aria-invalid": !!err[k], "aria-describedby": err[k] ? `e-${k}` : undefined });
+/** Draws any field from its settings. `tiles` and `bars` are the special looks from the design. */
+function Field({ q, s, form, look }: { q: FormField; s: S; form: string; look?: "tiles" | "bars" | "tabs" | "plain" }) {
+  const id = `${form}-${q.id}`, v = s.f[q.id], bad = s.err[q.id], aria = { id, "aria-invalid": !!bad, "aria-describedby": bad ? `${id}-e` : undefined, "aria-required": q.required || undefined };
+  const E = bad ? <span id={`${id}-e`} role="alert" className="er">{bad}</span> : null, set = (e: { target: { value: string } }) => s.put(q.id, e.target.value);
+  if (q.kind === "check") return <div className="wd2"><label className="cks"><input type="checkbox" checked={v === true} onChange={() => s.put(q.id, v !== true)} {...aria} />{q.label}</label>{E}</div>;
+  if (q.kind === "choice" || q.kind === "multi") {
+    const on = (o: string) => (Array.isArray(v) ? v.includes(o) : v === o), pick = (o: string) => s.put(q.id, q.kind === "multi" ? (Array.isArray(v) && v.includes(o) ? v.filter((y) => y !== o) : [...(Array.isArray(v) ? v : []), o]) : !q.required && v === o && !KNOWN.includes(q.id) ? "" : o);
+    const g = { role: "group", "aria-labelledby": `${id}-l`, id, tabIndex: -1 };
+    if (look === "tiles") return <div className="wd2"><span id={`${id}-l`} className="vh">{q.label}</span><div className="tg" {...g}>{q.options.map((o) => <button key={o} type="button" aria-pressed={on(o)} onClick={() => pick(o)}>{picOf(o) ? <Art k={picOf(o)} eager /> : <i aria-hidden="true">?</i>}{o}<svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="square" aria-hidden="true"><path d="M3 10l5 5 9-10" /></svg></button>)}</div>{E}</div>;
+    if (look === "bars") return <div className="wd2"><span id={`${id}-l`} className="vh">{q.label}</span><div className="bd2" {...g} style={{ gridTemplateColumns: `repeat(${Math.max(1, q.options.length)}, minmax(0, 1fr))` }}>{q.options.map((o, i) => <button key={o} type="button" style={{ "--i": i } as React.CSSProperties} aria-pressed={on(o)} onClick={() => pick(o)}>{cap(o)}</button>)}</div>{E}</div>;
+    return <div className="wd2">{look === "tabs" ? <h3 id={`${id}-l`}>{q.label}</h3> : <span id={`${id}-l`} style={{ fontWeight: 700 }}>{q.label}</span>}<div className={look === "tabs" ? "lc2" : "tps"} {...g}>{q.options.map((o) => <button key={o} type="button" aria-pressed={on(o)} onClick={() => pick(o)}>{look === "tabs" ? cap(o) : o}</button>)}</div>{E}</div>;
+  }
+  return <label className={q.kind === "area" ? "wd2" : undefined}>{q.label}
+    {q.kind === "area" ? <textarea className="in" rows={form === "brief" ? 4 : 3} placeholder={q.placeholder} maxLength={5000} value={v as string} onChange={set} {...aria} />
+      : q.kind === "select" ? <select className="in" value={v as string} onChange={set} {...aria}>{!q.required && <option value="">Choose…</option>}{q.options.map((o) => <option key={o}>{o}</option>)}</select>
+      : <input className="in" type={{ phone: "tel", url: "url", email: "email", number: "number", date: "date" }[q.kind as string] ?? "text"} step={q.kind === "number" ? "any" : undefined} autoComplete={AUTO[q.id] ?? (q.kind === "phone" ? "tel" : q.kind === "email" ? "email" : undefined)} placeholder={q.placeholder} maxLength={300} value={v as string} onChange={set} {...aria} />}{E}</label>;
+}
+const Status = ({ s }: { s: S }) => <>{s.state === "sent" && <p role="status" style={{ fontWeight: 700 }}>{s.note}</p>}{s.state === "fail" && <p role="alert" className="er">{s.note}</p>}</>;
+const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+
+export function Ticket({ title, intro, def, children }: { title: string; intro: string; def: FormDef; children: React.ReactNode }) {
+  const s = useForm(def), [tn, setTn] = useState(0), kinds = def.fields.find((q) => q.id === "kind"), has = (id: string) => def.fields.some((q) => q.id === id);
+  useEffect(() => hear((m) => { if (m.ticket?.type && kinds?.options.includes(m.ticket.type)) s.put("kind", m.ticket.type); if (m.ticket?.message !== undefined && has("message")) s.put("message", m.ticket.message); }), [def]); // eslint-disable-line react-hooks/exhaustive-deps
+  const kind = text(s.f.kind); useEffect(() => setTn((n) => n + 1), [kind]);
+  const left = def.fields.filter((q) => q.required && fieldProblem(q, s.f[q.id])).length;
   return (
     <section id="contact" className="ct"><div className="w ctl"><h2 className="ttl">{title}</h2><p style={{ fontSize: 21, maxWidth: "28em" }}>{intro}</p>
-      <div className="tc" aria-hidden="true"><div className="tcr"><div className="tcc inv"><div className="tcb"><span className="m">your ticket</span><b>{f.type}</b><p className="tcm">{f.message.trim() || "Your message appears here as you type."}</p><div className="tcf m"><span>from: {f.name.trim() || "your name"}</span><span>reply to: {f.email.trim() || "you@company.com"}</span></div></div><div className="tcs"><span>{s.state === "sent" ? "sent" : left ? `${left} to fill in` : "ready to send"}</span></div></div><Art k={KINDS.find((k) => k[0] === f.type)?.[1]} className={`tca n${tn % 2}`} /></div></div></div>
-      <form method="post" className="inv w" noValidate onSubmit={go}>
-        <label>Name<input className="in" type="text" autoComplete="name" placeholder="Your name" maxLength={120} value={f.name} onChange={set("name")} {...ar("name")} />{E("name")}</label>
-        <label>Email<input className="in" type="email" autoComplete="email" placeholder="you@company.com" maxLength={200} value={f.email} onChange={set("email")} {...ar("email")} />{E("email")}</label>
-        <div role="group" aria-labelledby="b-type"><span id="b-type" style={{ fontWeight: 700 }}>Type</span><div className="tps">{KINDS.map(([k]) => <button key={k} type="button" aria-pressed={f.type === k} onClick={() => { setTn(tn + 1); setF({ ...f, type: k }); }}>{k}</button>)}</div></div>
-        <label>Message<textarea className="in" rows={3} placeholder="Tell me about the project…" maxLength={5000} value={f.message} onChange={set("message")} {...ar("message")} />{E("message")}</label>
-        <Trap r={s.trap} />
-        <button type="submit" className="f b m" style={{ minHeight: 72 }} disabled={s.state === "busy"}>{s.state === "busy" ? "sending…" : "$ send --now"}</button>
-        {s.state === "sent" && <p role="status" style={{ fontWeight: 700 }}>{s.note}</p>}{s.state === "fail" && <p role="alert" className="er">{s.note}</p>}
-      </form>
-      {children}</section>
+      <div className="tc" aria-hidden="true"><div className="tcr"><div className="tcc inv"><div className="tcb"><span className="m">your ticket</span><b>{kind || def.name}</b><p className="tcm">{text(s.f.message) || "Your message appears here as you type."}</p><div className="tcf m"><span>from: {text(s.f.name) || "your name"}</span><span>reply to: {text(s.f.email) || "you@company.com"}</span></div></div><div className="tcs"><span>{s.state === "sent" ? "sent" : left ? `${left} to fill in` : "ready to send"}</span></div></div><Art k={picOf(kind) || "bolt"} className={`tca n${tn % 2}`} /></div></div></div>
+      <form method="post" className="inv w" noValidate onSubmit={(e) => { e.preventDefault(); s.send(); }}>
+        {def.fields.map((q) => <Field key={q.id} q={q} s={s} form={def.id} />)}<Trap r={s.trap} />
+        {s.state === "sent" ? <><Status s={s} /><button type="button" className="o b ln" onClick={s.reset}>Send another</button></> : <><button type="submit" className="f b m" style={{ minHeight: 72 }} disabled={s.state === "busy"}>{s.state === "busy" ? "sending…" : def.button}</button><Status s={s} /></>}
+      </form>{children}</section>
   );
 }
 
-const STEPS = ["What you need", "Budget and time", "About you"], TIMES = ["as soon as possible", "within a month", "in 1 to 3 months", "later, just exploring"];
+/** Any form made in the admin. */
+export function PlainForm({ title, intro, def, inv, id }: { title: string; intro: string; def: FormDef; inv?: boolean; id?: string }) {
+  const s = useForm(def);
+  return <section id={id || "form"} className={`${inv ? "inv " : ""}w pform`}><div>{title && <h2 className="h2 ttl">{title}</h2>}{intro && <p className="ans">{intro}</p>}</div>
+    <form method="post" noValidate onSubmit={(e) => { e.preventDefault(); s.send(); }}>{s.state === "sent" ? <><p role="status" className="ans">{s.note}</p><button type="button" className="o b ln" onClick={s.reset}>Send another</button></> : <><div className="mr">{def.fields.map((q) => <Field key={q.id} q={q} s={s} form={def.id} />)}</div><Trap r={s.trap} /><button type="submit" className="f b" disabled={s.state === "busy"}>{s.state === "busy" ? "Sending…" : def.button}</button>{Object.values(s.err).some(Boolean) && <p className="ers" role="alert">Please check the marked fields.</p>}<Status s={s} /></>}</form></section>;
+}
+
+const STEPS = ["What you need", "Budget and time", "About you"];
+const HEAD = [["What do you need?", "Pick as many as you like. Each one puts a stamp on your envelope.", "Next: budget and time"], ["Budget and time", "A rough idea is fine. It helps me suggest the right plan.", "Next: about you"], ["Tell me about it", "Two or three lines are enough. I'll ask the rest when I reply.", ""]];
 const B = ({ v, or }: { v: string; or: string }) => <b data-off={!v}>{v || or}</b>;
-const cap = (v: string) => v.charAt(0).toUpperCase() + v.slice(1);
 /** Three short steps. The letter on the right writes itself and drops into the envelope when it is sent. */
-export function Brief(p: { title: string; intro: string; status: string; budgets: string[]; name: string; email: string; place: string }) {
-  const blank = { name: "", company: "", email: "", budget: p.budgets[0] ?? "", time: TIMES[0], message: "", site: "", design: "", nda: false };
-  const [f, setF] = useState(blank), [step, setStep] = useState(1), [pick, setPick] = useState<string[]>([]), [err, setErr] = useState<Record<string, string>>({}), s = useSend(), box = useRef<HTMLDivElement>(null), moved = useRef(false);
-  const put = (k: string, v: string) => { setF({ ...f, [k]: v }); setErr({ ...err, [k]: "" }); if (s.state === "sent" || s.state === "fail") s.reset(); };
-  const set = (k: string) => (e: { target: { value: string } }) => put(k, e.target.value);
-  const go = (n: number) => { moved.current = true; setStep(n); };
+export function Brief(p: { title: string; intro: string; status: string; def: FormDef; name: string; email: string; place: string }) {
+  const { def } = p, by = (n: number) => def.fields.filter((q) => q.step === n), steps = [1, 2, 3].filter((n) => n === 3 || by(n).length), box = useRef<HTMLDivElement>(null), moved = useRef(false);
+  const [step, setStep] = useState(steps[0]), go = (n: number) => { moved.current = true; setStep(n); };
+  const s = useForm(def, (id) => go(def.fields.find((q) => q.id === id)?.step ?? 3)), sent = s.state === "sent", next = steps[steps.indexOf(step) + 1], prev = steps[steps.indexOf(step) - 1];
   // Moves keyboard and screen reader users to the new step's heading.
   useEffect(() => { if (moved.current) box.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true }); }, [step]);
-  const art = [...new Set(BRIEF_KINDS.filter((k) => pick.includes(k[0]) && k[1]).map((k) => k[1]))].slice(0, 6), errs = Object.values(err).filter(Boolean).join(" "), sent = s.state === "sent";
-  const have = [pick.length, f.name.trim(), f.email.trim(), f.message.trim()].filter(Boolean).length;
-  const send = async (e: React.FormEvent) => {
-    e.preventDefault(); if (step < 3) return go(step + 1); if (sent || s.state === "busy") return;
-    const x: Record<string, string> = {};
-    if (!f.message.trim()) x.message = "Add a line about what you're building."; if (!f.name.trim()) x.name = "Add your name."; if (!MAIL.test(f.email)) x.email = "Add an email like you@company.com.";
-    setErr(x); if (Object.keys(x).length) { document.getElementById(`f-${Object.keys(x)[0]}`)?.focus(); return; }
-    await s.send({ name: f.name, email: f.email, company: f.company, message: f.message, kinds: pick, extra: { budget: f.budget, launch: f.time, website: f.site, design: f.design, nda: f.nda ? "yes" : "" } });
-  };
-  const ar = (k: string) => ({ id: `f-${k}`, "aria-invalid": !!err[k] });
-  const again = () => { setF(blank); setPick([]); s.reset(); go(1); };
+  const has = (id: string) => def.fields.some((q) => q.id === id), pick = Array.isArray(s.f.kind) ? s.f.kind : [], art = [...new Set(pick.map(picOf).filter(Boolean))].slice(0, 6);
+  const parts = ["kind", "name", "email", "message"].filter(has), have = parts.filter((k) => (k === "kind" ? pick.length : text(s.f[k]))).length;
+  const extra = def.fields.filter((q) => !KNOWN.includes(q.id) && (q.kind === "check" ? s.f[q.id] === true : q.kind === "multi" ? (s.f[q.id] as string[])?.length : text(s.f[q.id])));
+  const errs = def.fields.filter((q) => q.step === step && s.err[q.id]).length > 0;
+  const lookOf = (q: FormField) => (q.id === "kind" ? "tiles" : q.id === "budget" ? "bars" : q.kind === "choice" || q.kind === "multi" ? "tabs" : "plain") as "tiles" | "bars" | "tabs" | "plain";
   return (
     <section><Lens><h1 className="hc" style={{ whiteSpace: "normal" }}>{p.title}</h1></Lens>
       <div className="lh"><p>{p.intro}</p>{p.status && <p className="st8"><i />{p.status}</p>}</div>
-      <form method="post" className="bf" id="contact" noValidate onSubmit={send}><div className="bfl inv">
-        <div className="stp">{STEPS.map((n, i) => <button key={n} type="button" aria-current={step === i + 1 ? "step" : undefined} onClick={() => go(i + 1)}><b>{i + 1}</b>{n}</button>)}</div>
-        <div className="sbd" ref={box}>
-          {step === 1 && <><h2 tabIndex={-1}>What do you need?</h2><p className="hp">Pick as many as you like. Each one puts a stamp on your envelope.</p>
-            <div className="tg" role="group" aria-label="What you need, pick any">{BRIEF_KINDS.map(([k, a]) => <button key={k} type="button" aria-pressed={pick.includes(k)} onClick={() => { setPick(pick.includes(k) ? pick.filter((y) => y !== k) : [...pick, k]); if (sent) s.reset(); }}>{a ? <Art k={a} eager /> : <i aria-hidden="true">?</i>}{k}<svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="square" aria-hidden="true"><path d="M3 10l5 5 9-10" /></svg></button>)}</div>
-            <div className="nx2"><button type="button" className="f b" onClick={() => go(2)}>Next: budget and time</button></div></>}
-          {step === 2 && <><h2 tabIndex={-1}>Budget and time</h2><p className="hp">A rough idea is fine. It helps me suggest the right plan.</p>
-            <div className="bd2" role="group" aria-label="Budget" style={{ gridTemplateColumns: `repeat(${Math.max(1, p.budgets.length)}, minmax(0, 1fr))` }}>{p.budgets.map((b, i) => <button key={b} type="button" style={{ "--i": i } as React.CSSProperties} aria-pressed={f.budget === b} onClick={() => put("budget", b)}>{cap(b)}</button>)}</div>
-            <h3 id="lc">When do you want to launch?</h3><div className="lc2" role="group" aria-labelledby="lc">{TIMES.map((t) => <button key={t} type="button" aria-pressed={f.time === t} onClick={() => put("time", t)}>{cap(t)}</button>)}</div>
-            <h3>Anything I can look at?</h3><div className="mr"><label>Current website, optional<input className="in" type="url" placeholder="https://" maxLength={300} value={f.site} onChange={set("site")} /></label><label>Design link, optional<input className="in" type="url" placeholder="Figma, Drive or Dropbox link" maxLength={300} value={f.design} onChange={set("design")} /></label></div>
-            <div className="nx2"><button type="button" className="f b" onClick={() => go(3)}>Next: about you</button><button type="button" className="bk2" onClick={() => go(1)}>Back</button></div></>}
-          {step === 3 && <><h2 tabIndex={-1}>Tell me about it</h2><p className="hp">Two or three lines are enough. I&apos;ll ask the rest when I reply.</p>
-            <div className="mr"><label className="wd2">What are you building?<textarea className="in" rows={4} placeholder="For example: a new site for my clinic, with online booking" maxLength={5000} value={f.message} onChange={set("message")} {...ar("message")} /></label>
-              <label>Your name<input className="in" type="text" autoComplete="name" maxLength={120} value={f.name} onChange={set("name")} {...ar("name")} /></label><label>Your email<input className="in" type="email" autoComplete="email" placeholder="you@company.com" maxLength={200} value={f.email} onChange={set("email")} {...ar("email")} /></label>
-              <label className="wd2">Company, optional<input className="in" type="text" autoComplete="organization" maxLength={160} value={f.company} onChange={set("company")} /></label></div>
-            <label className="cks" style={{ marginTop: 18 }}><input type="checkbox" checked={f.nda} onChange={() => setF({ ...f, nda: !f.nda })} />I need an NDA before sharing details</label>
-            {(errs || s.state === "fail") && <p className="ers" role="alert" style={{ marginTop: 14 }}>{errs || s.note}</p>}
-            <div className="nx2">{sent ? <button type="button" className="f b" onClick={again}>Write another</button> : <><button type="submit" className="f b" disabled={s.state === "busy"}>{s.state === "busy" ? "Sending…" : "Seal the envelope"}</button><button type="button" className="bk2" onClick={() => go(2)}>Back</button></>}</div></>}
-          <Trap r={s.trap} />
+      <form method="post" className="bf" id="contact" noValidate onSubmit={(e) => { e.preventDefault(); if (sent) return; if (next) go(next); else s.send(); }}><div className="bfl inv">
+        <div className="stp" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>{steps.map((n, i) => <button key={n} type="button" aria-current={step === n ? "step" : undefined} onClick={() => go(n)}><b>{i + 1}</b>{STEPS[n - 1]}</button>)}</div>
+        <div className="sbd" ref={box}><h2 tabIndex={-1}>{HEAD[step - 1][0]}</h2><p className="hp">{HEAD[step - 1][1]}</p>
+          <div className="mr">{by(step).map((q) => <Field key={q.id} q={q} s={s} form={def.id} look={lookOf(q)} />)}</div><Trap r={s.trap} />
+          {(errs || s.state === "fail") && <p className="ers" role="alert" style={{ marginTop: 14 }}>{errs ? "Please check the marked fields." : s.note}</p>}
+          <div className="nx2">{sent ? <button type="button" className="f b" onClick={() => { s.reset(); go(steps[0]); }}>Write another</button> : next ? <button type="button" className="f b" onClick={() => go(next)}>{next === 3 && step === 1 ? "Next: about you" : HEAD[step - 1][2]}</button> : <button type="submit" className="f b" disabled={s.state === "busy"}>{s.state === "busy" ? "Sending…" : def.button}</button>}{!sent && prev && <button type="button" className="bk2" onClick={() => go(prev)}>Back</button>}</div>
         </div></div>
-        <div className="bfr"><div className="stg"><p style={{ fontSize: 20, fontWeight: 700, marginBottom: 22 }} role="status">{sent ? s.note : have === 4 ? "All set. Seal the envelope to send it." : `Your letter writes itself: ${have} of 4 parts done`}</p>
-          <div style={{ position: "relative", overflow: "clip" }}><div className="pap inv" style={{ "--dn": sent ? "42%" : `${(4 - have) * 9}px` } as React.CSSProperties}><p className="hi2">Hi Mahek,</p>
-            <p>I&apos;m <B v={f.name} or="your name" />{f.company && ` from ${f.company}`}. I need help with <B v={pick.join(", ")} or="pick a service" />.</p><p>My budget is <b>{f.budget}</b> and I&apos;d like to launch <b>{f.time}</b>.</p><p className="msg"><b data-off={!f.message} style={{ fontWeight: 500 }}>{f.message || "A few lines about your project will show here."}</b></p><p>Reply to me at <B v={f.email} or="your email" />.</p></div>
+        <div className="bfr"><div className="stg"><p style={{ fontSize: 20, fontWeight: 700, marginBottom: 22 }} role="status">{sent ? s.note : have === parts.length ? "All set. Seal the envelope to send it." : `Your letter writes itself: ${have} of ${parts.length} parts done`}</p>
+          <div style={{ position: "relative", overflow: "clip" }}><div className="pap inv" style={{ "--dn": sent ? "42%" : `${(parts.length - have) * 9}px` } as React.CSSProperties}><p className="hi2">Hi Mahek,</p>
+            <p>{has("name") && <>I&apos;m <B v={text(s.f.name)} or="your name" />{text(s.f.company) && ` from ${text(s.f.company)}`}. </>}{has("kind") && <>I need help with <B v={pick.join(", ")} or="pick a service" />.</>}</p>
+            {(has("budget") || has("launch")) && <p>{has("budget") && <>My budget is <b>{text(s.f.budget)}</b></>}{has("budget") && has("launch") && " and "}{has("launch") && <>I&apos;d like to launch <b>{text(s.f.launch)}</b></>}.</p>}
+            {has("message") && <p className="msg"><b data-off={!text(s.f.message)} style={{ fontWeight: 500 }}>{text(s.f.message) || "A few lines about your project will show here."}</b></p>}
+            {extra.map((q) => <p key={q.id} className="msg">{q.label.replace(/, optional$/i, "").replace(/[:?]$/, "")}: <b>{Array.isArray(s.f[q.id]) ? (s.f[q.id] as string[]).join(", ") : q.kind === "check" ? "yes" : text(s.f[q.id])}</b></p>)}
+            <p>Reply to me at <B v={text(s.f.email)} or="your email" />.</p></div>
             {sent && <span className="stm">Sent</span>}
             <div className="evf"><div><address><b>{p.name}</b>{p.email}<br />{p.place}</address><div className="sts" aria-hidden="true">{art.map((k) => <span key={k}><Art k={k} eager /></span>)}</div></div></div></div>
           <div style={{ height: "clamp(28px, 3vw, 44px)" }} /></div></div>

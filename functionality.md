@@ -28,18 +28,20 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Feature | What it does |
 |---|---|
 | Dashboard | New leads and recent edits |
-| Pages | Build pages from 31 ready sections: add, move, copy, hide, remove |
+| Pages | Build pages from 32 ready sections: add, move, copy, hide, remove |
 | Blog | Write, preview, publish, unpublish and schedule posts. The editor has tables, checklists, notes and code |
 | Blog topics | Add topics, choose their picture, and set the reading order |
 | Services, locations, work | Add, edit and reorder |
 | History | Keeps the last 25 versions of each item |
 | Unsaved changes | Asks before you leave the editor without saving |
 | Links | Completes addresses typed without `https://`, and email addresses |
+| Design | Change the colours of the whole site in one click, pick your own colours, save combinations, choose fonts, corners, animation and the starting mode. Undo goes back up to 20 changes |
+| Forms | Add, remove, reorder and edit fields, set required answers, and make new forms to place on any page |
+| Form entries | Every submission is stored with all its answers. Search, filter by form, set a status, reply, delete, and export to a spreadsheet |
 | Menus | Edit the main and footer menus |
 | Media | Upload pictures, which are resized and converted to WebP |
-| Leads | Read, reply, set a status and delete |
 | Redirects | Send old addresses to new ones. Added automatically when a published address changes |
-| Settings | Business details, brand colour, footer, search and AI access |
+| Settings | Business details, footer, search and AI access |
 | People | Add people with an email and an optional username, change roles, reset sign-in and turn off access |
 | Activity | Record of sign-ins and changes |
 | My account | Username, password, two-step sign-in, backup codes and signed-in devices |

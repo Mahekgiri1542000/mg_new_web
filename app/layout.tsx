@@ -1,24 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Archivo, Bricolage_Grotesque, DM_Sans, Fraunces, IBM_Plex_Mono, Inter, JetBrains_Mono, Manrope, Outfit, Playfair_Display, Sora, Space_Grotesk, Space_Mono } from "next/font/google";
 import { getSettings } from "@/lib/content";
-import { HUES } from "@/lib/settings";
 import { SITE } from "@/lib/seo";
+import { cleanTheme, themeCss } from "@/lib/theme";
 import "./site.css";
 import "./extra.css";
 
-const sans = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--f-sans", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500", "700"], variable: "--f-mono", display: "swap" });
+// The two original fonts load early. The rest are only fetched when they are chosen in Design.
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--n-archivo", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["500", "700"], variable: "--n-jetbrains", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--n-inter", display: "swap", preload: false });
+const manrope = Manrope({ subsets: ["latin"], variable: "--n-manrope", display: "swap", preload: false });
+const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--n-grotesk", display: "swap", preload: false });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--n-bricolage", display: "swap", preload: false });
+const sora = Sora({ subsets: ["latin"], variable: "--n-sora", display: "swap", preload: false });
+const dmsans = DM_Sans({ subsets: ["latin"], variable: "--n-dmsans", display: "swap", preload: false });
+const outfit = Outfit({ subsets: ["latin"], variable: "--n-outfit", display: "swap", preload: false });
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--n-fraunces", display: "swap", preload: false });
+const playfair = Playfair_Display({ subsets: ["latin"], variable: "--n-playfair", display: "swap", preload: false });
+const plexmono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["500", "700"], variable: "--n-plexmono", display: "swap", preload: false });
+const spacemono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--n-spacemono", display: "swap", preload: false });
+const FONT_VARS = [archivo, jetbrains, inter, manrope, grotesk, bricolage, sora, dmsans, outfit, fraunces, playfair, plexmono, spacemono].map((f) => f.variable).join(" ");
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getSettings();
   return { metadataBase: new URL(SITE), title: "Mahek Giri", icons: { icon: "/icon.svg" }, verification: { google: seo.google || undefined, other: seo.bing ? { "msvalidate.01": seo.bing } : undefined } };
 }
-export const viewport: Viewport = { themeColor: "#000000", width: "device-width", initialScale: 1 };
+export async function generateViewport(): Promise<Viewport> {
+  const t = cleanTheme((await getSettings()).theme);
+  return { themeColor: t.mode === "light" ? t.paper : t.ink, width: "device-width", initialScale: 1 };
+}
 
 export default async function Root({ children }: { children: React.ReactNode }) {
-  const { look } = await getSettings(), h = HUES[look.accent] ?? HUES.Orange;
+  const t = cleanTheme((await getSettings()).theme);
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`dark ${sans.variable} ${mono.variable}`} suppressHydrationWarning style={{ "--hv": h.hv, "--hk": h.hk, "--hw": h.hw, "--turn": h.turn } as React.CSSProperties}>
+    <html lang="en" data-scroll-behavior="smooth" data-mode={t.mode} className={`${t.mode === "light" ? "light" : "dark"} ${FONT_VARS}`} suppressHydrationWarning>
+      <head><style id="theme" dangerouslySetInnerHTML={{ __html: themeCss(t) }} /></head>
       <body>{children}</body>
     </html>
   );

@@ -15,6 +15,9 @@ import { SEO_FIELDS, TYPES, isType, pathOf, type TypeKey } from "@/lib/schema";
 import { LINK_FIELDS, SETTING_GROUPS } from "@/lib/settings";
 import { ROLES, can, cleanUsername, needsTwoStep, usernameOk, type Permission, type Role } from "@/lib/roles";
 import { UPLOADS } from "@/lib/uploads";
+import { getSettings } from "@/lib/content";
+import { HAS_OPTIONS, cleanForms } from "@/lib/forms";
+import { cleanTheme, themeProblem } from "@/lib/theme";
 import { GATE_COOKIE, gateOpen } from "@/lib/gate";
 
 export type Result = { ok: boolean; note: string; id?: number; src?: string; at?: number; [k: string]: unknown };
@@ -223,6 +226,44 @@ export async function saveMenus(x: { header: unknown[]; footerPages: unknown[] }
   return guard("menus", async (u) => {
     for (const k of ["header", "footerPages"] as const) await setKey(k, (Array.isArray(x[k]) ? x[k] : []).slice(0, 20).map((l) => cleanFields(LINK_FIELDS, l)).filter((l) => l.label && l.href));
     await log(u, "Updated menus"); refresh(); return yes("Menus saved.");
+  });
+}
+/* ---------- design ---------- */
+export async function saveTheme(raw: unknown): Promise<Result> {
+  return guard("settings", async (u) => {
+    const next = cleanTheme(raw), bad = themeProblem(next); if (bad) return no(bad);
+    const s = await getSettings(), now = cleanTheme(s.theme);
+    if (JSON.stringify(now) !== JSON.stringify(next)) await setKey("themePast", [now, ...s.themePast.map(cleanTheme)].slice(0, 20));
+    await setKey("theme", next); await log(u, "Changed the site design", `${next.ink} ${next.paper} ${next.accent}, ${next.head} and ${next.body}`); refresh(); return yes("The whole website now uses this design.");
+  });
+}
+export async function undoTheme(): Promise<Result> {
+  return guard("settings", async (u) => {
+    const s = await getSettings(), [last, ...rest] = s.themePast; if (!last) return no("There is nothing to undo.");
+    await setKey("theme", cleanTheme(last)); await setKey("themePast", rest); await log(u, "Undid a design change"); refresh(); return yes("Back to the previous design.", { theme: cleanTheme(last) });
+  });
+}
+export async function savePalettes(raw: unknown): Promise<Result> {
+  return guard("settings", async (u) => {
+    const list = (Array.isArray(raw) ? raw : []).slice(0, 40).map((p: any) => { const t = cleanTheme(p); return { name: String(p?.name ?? "").trim().slice(0, 60) || "My colours", ink: t.ink, paper: t.paper, accent: t.accent }; });
+    await setKey("palettes", list); await log(u, "Updated saved colour combinations"); return yes("Saved.");
+  });
+}
+export async function saveForms(raw: unknown): Promise<Result> {
+  return guard("settings", async (u) => {
+    const forms = cleanForms(raw), empty = forms.flatMap((f) => f.fields.filter((q) => HAS_OPTIONS.includes(q.kind) && !q.options.length).map((q) => `“${q.label}” in ${f.name}`))[0];
+    if (empty) return no(`Add at least one option to ${empty}.`);
+    await setKey("forms", forms); await log(u, "Updated forms", forms.map((f) => f.name).join(", ")); refresh(); return yes("Forms saved and live.", { forms });
+  });
+}
+/** Every matching entry as a spreadsheet file. */
+export async function exportEntries(form: string): Promise<Result> {
+  return guard("leads", async (u) => {
+    const rows = await all<any>(`SELECT * FROM leads ${form ? "WHERE form=?" : ""} ORDER BY id DESC`, form ? [String(form)] : []), keys = [...new Set(rows.flatMap((r) => Object.keys(JSON.parse(r.extra))))];
+    // A leading quote stops spreadsheet programs from running an answer as a formula.
+    const cell = (v: unknown) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; return `"${s.replace(/"/g, '""')}"`; };
+    const csv = [["Date", "Form", "Status", "Name", "Email", "Company", "Type", "Message", ...keys, "Sent from"], ...rows.map((r) => { const x = JSON.parse(r.extra); return [new Date(r.created_at).toISOString(), r.form, r.status, r.name, r.email, r.company, r.kinds, r.message, ...keys.map((k) => x[k]), r.page]; })].map((l) => l.map(cell).join(",")).join("\r\n");
+    await log(u, "Exported form entries", `${rows.length} entries`); return yes(`${rows.length} entries exported.`, { csv });
   });
 }
 export async function saveSettings(key: string, data: unknown): Promise<Result> {

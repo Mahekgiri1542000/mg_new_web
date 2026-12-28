@@ -4,7 +4,7 @@ export async function mailLead(d: { name: string; email: string; company?: strin
   if (!host || !to) return;
   const port = Number(SMTP_PORT || 587), line = (s: string) => s.replace(/[\r\n]+/g, " ");
   await nodemailer.createTransport({ host, port, secure: port === 465, auth: user ? { user, pass } : undefined }).sendMail({
-    from: user || to, to, replyTo: { name: line(d.name), address: d.email }, subject: line(`New project: ${d.kinds.join(", ") || "not sure yet"}`),
+    from: user || to, to, ...(d.email ? { replyTo: { name: line(d.name), address: d.email } } : {}), subject: line(`New project: ${d.kinds.join(", ") || "not sure yet"}`),
     text: [`Name: ${d.name}`, `Email: ${d.email}`, d.company && `Company: ${d.company}`, ...Object.entries(d.extra ?? {}).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`), "", d.message].filter((x) => x !== undefined && x !== "").join("\n"),
   });
 }

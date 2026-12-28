@@ -2,7 +2,7 @@
 export type Field = {
   key: string;
   label: string;
-  kind: "topic" | "text" | "area" | "rich" | "url" | "image" | "select" | "toggle" | "lines" | "list";
+  kind: "form" | "topic" | "text" | "area" | "rich" | "url" | "image" | "select" | "toggle" | "lines" | "list";
   help?: string;
   options?: readonly (string | readonly [string, string])[];
   fields?: Field[];
@@ -34,7 +34,7 @@ export const BLOCKS: Record<string, { name: string; group: string; note: string;
   pageHero: { name: "Page title", group: "Start of page", note: "Big heading, intro and buttons.", fields: [t("title", "Heading"), a("intro", "Intro"), buttons] },
   homeHero: { name: "Home hero", group: "Start of page", note: "Rolling words and the pieces you can throw.", fields: [t("before", "First words"), lines("words", "Rolling words", "Exactly 7, one per line. They match WordPress, AI, SEO, GHL, CMS, SaaS and Ads."), t("line2", "Second line"), t("line3", "Third line"), a("intro", "Intro"), a("note", "Small note"), buttons] },
   editorDemo: { name: "Editor demo", group: "Start of page", note: "Visitors edit a section and see the code.", fields: [lines("title", "Heading", "One line per row."), a("intro", "Intro"), buttons, t("left", "Left title"), t("right", "Right title"), t("codeTitle", "Code title"), a("codeText", "Code text"), t("h", "Example heading"), t("t", "Example text"), t("b", "Example button")] },
-  brief: { name: "Brief form", group: "Start of page", note: "Contact heading and the full enquiry form.", fields: [t("title", "Heading"), a("intro", "Intro"), t("status", "Status", "For example: Taking new projects"), lines("budgets", "Budget options")] },
+  brief: { name: "Brief form", group: "Start of page", note: "Contact heading and the full enquiry form.", fields: [t("title", "Heading"), a("intro", "Intro"), t("status", "Status", "For example: Taking new projects")] },
   siteStrip: { name: "Moving site names", group: "Work", note: "Pulled from Work.", fields: [] },
   workTiles: { name: "Work tiles with filter", group: "Work", note: "Pulled from Work.", fields: [t("title", "Heading"), t("button", "Button text"), tog("showAll", "Show every site", "Off shows the first five, like the home page."), invert] },
   clients: { name: "Client types", group: "Work", note: "Pulled from Work items that have a client type.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
@@ -58,6 +58,7 @@ export const BLOCKS: Record<string, { name: string; group: string; note: string;
   versions: { name: "Versions", group: "About you", note: "Career as software releases.", fields: [t("title", "Heading"), a("intro", "Intro"), list("items", "Versions", "Version", [t("v", "Version"), t("when", "When"), t("role", "Role"), t("org", "Place"), t("span", "Dates"), art, lines("notes", "Notes")]), t("next", "Last step text"), invert] },
   habits: { name: "How I work", group: "About you", note: "Up to four habits with drawings.", fields: [t("title", "Heading"), a("intro", "Intro"), list("items", "Habits", "Habit", [t("h", "Title"), a("text", "Text"), sel("draw", "Drawing", [["spec", "Spacing"], ["review", "Code review"], ["motion", "Animation"], ["names", "Field names"]])]), invert] },
   ticket: { name: "Contact ticket", group: "Contact", note: "Short form with the live ticket.", fields: [t("title", "Heading"), a("intro", "Intro")] },
+  form: { name: "Form", group: "Contact", note: "Any form you made under Forms.", fields: [t("title", "Heading"), a("intro", "Intro"), { key: "form", label: "Form", kind: "form", help: "Create and edit forms under ./forms." }, invert] },
   ways: { name: "Ways to reach me", group: "Contact", note: "Answer plus WhatsApp, email, phone and LinkedIn.", fields: [t("title", "Heading"), a("answer", "Direct answer"), rich("html", "More detail")] },
   zones: { name: "Time zones", group: "Contact", note: "Live working-hours chart.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
   thread: { name: "What happens next", group: "Contact", note: "Conversation from message to kickoff.", fields: [t("title", "Heading"), a("intro", "Intro"), list("items", "Messages", "Message", [t("k", "When"), t("h", "Title"), a("text", "Text"), sel("who", "Who", [["y", "You"], ["i", "Me"], ["bo", "Both"]])]), invert] },
