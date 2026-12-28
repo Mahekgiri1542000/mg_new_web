@@ -1,0 +1,76 @@
+# Functionality
+
+Everything the website and its admin can do. Update this file whenever a feature is added, changed or removed.
+
+## Public website
+
+| Feature | What it does |
+|---|---|
+| Home hero | Rolling words and pieces visitors can drag and throw |
+| Menu | Services and work panels that fill themselves, plus a phone menu |
+| Light and dark mode | Remembers each visitor's choice |
+| Services | Interactive shelf on the home page and a page for each service |
+| Work | Filter by industry and a case study for each site |
+| Locations | Country, city and local service pages |
+| Blog | Quick answer, contents list, questions, author and related posts |
+| Editor demo | Visitors edit a sample section and see the code change |
+| Backup picker | Interactive demo of the MG True Backup plugin |
+| Time zones | Live chart of shared working hours |
+| Contact forms | Short ticket on the home page and full brief on the contact page |
+
+## Admin (`/admin/`)
+
+| Feature | What it does |
+|---|---|
+| Dashboard | New leads and recent edits |
+| Pages | Build pages from 29 ready sections: add, move, copy, hide, remove |
+| Blog | Write, preview, publish, unpublish and schedule posts |
+| Services, locations, work | Add, edit and reorder |
+| History | Keeps the last 25 versions of each item |
+| Menus | Edit the main and footer menus |
+| Media | Upload pictures, which are resized and converted to WebP |
+| Leads | Read, reply, set a status and delete |
+| Redirects | Send old addresses to new ones. Added automatically when a published address changes |
+| Settings | Business details, brand colour, footer, search and AI access |
+| People | Add people, change roles, reset sign-in and turn off access |
+| Activity | Record of sign-ins and changes |
+| My account | Password, two-step sign-in and signed-in devices |
+
+## Roles
+
+| Can do | Super admin | Admin | Editor | Author |
+|---|:-:|:-:|:-:|:-:|
+| Write blog drafts | Yes | Yes | Yes | Own only |
+| Upload pictures | Yes | Yes | Yes | Yes |
+| Edit and publish all content | Yes | Yes | Yes | No |
+| Menus, leads, redirects, settings | Yes | Yes | No | No |
+| People and activity | Yes | No | No | No |
+
+## SEO, AEO and GEO
+
+- Search title, description, share picture and canonical address for every page
+- Automatic share pictures
+- Structured data for the person, business, services, articles, questions and breadcrumbs
+- Country versions (hreflang) for the US, UK, India, Canada, Australia and UAE
+- Direct answers at the top of service, location and blog pages
+- `sitemap.xml`, `robots.txt`, `feed.xml`, `llms.txt` and `llms-full.txt`
+- Switches for AI search tools and AI training
+- A checklist beside every page while editing
+
+## Security
+
+- Passwords stored as scrypt hashes, 12 characters or more
+- Two-step sign-in, with each code accepted once
+- Lockout after repeated wrong passwords
+- Sessions end after 12 hours without use or 7 days in total
+- Permissions checked on the server for every action
+- Security headers, with a stricter script policy in the admin
+- Text and links cleaned when saved, and pictures re-encoded on upload
+- Spam trap and hourly limit on contact forms
+
+## Not included yet
+
+- Emails for new leads (needs SMTP details)
+- "Forgot password" by email. A super admin resets it, or run `npm run admin`
+- Analytics
+- Pages in other languages

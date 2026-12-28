@@ -1,0 +1,261 @@
+"use server";
+import { randomBytes } from "node:crypto";
+import { mkdir, unlink, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import * as OTPAuth from "otpauth";
+import QRCode from "qrcode";
+import { all, allow, audit, clearHits, one, run } from "@/lib/db";
+import { authorize, clientIp, endOtherSessions, endSession, getUser, startSession, type User } from "@/lib/auth";
+import { checkPassword, hashPassword, passwordProblem, seal, unseal } from "@/lib/crypto";
+import { cleanBlocks, cleanFields, safeUrl, slugify } from "@/lib/clean";
+import { SEO_FIELDS, TYPES, isType, pathOf, type TypeKey } from "@/lib/schema";
+import { LINK_FIELDS, SETTING_GROUPS } from "@/lib/settings";
+import { ROLES, can, type Permission, type Role } from "@/lib/roles";
+import { UPLOADS } from "@/lib/uploads";
+
+export type Result = { ok: boolean; note: string; id?: number; src?: string; at?: number; [k: string]: unknown };
+const no = (note: string): Result => ({ ok: false, note }), yes = (note: string, x: object = {}): Result => ({ ok: true, note, ...x });
+/** Checks permission first, then runs. Unexpected errors are logged and never shown in detail. */
+async function guard(p: Permission, fn: (u: User) => Promise<Result>): Promise<Result> {
+  let u: User;
+  try { u = await authorize(p); } catch (e) { return no((e as Error).message); }
+  try { return await fn(u); } catch (e) { console.error(e); return no("Something went wrong and nothing was saved. Please try again."); }
+}
+const log = async (u: User, action: string, detail = "") => audit(u.name, action, detail, await clientIp());
+const refresh = () => revalidatePath("/", "layout");
+
+/* ---------- signing in ---------- */
+const DUMMY = hashPassword("not-a-real-password");
+const otp = (secret: string, email: string) => new OTPAuth.TOTP({ issuer: "Mahek Giri", label: email, secret: OTPAuth.Secret.fromBase32(secret) });
+/** Accepts each code once, so a code someone watched you type cannot be used again. */
+async function codeOk(userId: number, email: string, sealed: string, code: string) {
+  const c = code.replace(/\s/g, "");
+  if (!/^\d{6}$/.test(c)) return false;
+  const delta = otp(unseal(sealed), email).validate({ token: c, window: 1 });
+  if (delta === null) return false;
+  const step = Math.floor(Date.now() / 30000) + delta;
+  return (await run("UPDATE users SET totp_last=? WHERE id=? AND totp_last<?", [step, userId, step])).changes === 1;
+}
+export async function login(f: { email: string; password: string; code?: string }): Promise<Result> {
+  const email = String(f.email ?? "").trim().toLowerCase().slice(0, 200), pw = String(f.password ?? "").slice(0, 200), ip = await clientIp();
+  const okIp = await allow(`ip:${ip}`, 30, 9e5), okUser = await allow(`login:${email}`, 8, 9e5);
+  if (!okIp || !okUser) return no("Too many attempts. Wait 15 minutes, then try again.");
+  const u = await one<{ id: number; name: string; pass: string; active: number; totp: string; totp_on: number }>("SELECT id,name,pass,active,totp,totp_on FROM users WHERE email=?", [email]);
+  const good = await checkPassword(pw, u?.pass ?? (await DUMMY));
+  if (!u || !u.active || !good) { await audit(null, "Failed sign-in", email, ip); return no("That email and password don't match."); }
+  if (u.totp_on) {
+    if (!f.code) return { ok: false, note: "", needCode: true };
+    if (!(await codeOk(u.id, email, u.totp, String(f.code)))) { await audit(u.name, "Failed sign-in code", email, ip); return { ok: false, note: "That code didn't work. Wait for the next one and try again.", needCode: true }; }
+  }
+  await clearHits(`login:${email}`);
+  await run("UPDATE users SET last_login=? WHERE id=?", [Date.now(), u.id]);
+  await startSession(u.id); await audit(u.name, "Signed in", email, ip);
+  return yes("");
+}
+export async function logout() { await endSession(); redirect("/admin/login/"); }
+
+export async function changePassword(f: { current?: string; next: string }): Promise<Result> {
+  const u = await getUser(); if (!u) return no("Please sign in again.");
+  if (!(await allow(`pw:${u.id}`, 8, 9e5))) return no("Too many attempts. Wait 15 minutes, then try again.");
+  const row = await one<{ pass: string }>("SELECT pass FROM users WHERE id=?", [u.id]);
+  if (!u.must_change && !(await checkPassword(String(f.current ?? ""), row!.pass))) return no("Your current password is not right.");
+  const bad = passwordProblem(String(f.next ?? ""), u.email); if (bad) return no(bad);
+  if (await checkPassword(f.next, row!.pass)) return no("Choose a password you haven't used here.");
+  await run("UPDATE users SET pass=?,must_change=0 WHERE id=?", [await hashPassword(f.next), u.id]);
+  await endOtherSessions(u.id, u.sid); await log(u, "Changed own password");
+  return yes("Password changed. Other devices were signed out.");
+}
+export async function startTwoStep(): Promise<Result> {
+  return guard("write", async (u) => {
+    if (u.totp_on) return no("Two-step sign-in is already on.");
+    const secret = new OTPAuth.Secret({ size: 20 }).base32;
+    await run("UPDATE users SET totp=? WHERE id=?", [seal(secret), u.id]);
+    return yes("", { secret, qr: await QRCode.toDataURL(otp(secret, u.email).toString(), { margin: 2, width: 240 }) });
+  });
+}
+export async function confirmTwoStep(code: string): Promise<Result> {
+  return guard("write", async (u) => {
+    if (!(await allow(`2fa:${u.id}`, 10, 9e5))) return no("Too many attempts. Wait 15 minutes.");
+    const r = await one<{ totp: string }>("SELECT totp FROM users WHERE id=?", [u.id]);
+    if (!r?.totp || !(await codeOk(u.id, u.email, r.totp, String(code)))) return no("That code didn't match. Try the newest one in your app.");
+    await run("UPDATE users SET totp_on=1 WHERE id=?", [u.id]); await log(u, "Turned on two-step sign-in"); return yes("Two-step sign-in is on.");
+  });
+}
+export async function stopTwoStep(password: string): Promise<Result> {
+  return guard("write", async (u) => {
+    if (!(await allow(`pw:${u.id}`, 8, 9e5))) return no("Too many attempts. Wait 15 minutes, then try again.");
+    const r = await one<{ pass: string }>("SELECT pass FROM users WHERE id=?", [u.id]);
+    if (!(await checkPassword(String(password), r!.pass))) return no("That password is not right.");
+    await run("UPDATE users SET totp=NULL,totp_on=0 WHERE id=?", [u.id]); await log(u, "Turned off two-step sign-in"); return yes("Two-step sign-in is off.");
+  });
+}
+export async function signOutOthers(): Promise<Result> { return guard("write", async (u) => { await endOtherSessions(u.id, u.sid); await log(u, "Signed out other devices"); return yes("Other devices were signed out."); }); }
+
+/* ---------- content ---------- */
+type Input = { id?: number; type: string; slug: string; title: string; status: string; publishAt?: number | null; data: any; seo: any; seen?: number };
+const RESERVED = /^(admin|api|media|og|_next|art|sitemap|robots|llms|feed)(\/|$)/;
+const mayEdit = (u: User, r: { type: string; author_id: number | null; status: string } | undefined, type: string) => u.role !== "author" || (type === "post" && (!r || (r.author_id === u.id && r.status !== "published")));
+async function addRedirectRow(from: string, to: string) {
+  if (from === to) return;
+  await run("DELETE FROM redirects WHERE source=?", [to]);
+  await run("UPDATE redirects SET target=? WHERE target=?", [to, from]);
+  await run("INSERT INTO redirects(source,target,created_at) VALUES(?,?,?) ON CONFLICT(source) DO UPDATE SET target=excluded.target", [from, to, Date.now()]);
+}
+export async function saveItem(x: Input): Promise<Result> {
+  return guard("write", async (u) => {
+    if (!isType(x.type)) return no("Unknown content type.");
+    const type: TypeKey = x.type, T = TYPES[type];
+    const old = x.id ? await one<any>("SELECT * FROM content WHERE id=? AND type=?", [Number(x.id), type]) : undefined;
+    if (x.id && !old) return no("This item no longer exists.");
+    if (!mayEdit(u, old, type)) return no("Authors can only edit their own draft posts.");
+    if (old && x.seen && old.updated_at !== x.seen) return no("Someone else saved this while you were editing. Reload the page to see their version first.");
+    const title = String(x.title ?? "").trim().slice(0, 200); if (!title) return no("Add a title first.");
+    const home = old?.type === "page" && old.slug === "home";
+    const slug = home ? "home" : slugify(String(x.slug || title), type === "page" || type === "location");
+    if (!slug) return no("Add an address using letters or numbers.");
+    if (T.prefix === "" && (RESERVED.test(slug) || (/^(blog|services|work)\//.test(slug)))) return no("That address is reserved. Please choose another.");
+    const clash = (T.prefix === "" ? await one("SELECT id FROM content WHERE type IN ('page','location') AND slug=? AND id<>?", [slug, old?.id ?? 0]) : await one("SELECT id FROM content WHERE type=? AND slug=? AND id<>?", [type, slug, old?.id ?? 0]));
+    if (clash) return no("Another item already uses that address.");
+    const seo = cleanFields(SEO_FIELDS, x.seo); if (seo.schema) try { JSON.parse(seo.schema); } catch { return no("The extra schema is not valid JSON."); }
+    const data: any = cleanFields(T.fields, x.data); if (T.blocks) data.blocks = cleanBlocks(x.data?.blocks);
+    const status = x.status === "published" && can(u.role, "publish") ? "published" : "draft";
+    if (home && status !== "published") return no("The home page has to stay published.");
+    const now = Date.now(), when = Number(x.publishAt) || 0, pub = status === "published" ? (when > 0 ? when : old?.published_at ?? now) : old?.published_at ?? null;
+    let id = old?.id as number;
+    if (old) {
+      await run("INSERT INTO revisions(content_id,snapshot,user_name,created_at) VALUES(?,?,?,?)", [id, JSON.stringify({ title: old.title, slug: old.slug, data: old.data, seo: old.seo }), u.name, now]);
+      await run("DELETE FROM revisions WHERE content_id=? AND id NOT IN (SELECT id FROM revisions WHERE content_id=? ORDER BY id DESC LIMIT 25)", [id, id]);
+      await run("UPDATE content SET slug=?,title=?,status=?,data=?,seo=?,published_at=?,updated_at=? WHERE id=?", [slug, title, status, JSON.stringify(data), JSON.stringify(seo), pub, now, id]);
+      if (old.slug !== slug && old.status === "published") await addRedirectRow(pathOf(type, old.slug), pathOf(type, slug));
+    } else {
+      const s = await one<{ n: number }>("SELECT COALESCE(MAX(sort),-1)+1 n FROM content WHERE type=?", [type]);
+      id = (await run("INSERT INTO content(type,slug,title,status,sort,data,seo,author_id,published_at,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)", [type, slug, title, status, s!.n, JSON.stringify(data), JSON.stringify(seo), u.id, pub, now, now])).id;
+    }
+    await log(u, `${old ? "Updated" : "Created"} ${T.one}${status === "published" ? "" : " (draft)"}`, title); refresh();
+    return yes(status === "published" ? (pub! > now ? "Scheduled." : "Published.") : "Draft saved.", { id, at: now, slug, status });
+  });
+}
+export async function deleteItem(id: number): Promise<Result> {
+  return guard("write", async (u) => {
+    const r = await one<any>("SELECT * FROM content WHERE id=?", [Number(id)]); if (!r) return no("Already deleted.");
+    if (!mayEdit(u, r, r.type)) return no("Your role does not allow this.");
+    if (r.type === "page" && r.slug === "home") return no("The home page can't be deleted.");
+    await run("DELETE FROM revisions WHERE content_id=?", [r.id]); await run("DELETE FROM content WHERE id=?", [r.id]);
+    await log(u, `Deleted ${TYPES[r.type as TypeKey].one}`, r.title); refresh(); return yes("Deleted.");
+  });
+}
+export async function duplicateItem(id: number): Promise<Result> {
+  return guard("write", async (u) => {
+    const r = await one<any>("SELECT * FROM content WHERE id=?", [Number(id)]); if (!r) return no("Not found.");
+    if (u.role === "author" && (r.type !== "post" || r.author_id !== u.id)) return no("Authors can only copy their own posts.");
+    let slug = `${r.slug}-copy`, n = 2; while (await one("SELECT id FROM content WHERE slug=?", [slug])) slug = `${r.slug}-copy-${n++}`;
+    const d = JSON.parse(r.data); if (d.lang) d.lang = ""; const now = Date.now();
+    const x = await run("INSERT INTO content(type,slug,title,status,sort,data,seo,author_id,created_at,updated_at) VALUES(?,?,?,'draft',?,?,?,?,?,?)", [r.type, slug, `${r.title} (copy)`, r.sort + 1, JSON.stringify(d), r.seo, u.id, now, now]);
+    await log(u, "Copied", r.title); return yes("Copied as a draft.", { id: x.id });
+  });
+}
+export async function moveItem(id: number, by: 1 | -1): Promise<Result> {
+  return guard("publish", async () => {
+    const r = await one<{ type: string }>("SELECT type FROM content WHERE id=?", [Number(id)]); if (!r) return no("Not found.");
+    const ids = (await all<{ id: number }>("SELECT id FROM content WHERE type=? ORDER BY sort,id", [r.type])).map((x) => x.id), i = ids.indexOf(Number(id)), j = i + (by === 1 ? 1 : -1);
+    if (j < 0 || j >= ids.length) return yes("");
+    [ids[i], ids[j]] = [ids[j], ids[i]]; for (const [n, x] of ids.entries()) await run("UPDATE content SET sort=? WHERE id=?", [n, x]);
+    refresh(); return yes("Order saved.");
+  });
+}
+export async function getRevision(id: number): Promise<Result> {
+  return guard("write", async (u) => {
+    const r = await one<any>("SELECT r.snapshot,c.type,c.author_id,c.status FROM revisions r JOIN content c ON c.id=r.content_id WHERE r.id=?", [Number(id)]); if (!r) return no("Not found.");
+    if (!mayEdit(u, r, r.type)) return no("Your role does not allow this.");
+    const s = JSON.parse(r.snapshot); return yes("Older version loaded. Save to keep it.", { title: s.title, data: JSON.parse(s.data), seo: JSON.parse(s.seo) });
+  });
+}
+
+/* ---------- menus, settings, redirects ---------- */
+const setKey = (k: string, v: unknown) => run("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", [k, JSON.stringify(v)]);
+export async function saveMenus(x: { header: unknown[]; footerPages: unknown[] }): Promise<Result> {
+  return guard("menus", async (u) => {
+    for (const k of ["header", "footerPages"] as const) await setKey(k, (Array.isArray(x[k]) ? x[k] : []).slice(0, 20).map((l) => cleanFields(LINK_FIELDS, l)).filter((l) => l.label && l.href));
+    await log(u, "Updated menus"); refresh(); return yes("Menus saved.");
+  });
+}
+export async function saveSettings(key: string, data: unknown): Promise<Result> {
+  return guard("settings", async (u) => { const g = SETTING_GROUPS.find((x) => x.key === key); if (!g) return no("Unknown settings."); await setKey(key, cleanFields(g.fields, data)); await log(u, "Updated settings", g.name); refresh(); return yes("Settings saved."); });
+}
+export async function addRedirect(from: string, to: string): Promise<Result> {
+  return guard("redirects", async (u) => {
+    const s = `/${slugify(String(from).replace(/^https?:\/\/[^/]+/, ""), true)}/`, t = safeUrl(to);
+    if (s === "//" || !t || t.startsWith("#")) return no("Add an old address and a full new address."); if (s === t) return no("Both addresses are the same.");
+    await addRedirectRow(s, t); await log(u, "Added redirect", `${s} to ${t}`); refresh(); return yes("Redirect added.");
+  });
+}
+export async function deleteRedirect(id: number): Promise<Result> { return guard("redirects", async (u) => { await run("DELETE FROM redirects WHERE id=?", [Number(id)]); await log(u, "Deleted redirect"); refresh(); return yes("Redirect deleted."); }); }
+
+/* ---------- media ---------- */
+export async function uploadMedia(fd: FormData): Promise<Result> {
+  return guard("media", async (u) => {
+    const f = fd.get("file"); if (!(f instanceof File) || !f.size) return no("Choose a picture first."); if (f.size > 10 * 1024 * 1024) return no("Pictures can be up to 10 MB.");
+    const sharp = (await import("sharp")).default; let out;
+    try {
+      const img = sharp(Buffer.from(await f.arrayBuffer()), { limitInputPixels: 60_000_000 }), m = await img.metadata();
+      if (!["jpeg", "png", "webp", "avif", "heif", "gif"].includes(m.format ?? "")) return no("Use a JPG, PNG, WebP, AVIF or GIF picture.");
+      // Always re-encoded: this strips location data and anything hidden in the file.
+      out = await img.rotate().resize({ width: 2000, height: 2000, fit: "inside", withoutEnlargement: true }).webp({ quality: 82 }).toBuffer({ resolveWithObject: true });
+    } catch { return no("That file could not be read as a picture."); }
+    const name = f.name.replace(/\.[^.]+$/, "").slice(0, 100), file = `${slugify(name).slice(0, 50) || "image"}-${randomBytes(4).toString("hex")}.webp`, src = `/media/${file}`;
+    await mkdir(UPLOADS, { recursive: true }); await writeFile(path.join(UPLOADS, file), out.data);
+    const r = await run("INSERT INTO media(src,name,alt,w,h,size,created_at) VALUES(?,?,?,?,?,?,?)", [src, name, String(fd.get("alt") ?? "").slice(0, 300), out.info.width, out.info.height, out.info.size, Date.now()]);
+    await log(u, "Uploaded picture", name); return yes("Picture added.", { id: r.id, src });
+  });
+}
+export async function saveAlt(id: number, alt: string): Promise<Result> { return guard("media", async () => { await run("UPDATE media SET alt=? WHERE id=?", [String(alt).slice(0, 300), Number(id)]); return yes("Description saved."); }); }
+export async function deleteMedia(id: number): Promise<Result> {
+  return guard("publish", async (u) => {
+    const m = await one<{ src: string; name: string }>("SELECT src,name FROM media WHERE id=?", [Number(id)]); if (!m) return no("Already deleted.");
+    const used = await one<{ title: string }>("SELECT title FROM content WHERE instr(data,?)>0 OR instr(seo,?)>0", [m.src, m.src]); if (used) return no(`Still used in “${used.title}”. Remove it there first.`);
+    await unlink(path.join(UPLOADS, path.basename(m.src))).catch(() => {}); await run("DELETE FROM media WHERE id=?", [Number(id)]); await log(u, "Deleted picture", m.name); return yes("Picture deleted.");
+  });
+}
+export async function listMedia(): Promise<{ id: number; src: string; name: string; alt: string; w: number; h: number; size: number }[]> { await authorize("media"); return all("SELECT id,src,name,alt,w,h,size FROM media ORDER BY id DESC LIMIT 500"); }
+
+/* ---------- leads ---------- */
+export async function setLead(id: number, status: string): Promise<Result> { return guard("leads", async () => { if (!["new", "replied", "won", "closed", "spam"].includes(status)) return no("Unknown status."); await run("UPDATE leads SET status=? WHERE id=?", [status, Number(id)]); return yes("Saved."); }); }
+export async function deleteLead(id: number): Promise<Result> { return guard("leads", async (u) => { await run("DELETE FROM leads WHERE id=?", [Number(id)]); await log(u, "Deleted lead", `#${Number(id)}`); return yes("Lead deleted."); }); }
+
+/* ---------- people (super admin only) ---------- */
+const lastSuper = async (id: number) => !(await one("SELECT id FROM users WHERE role='super_admin' AND active=1 AND id<>?", [id]));
+export async function createUser(f: { name: string; email: string; role: string }): Promise<Result> {
+  return guard("users", async (u) => {
+    const email = String(f.email).trim().toLowerCase(), name = String(f.name).trim().slice(0, 100);
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) return no("Add a name and a valid email."); if (!(f.role in ROLES)) return no("Choose a role.");
+    if (await one("SELECT id FROM users WHERE email=?", [email])) return no("Someone with that email already has access.");
+    const pw = randomBytes(12).toString("base64url");
+    await run("INSERT INTO users(email,name,role,pass,must_change,created_at) VALUES(?,?,?,?,1,?)", [email, name, f.role, await hashPassword(pw), Date.now()]);
+    await log(u, `Added ${ROLES[f.role as Role].name}`, email); return yes(`${name} can sign in now.`, { password: pw });
+  });
+}
+export async function updateUser(id: number, f: { role?: string; active?: boolean }): Promise<Result> {
+  return guard("users", async (u) => {
+    if (id === u.id) return no("You can't change your own access. Ask another super admin."); const t = await one<{ email: string; role: string; active: number }>("SELECT email,role,active FROM users WHERE id=?", [Number(id)]); if (!t) return no("Not found.");
+    const role = f.role ?? t.role, active = f.active ?? !!t.active; if (!(role in ROLES)) return no("Choose a role.");
+    if ((role !== "super_admin" || !active) && t.role === "super_admin" && (await lastSuper(id))) return no("At least one super admin has to stay.");
+    await run("UPDATE users SET role=?,active=? WHERE id=?", [role, active ? 1 : 0, id]); await run("DELETE FROM sessions WHERE user_id=?", [id]);
+    await log(u, active ? `Changed access to ${ROLES[role as Role].name}` : "Turned off access", t.email); return yes("Access updated. They need to sign in again.");
+  });
+}
+export async function resetUser(id: number): Promise<Result> {
+  return guard("users", async (u) => {
+    if (id === u.id) return no("Use My account to change your own password."); const t = await one<{ email: string }>("SELECT email FROM users WHERE id=?", [Number(id)]); if (!t) return no("Not found.");
+    const pw = randomBytes(12).toString("base64url"); await run("UPDATE users SET pass=?,must_change=1,totp=NULL,totp_on=0 WHERE id=?", [await hashPassword(pw), id]); await run("DELETE FROM sessions WHERE user_id=?", [id]); await clearHits(`login:${t.email}`);
+    await log(u, "Reset sign-in", t.email); return yes("Sign-in reset.", { password: pw });
+  });
+}
+export async function deleteUser(id: number): Promise<Result> {
+  return guard("users", async (u) => {
+    if (id === u.id) return no("You can't delete yourself."); const t = await one<{ email: string; role: string }>("SELECT email,role FROM users WHERE id=?", [Number(id)]); if (!t) return no("Not found.");
+    if (t.role === "super_admin" && (await lastSuper(id))) return no("At least one super admin has to stay.");
+    await run("DELETE FROM sessions WHERE user_id=?", [id]); await run("UPDATE content SET author_id=NULL WHERE author_id=?", [id]); await run("DELETE FROM users WHERE id=?", [id]); await log(u, "Deleted person", t.email); return yes("Person removed.");
+  });
+}

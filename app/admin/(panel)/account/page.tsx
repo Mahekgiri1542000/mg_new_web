@@ -1,0 +1,5 @@
+import { listSessions, requireUser } from "@/lib/auth";
+import { ROLES } from "@/lib/roles";
+import { when } from "@/lib/when";
+import { PasswordForm, SignOutOthers, TwoStep } from "@/components/admin/Forms";
+export default async function Page() { const u = await requireUser(), l = await listSessions(u.id); return <><h1>My account</h1><p>{u.email}, {ROLES[u.role].name}</p><div className="two"><section className="card"><h2 className="h3">Two-step sign-in</h2><TwoStep on={!!u.totp_on} /></section><section className="card"><h2 className="h3">Change password</h2><PasswordForm /></section></div><section className="card"><h2 className="h3">Where you are signed in</h2><ul className="rv">{l.map((s) => <li key={s.id}><span>{/Edg/.test(s.ua) ? "Edge" : /Chrome/.test(s.ua) ? "Chrome" : /Firefox/.test(s.ua) ? "Firefox" : /Safari/.test(s.ua) ? "Safari" : "Other browser"}{s.id === u.sid && " (this device)"}</span><span className="m">{s.ip}</span><span>{when(s.seen_at)}</span></li>)}</ul><SignOutOthers /></section></>; }
