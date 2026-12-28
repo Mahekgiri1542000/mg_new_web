@@ -21,6 +21,8 @@ Use hosting that runs Node.js 22 or newer and keeps files on disk, such as a VPS
 4. The web server in front must pass on the visitor's address in `X-Real-IP` (nginx: `proxy_set_header X-Real-IP $remote_addr;`) and the `Host` header.
 5. Back up the `data` folder every day.
 
+The build script uses Webpack because Hostinger's servers cannot run the compiler that Turbopack needs. Keep the `--webpack` flag while the site is hosted there.
+
 ## Where things are
 
 - `lib/schema.ts`: every content type and page section. The admin forms are built from it.

@@ -22,6 +22,13 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### Hostinger build fix
+
+- The first Hostinger deploy failed: the server's glibc is too old for the Next.js compiler that Turbopack needs.
+- The production build now uses Webpack (`next build --webpack`), which works with the fallback compiler.
+- Checked the other compiled packages: the database driver needs glibc 2.18 and the image tool needs 2.28.
+- Tested a clean copy with the fallback compiler forced on. All tests passed.
+
 ### Hostinger preparation
 
 - Added Hostinger's official connector to Claude Code. It still needs the owner to sign in.
