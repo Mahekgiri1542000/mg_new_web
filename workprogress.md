@@ -10,7 +10,6 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 |---|---|
 | Sign in to the Hostinger connector, and confirm the plan | Owner |
 | After the first deploy, deploy again and check that content and pictures are still there | Hosting |
-| Create the online database (Turso), run the setup steps against it, then test it | Owner |
 | Read and approve the service, country, city and privacy text, and 12 of the 13 blog guides | Owner |
 | Confirm experience: the site says "4+ years", the old site says "5+ years" | Owner |
 | Replace the temporary York Chutes link (`tempurl.host`) | Owner |
@@ -21,6 +20,12 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Submit the sitemap in Google Search Console and Bing Webmaster Tools | Site online |
 
 ## Log
+
+### Hostinger setup
+
+- Test site: `early-gray-heron-71.hostingersite.com`. The current site at `mahekgiri.com` is unchanged.
+- The database and pictures are kept in an `mg-data` folder in the hosting home folder, outside the app. Turso is not needed.
+- The first build on a new server now fills the empty database and creates the first super admin. Later builds change nothing.
 
 ### Hostinger build fix
 

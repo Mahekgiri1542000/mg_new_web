@@ -36,7 +36,7 @@ const g = globalThis as unknown as { __db?: Promise<Client> };
 function open(): Promise<Client> {
   return (g.__db ??= (async () => {
     const url = process.env.DATABASE_URL || "file:./data/mg.db";
-    if (url.startsWith("file:")) mkdirSync(path.dirname(url.slice(5)), { recursive: true });
+    if (url.startsWith("file:")) mkdirSync(path.dirname(url.slice(5)), { recursive: true, mode: 0o700 });
     const c = createClient({ url, authToken: process.env.DATABASE_TOKEN || undefined });
     if (url.startsWith("file:")) await c.execute("PRAGMA busy_timeout=8000");
     for (const s of SCHEMA) await c.execute(s);

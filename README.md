@@ -9,6 +9,8 @@ Next.js site with its own admin. Content lives in `data/mg.db`, uploaded picture
     npm run seed -- --refresh   # updates starter content nobody has edited
     npm run dev         # http://localhost:3000 and http://localhost:3000/admin/
 
+On a new server, the first build fills the empty database. If `ADMIN_EMAIL` is set and nobody has access yet, it also creates that super admin and prints a one-time password in the build log.
+
 Create or reset a super admin: `npm run admin -- you@example.com "Your Name"`. This also clears two-step sign-in, so use it if a phone and the backup codes are lost.
 
 ## Put it online
