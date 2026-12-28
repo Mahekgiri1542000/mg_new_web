@@ -21,6 +21,17 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### Services everywhere, live clock and hidden admin
+
+- New "Every service, anywhere" section: all nine services for each country, with live local time and shared hours. It opens on the visitor's own country.
+- Country and city pages now list every service.
+- The footer clock ticks live, shows whether I am at work, and shows the visitor's own time.
+- New `/sitemap/` page for people. Search engines still use `sitemap.xml`.
+- The admin can be hidden behind a secret address (`ADMIN_PATH`). Without it, `/admin` looks like any missing page.
+- Stronger sign-in: 5 attempts instead of 8, stricter session cookie, and common attack addresses are blocked.
+- Later builds update starter content nobody has edited. Edited and deleted items are left alone.
+- Not on the live site yet: waiting for "push in the both", plus the secret address in Hostinger.
+
 ### Usernames and one-step publishing
 
 - People can sign in with a username or their email. Both share one attempt limit, and two-step sign-in still applies.

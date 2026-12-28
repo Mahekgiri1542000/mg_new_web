@@ -17,11 +17,15 @@ export function ThemeButton() {
   );
 }
 
-export function Clock() {
-  const [t, set] = useState("--:--");
-  useEffect(() => {
-    const f = () => set(new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }));
-    f(); const i = setInterval(f, 15000); return () => clearInterval(i);
-  }, []);
-  return <b className="clk">{t}</b>;
+/** Live time in Rajkot, whether I am at work, and the visitor's own time when it differs. */
+export function Clock({ city, opens, closes }: { city: string; opens: string; closes: string }) {
+  const [now, set] = useState<Date | null>(null);
+  useEffect(() => { const f = () => set(new Date()); f(); const i = setInterval(f, 1000); return () => clearInterval(i); }, []);
+  const show = (tz?: string, sec?: boolean) => now!.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", ...(sec ? { second: "2-digit" } : {}), timeZone: tz });
+  const ist = now && show("Asia/Kolkata", true), day = now?.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" }) ?? "";
+  const pad = (v: string) => v.padStart(5, "0"), hm = ist?.slice(0, 5) ?? "", open = !!ist && !/^S(at|un)/.test(day) && hm >= pad(opens) && hm < pad(closes), away = now && show() !== hm;
+  return (
+    <div className="clkb"><p className="m">Right now in {city}</p><p className="clk" role="timer" aria-live="off"><span>{hm || "--:--"}</span><small>{ist ? ist.slice(5) : ":--"}</small></p>
+      <p>{day || "\u00a0"}</p><p className="clo" data-open={open}><i />{!now ? "\u00a0" : open ? `At my desk until ${closes}` : `Away now. Back ${opens}, Monday to Friday`}</p>{away && <p className="mut">Your time: {show()}</p>}</div>
+  );
 }

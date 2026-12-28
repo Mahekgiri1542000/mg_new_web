@@ -24,7 +24,7 @@ export async function startSession(userId: number) {
   await run("INSERT INTO sessions(id,user_id,created_at,seen_at,expires_at,ip,ua) VALUES(?,?,?,?,?,?,?)", [
     sha(t), userId, now, now, now + MAX, await clientIp(), (h.get("user-agent") || "").slice(0, 200),
   ]);
-  (await cookies()).set(COOKIE, t, { httpOnly: true, secure: COOKIE.startsWith("__Host-"), sameSite: "lax", path: "/", maxAge: MAX / 1000 });
+  (await cookies()).set(COOKIE, t, { httpOnly: true, secure: COOKIE.startsWith("__Host-"), sameSite: "strict", path: "/", maxAge: MAX / 1000 });
 }
 
 export const getUser = cache(async (): Promise<User | null> => {

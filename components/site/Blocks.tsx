@@ -8,6 +8,7 @@ import { AskBox, BackupPicker, Clients, EditorDemo, Shelf, Versions, WorkTiles, 
 import { DRAW } from "./drawings";
 import { BlogIndex, Cover, type Card } from "./BlogIndex";
 import { topicPosts } from "@/lib/seo";
+import { Places, type Place } from "./Places";
 
 type Ctx = { every: Item[]; s: Settings };
 export const PAD = { paddingTop: "clamp(50px, 3.8vw, 55px)" }, SIDE = { padding: "0 clamp(20px, 2.8vw, 40px)" };
@@ -23,6 +24,16 @@ const month = (v: string) => { const [y, m] = v.split("-").map(Number); return y
 export function Faq({ items, name }: { items: { q: string; a: string; art?: string }[]; name: string }) {
   return <div className="qa">{items.map((f, i) => <details key={f.q + i} name={name} open={i === 0}><summary className="o">{f.q}<Down /></summary><Art k={f.art} /><p>{f.a}</p></details>)}</div>;
 }
+const ZONE: Record<string, string> = { US: "America/New_York", GB: "Europe/London", IN: "Asia/Kolkata", CA: "America/Toronto", AU: "Australia/Sydney", AE: "Asia/Dubai", NZ: "Pacific/Auckland", SG: "Asia/Singapore", DE: "Europe/Berlin", FR: "Europe/Paris", NL: "Europe/Amsterdam", IE: "Europe/Dublin", SA: "Asia/Riyadh", QA: "Asia/Qatar", ZA: "Africa/Johannesburg" };
+export const placeName = (v: string) => v.replace(/^the /, "").replace(/^./, (x) => x.toUpperCase());
+/** Every service in every published country. A local page is used when one exists. */
+export function placesOf(every: Item[]): Place[] {
+  const loc = every.filter((x) => x.type === "location"), svcs = every.filter((x) => x.type === "service");
+  const all = (slug: string) => svcs.map((x) => { const own = slug && loc.find((l) => l.data.level === "service" && l.data.service === x.slug && l.slug.startsWith(`${slug}/`)); return { name: x.data.name, tip: x.data.tip, art: x.data.art, path: own ? own.path : x.path, local: !!own }; });
+  return [...loc.filter((x) => x.data.level === "country").map((c) => ({ key: c.data.country || c.slug, name: placeName(c.data.place), path: c.path, tz: ZONE[c.data.country] ?? "", line: `All ${svcs.length} services, from first brief to care after launch.`, cities: loc.filter((l) => l.data.level === "city" && l.slug.startsWith(`${c.slug}/`)).map((l) => ({ name: l.data.place, path: l.path })), services: all(c.slug) })),
+    { key: "world", name: "Anywhere else", path: "", tz: "", line: "Not on the list? I work remotely with clients in any country, with the same services and the same process.", cities: [], services: all("") }];
+}
+
 /** Blog posts, newest first, in the shape the cards need. */
 export function cardsOf(every: Item[]): Card[] {
   const topics = every.filter((x) => x.type === "topic");
@@ -44,10 +55,7 @@ function One({ b, every, s }: { b: Block } & Ctx) {
     case "clients": return <section id={id} className={inv} style={PAD}><Head b={b} side /><Clients sites={work.filter((x) => x.data.client).map(siteOf)} /><A href="/work/" className="more f"><span>View all {work.length} live sites</span></A></section>;
     case "servicesShelf": return <section id={id || "services"} style={PAD}><Head b={b} side /><Shelf items={svcs.map((x) => ({ name: x.data.name, code: x.data.code, text: x.data.text, art: x.data.art, kind: x.data.kind, slider: x.data.slider, path: x.path }))} /></section>;
     case "serviceGrid": return <section id={id} className={inv} style={b.title ? PAD : undefined}><Head b={b} side /><div className="mgs sgr">{svcs.map((x) => <A key={x.id} href={x.path} className="mi"><Art k={x.data.art} /><span style={{ minWidth: 0 }}><b>{x.data.name}</b><i>{x.data.tip}</i></span></A>)}</div></section>;
-    case "locationLinks": {
-      const loc = every.filter((x) => x.type === "location"), tops = loc.filter((x) => x.data.level === "country");
-      return <section id={id} className={inv + "w"}><Head b={b} /><div className="stw">{tops.map((c) => <div className="stk" key={c.id}><h3><A className="t" href={c.path}>{c.data.place.replace(/^the /, "").replace(/^./, (x: string) => x.toUpperCase())}</A></h3><ul style={{ flexDirection: "column" }}>{loc.filter((x) => x.slug.startsWith(c.slug + "/")).map((x) => <li key={x.id} style={{ padding: 0 }}><A className="o" style={{ display: "block", padding: "8px 12px" }} href={x.path}>{x.data.level === "service" ? every.find((y) => y.type === "service" && y.slug === x.data.service)?.data.name || x.title : x.data.place}</A></li>)}</ul></div>)}</div></section>;
-    }
+    case "locationLinks": return <section id={id} className={inv} style={PAD}><Head b={b} side /><Places places={placesOf(every)} opens={s.business.opens} closes={s.business.closes} /></section>;
     case "postList": { const cards = cardsOf(every), n = Number(b.limit); return <section id={id} className={inv} style={PAD}><Head b={b} side />{cards.length ? <PostCards cards={n ? cards.slice(0, n) : cards} /> : <p style={{ ...SIDE, paddingBottom: 50 }}>New guides are on the way.</p>}</section>; }
     case "blogIndex": return <BlogIndex title={b.title} intro={b.intro} hint={b.hint} posts={cardsOf(every)} topics={every.filter((x) => x.type === "topic").map((x) => x.data.name)} />;
     case "topicList": return <section id={id} className={inv} style={PAD}><Head b={b} side /><ul className="tl2">{every.filter((x) => x.type === "topic").map((x) => { const n = topicPosts(x.slug, every).length; return <li key={x.id}><A className="o" href={x.path}><Art k={x.data.art} /><b>{x.data.name}</b><span className="ds">{x.data.tip}</span><span>{n} {n === 1 ? "guide" : "guides"}</span></A></li>; })}</ul></section>;

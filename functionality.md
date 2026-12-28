@@ -11,7 +11,10 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Light and dark mode | Remembers each visitor's choice |
 | Services | Interactive shelf on the home page and a page for each service |
 | Work | Filter by industry and a case study for each site |
-| Locations | Country, city and local service pages |
+| Locations | Country, city and local service pages, each listing every service |
+| Every service, anywhere | Pick a country to see all services, local time and shared hours |
+| Footer clock | Live time in Rajkot, working status and the visitor's own time |
+| Sitemap page | Every published page in one list, updated automatically |
 | Blog | Search, featured guide, topic filters and a "show more" button |
 | Blog topics | A page for each topic with a reading order and quick answers |
 | Blog guides | Cover, reading bar, contents list, steps, checklists, code to copy, notes, share buttons and related guides |
@@ -67,7 +70,9 @@ Everything the website and its admin can do. Update this file whenever a feature
 - Passwords stored as scrypt hashes, 12 characters or more
 - Two-step sign-in, required for super admins and admins, optional for editors and authors
 - Each code is accepted once. Ten backup codes cover a lost phone
-- Lockout after repeated wrong passwords
+- Secret sign-in address: `/admin` shows "not found" until it has been opened
+- Lockout after 5 wrong passwords in 15 minutes
+- Common attack addresses are blocked, and `security.txt` says how to report a problem
 - Sessions end after 12 hours without use or 7 days in total
 - Permissions checked on the server for every action
 - Security headers, with a stricter script policy in the admin

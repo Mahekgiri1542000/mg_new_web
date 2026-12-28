@@ -16,11 +16,11 @@ export function Shell({ s, every, children }: { s: Settings; every: Item[]; chil
       <main id="main">{children}</main>
       <footer className="ft"><h2 className="ttl"><span className="fi">{l.footerTitle1} <Art k="blocks" className="bob" style={{ animationDelay: "-1s" }} /><Art k="bolt" className="bob" style={{ animationDelay: "-3s" }} /><Art k="ai" className="bob dk" style={{ animationDelay: "-5s" }} /></span><span>{l.footerTitle2}</span></h2>
         <a href={`mailto:${b.email}`} className="more f fm"><span>{b.email}</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" aria-hidden="true"><path d="M4 16L16 4M6 4h10v10" /></svg></a>
-        <div className="fg"><div><A href="/" className="t m" style={{ fontSize: 20, fontWeight: 700 }}>~/{l.wordmark}</A><p className="mut" style={{ maxWidth: "24em", marginTop: 6 }}>{l.footerText}</p><p className="m" style={{ marginTop: 20 }}>Right now in {b.city}</p><Clock /></div>
+        <div className="fg"><div><A href="/" className="t m" style={{ fontSize: 20, fontWeight: 700 }}>~/{l.wordmark}</A><p className="mut" style={{ maxWidth: "24em", marginTop: 6 }}>{l.footerText}</p><Clock city={b.city} opens={b.opens} closes={b.closes} /></div>
           <nav aria-label="Pages"><h3>/pages</h3><ul>{s.footerPages.map((x) => <li key={x.label}><A className="t" href={x.href}>{x.label}</A></li>)}</ul></nav>
           <nav aria-label="Services"><h3>/services</h3><ul>{svcs.map((x) => <li key={x.id}><A className="t" href={x.path}>{x.data.name}</A></li>)}</ul></nav>
           <nav aria-label="Connect"><h3>/connect</h3><ul><li><a className="t" href={b.linkedin}>LinkedIn ↗</a></li><li><a className="t" href={`mailto:${b.email}`}>Email</a></li><li><a className="t" href={`https://wa.me/${b.whatsapp}`}>WhatsApp</a></li><li><a className="t" href={`tel:${b.phone.replace(/\s/g, "")}`}>{b.phone}</a></li></ul></nav></div>
-        <div className="end"><span>© {new Date().getFullYear()} {l.copyright}</span><A className="t" href="/privacy/">privacy</A><a className="t" href="/sitemap.xml">sitemap.xml</a><a className="t" href="#top">↑ back to top</a></div>
+        <div className="end"><span>© {new Date().getFullYear()} {l.copyright}</span><A className="t" href="/privacy/">privacy</A><A className="t" href="/sitemap/">sitemap</A><a className="t" href="#top">↑ back to top</a></div>
         <div className="wm" aria-hidden="true">{[...l.wordmark].map((c, i) => <span key={i}>{c}</span>)}</div></footer>
     </div>
   );

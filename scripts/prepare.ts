@@ -1,6 +1,6 @@
 /**
  * Runs before every build. On a new server it fills the empty database and creates the super
- * admin named in ADMIN_EMAIL. After that it changes nothing.
+ * admin named in ADMIN_EMAIL. Later builds only update starter content that nobody has edited.
  */
 import { randomBytes } from "node:crypto";
 import { spawnSync } from "node:child_process";
@@ -28,10 +28,9 @@ async function ensureAdmin() {
 }
 
 async function main() {
-  if (!(await all("SELECT id FROM content LIMIT 1")).length) {
-    const r = spawnSync(process.execPath, ["node_modules/tsx/dist/cli.mjs", "scripts/seed.ts"], { stdio: "inherit" });
-    if (r.status !== 0) throw new Error("The starter content could not be added.");
-  }
+  const empty = !(await all("SELECT id FROM content LIMIT 1")).length;
+  const r = spawnSync(process.execPath, ["node_modules/tsx/dist/cli.mjs", "scripts/seed.ts", ...(empty ? [] : ["--update"])], { stdio: "inherit" });
+  if (r.status !== 0) throw new Error("The starter content could not be added.");
   await ensureAdmin();
   console.log("Database ready.");
 }

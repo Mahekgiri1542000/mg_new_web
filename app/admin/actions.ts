@@ -3,6 +3,7 @@ import { randomBytes, randomInt } from "node:crypto";
 import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import * as OTPAuth from "otpauth";
 import QRCode from "qrcode";
@@ -14,6 +15,7 @@ import { SEO_FIELDS, TYPES, isType, pathOf, type TypeKey } from "@/lib/schema";
 import { LINK_FIELDS, SETTING_GROUPS } from "@/lib/settings";
 import { ROLES, can, cleanUsername, needsTwoStep, usernameOk, type Permission, type Role } from "@/lib/roles";
 import { UPLOADS } from "@/lib/uploads";
+import { GATE_COOKIE, gateOpen } from "@/lib/gate";
 
 export type Result = { ok: boolean; note: string; id?: number; src?: string; at?: number; [k: string]: unknown };
 const no = (note: string): Result => ({ ok: false, note }), yes = (note: string, x: object = {}): Result => ({ ok: true, note, ...x });
@@ -51,10 +53,11 @@ async function useBackupCode(userId: number, code: string) {
   return (await run("UPDATE users SET backup=? WHERE id=? AND backup=?", [JSON.stringify(list.filter((x) => x !== h)), userId, r!.backup])).changes === 1;
 }
 export async function login(f: { email: string; password: string; code?: string }): Promise<Result> {
+  if (!gateOpen((await cookies()).get(GATE_COOKIE)?.value)) return no("Those sign-in details don't match.");
   const typed = String(f.email ?? "").trim().toLowerCase().slice(0, 200), pw = String(f.password ?? "").slice(0, 200), ip = await clientIp();
   const u = await one<{ id: number; email: string; name: string; pass: string; active: number; totp: string; totp_on: number }>("SELECT id,email,name,pass,active,totp,totp_on FROM users WHERE email=? OR username=?", [typed, typed]);
   // Counted per account, so switching between email and username gives no extra guesses.
-  const email = u?.email ?? typed, okIp = await allow(`ip:${ip}`, 30, 9e5), okUser = await allow(`login:${email}`, 8, 9e5);
+  const email = u?.email ?? typed, okIp = await allow(`ip:${ip}`, 30, 9e5), okUser = await allow(`login:${email}`, 5, 9e5);
   if (!okIp || !okUser) return no("Too many attempts. Wait 15 minutes, then try again.");
   const good = await checkPassword(pw, u?.pass ?? (await DUMMY));
   if (!u || !u.active || !good) { await audit(null, "Failed sign-in", email, ip); return no("Those sign-in details don't match."); }

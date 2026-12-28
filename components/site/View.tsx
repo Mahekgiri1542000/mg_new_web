@@ -3,7 +3,7 @@ import type { Item } from "@/lib/content";
 import type { Settings } from "@/lib/settings";
 import { abs, crumbs, schemaFor, topicPosts } from "@/lib/seo";
 import { A, Art } from "./A";
-import { Blocks, Faq, PAD, PostCards, SIDE, cardsOf, day } from "./Blocks";
+import { Blocks, Faq, PAD, PostCards, SIDE, cardsOf, day, placesOf } from "./Blocks";
 import { Cover } from "./BlogIndex";
 import { Body, sectionsOf } from "./Article";
 import { ReadingBar, Share, Toc } from "./Post";
@@ -48,6 +48,7 @@ export function View({ i, every, s }: { i: Item; every: Item[]; s: Settings }) {
     const base = i.type === "location" && d.service ? every.find((x) => x.type === "service" && x.slug === d.service) : null;
     body = <><Crumbs i={i} every={every} /><section className="sh"><div><h1 className="h1 hp">{i.title}</h1><p className="ans quick">{d.answer}</p><div className="cta"><A href="/contact/" className="f b">Start a project</A><A href="/work/" className="o b ln">See live sites</A></div></div><Art k={d.art || base?.data.art} eager className="bob" /></section>
       <Blocks blocks={d.blocks} {...c} />
+      {i.type === "location" && d.level !== "service" && <section className="inv" style={PAD}><div className="hd" style={SIDE}><h2 className="h2 ttl">Every service in {d.place}</h2><p>One person for all of it. Pick a service to see what is included.</p></div><div className="mgs sgr">{(placesOf(every).find((x) => x.path === `/${i.slug.split("/")[0]}/`)?.services ?? []).map((x) => <A key={x.name} href={x.path} className="mi"><Art k={x.art} /><span style={{ minWidth: 0 }}><b>{x.name}</b><i>{x.tip}</i></span></A>)}</div></section>}
       {(near.length > 0 || base) && <nav className="w" aria-label="Related pages"><h2 className="h2 ttl" style={{ fontSize: "clamp(34px,4vw,56px)", marginBottom: 20 }}>{i.type === "service" ? "Local pages for this service" : "Related pages"}</h2><div className="flt" style={{ margin: 0 }}>{base && <A className="o rlk" href={base.path}>{base.data.name}</A>}{near.map((x) => <A className="o rlk" key={x.id} href={x.path}>{x.title}</A>)}</div></nav>}</>;
   } else body = <>{!["/"].includes(i.path) && i.path.split("/").filter(Boolean).length > 1 && <Crumbs i={i} every={every} />}<Blocks blocks={d.blocks} {...c} /></>;
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaFor(i, every, s) }} />{body}</>;

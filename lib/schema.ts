@@ -40,7 +40,7 @@ export const BLOCKS: Record<string, { name: string; group: string; note: string;
   clients: { name: "Client types", group: "Work", note: "Pulled from Work items that have a client type.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
   servicesShelf: { name: "Services shelf", group: "Services", note: "Pulled from Services.", fields: [t("title", "Heading"), a("intro", "Intro")] },
   serviceGrid: { name: "Services grid", group: "Services", note: "All services as cards.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
-  locationLinks: { name: "Location links", group: "Services", note: "Pulled from Locations.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
+  locationLinks: { name: "Places and services", group: "Services", note: "Every service in every country, with live local time.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
   blogIndex: { name: "Blog with search", group: "Start of page", note: "Heading, search, featured guide and topic filters.", fields: [t("title", "Heading"), a("intro", "Intro"), t("hint", "Search hint")] },
   topicList: { name: "Blog topics", group: "Blog", note: "Every topic with its number of guides.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
   postList: { name: "Blog posts", group: "Blog", note: "Latest published posts.", fields: [t("title", "Heading"), a("intro", "Intro"), sel("limit", "How many", [["3", "3"], ["6", "6"], ["0", "All"]]), invert] },

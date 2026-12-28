@@ -1,6 +1,7 @@
 /**
  * Fills an empty database.
  *   --missing  adds starter items that do not exist yet
+ *   --update   updates starter items nobody has edited, and never brings back deleted ones
  *   --refresh  also updates starter items nobody has edited. Edited items are never changed.
  */
 import { readFileSync } from "node:fs";
@@ -12,11 +13,12 @@ import { locations, pages, services, work, type Seed } from "../seed/content";
 
 const live = JSON.parse(readFileSync("seed/work-live.json", "utf8")) as Record<string, any>;
 const META: Record<string, [string, string]> = JSON.parse(readFileSync("seed/page-meta.json", "utf8"));
-const REFRESH = process.argv.includes("--refresh"), MISSING = REFRESH || process.argv.includes("--missing"), START = Date.now();
+const UPDATE = process.argv.includes("--update"), REFRESH = UPDATE || process.argv.includes("--refresh"), MISSING = (REFRESH && !UPDATE) || process.argv.includes("--missing"), START = Date.now();
 let added = 0, updated = 0, kept = 0;
 async function put(type: TypeKey, s: Seed, sort: number) {
   const old = await one<any>("SELECT id,title,data,seo,created_at,updated_at FROM content WHERE type=? AND slug=?", [type, s.slug]);
   if (old && (!REFRESH || old.created_at !== old.updated_at)) { kept++; return; }
+  if (!old && UPDATE) return;
   const now = type === "post" ? START - sort * 6e4 : Date.now(), T = TYPES[type], m = type === "page" ? META[s.slug] : undefined;
   const data: any = cleanFields(T.fields, s.data);
   if (T.blocks) data.blocks = cleanBlocks(s.data.blocks.map((b: any, i: number) => ({ ...b, id: `s${i + 1}` })));
@@ -30,7 +32,7 @@ async function put(type: TypeKey, s: Seed, sort: number) {
   added++;
 }
 async function main() {
-  if ((await all("SELECT id FROM content LIMIT 1")).length && !MISSING) { console.log("The database already has content, so nothing was changed. Add --missing to restore deleted starter content."); return; }
+  if ((await all("SELECT id FROM content LIMIT 1")).length && !MISSING && !UPDATE) { console.log("The database already has content, so nothing was changed. Add --missing to restore deleted starter content."); return; }
   for (const [type, list] of [["page", pages], ["service", services], ["location", locations], ["topic", topics], ["post", posts]] as [TypeKey, Seed[]][]) for (const [i, s] of list.entries()) await put(type, s, i);
   for (const [i, [host, slug, image, what, cat, client, place, title]] of work.entries()) {
     const l = live[slug], m: string[] = l?.meta ?? [], at = (k: string) => (m.indexOf(k) > 0 ? m[m.indexOf(k) + 1] : ""), desc = what || m[m.indexOf(host) + 1] || "";

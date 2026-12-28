@@ -1,44 +1,50 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { GATE_COOKIE, GATE_DAYS, adminPath, gateOpen, gateValue } from "@/lib/gate";
+
+/** Addresses only attackers and bots ask for. They get a tiny answer and never reach the site. */
+const PROBE = /(^|\/)(\.(?!well-known\/)|wp-(admin|login|content|includes|json)|xmlrpc|phpmyadmin|cgi-bin|vendor\/)|\.(php\d?|aspx?|jsp|env|sql|bak|ini|log|ya?ml|sh)$/i;
+const plain = (text: string, status: number) => new NextResponse(text, { status, headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" } });
 
 /**
- * Content Security Policy.
- * Admin pages render per request, so they get a strict policy with a one-time nonce.
- * Public pages are cached for speed, so a nonce is not possible there; they still block
+ * Admin pages render per request, so they get a strict Content Security Policy with a one-time
+ * nonce. Public pages are cached for speed, so a nonce is not possible there; they still block
  * every outside script, frame, form target and plugin.
  */
 export function proxy(req: NextRequest) {
-  try { decodeURIComponent(req.nextUrl.pathname); } catch { return new NextResponse("Bad request", { status: 400 }); }
-  const admin = req.nextUrl.pathname.startsWith("/admin");
-  const dev = process.env.NODE_ENV !== "production";
-  const nonce = btoa(crypto.randomUUID());
+  let path: string;
+  try { path = decodeURIComponent(req.nextUrl.pathname); } catch { return plain("Bad request", 400); }
+  if (path.length > 300 || path.split("/").length > 9 || PROBE.test(path)) return plain("Not found", 404);
+
+  const secret = adminPath();
+  if (secret && path.replace(/\/+$/, "") === `/${secret}`) {
+    const res = NextResponse.redirect(new URL("/admin/login/", publicUrl(req)), 303);
+    res.cookies.set(GATE_COOKIE, gateValue(), { httpOnly: true, secure: GATE_COOKIE.startsWith("__Host-"), sameSite: "lax", path: "/", maxAge: GATE_DAYS * 86400 });
+    res.headers.set("Cache-Control", "no-store"); res.headers.set("X-Robots-Tag", "noindex, nofollow"); res.headers.set("Referrer-Policy", "no-referrer");
+    return res;
+  }
+  const admin = /^\/admin(\/|$)/i.test(path);
+  // The same page as any other missing address, so it gives nothing away.
+  if (admin && !gateOpen(req.cookies.get(GATE_COOKIE)?.value)) return NextResponse.rewrite(new URL("/page-not-found/", req.url), { headers: { "Cache-Control": "no-store" } });
+
+  const dev = process.env.NODE_ENV !== "production", nonce = btoa(crypto.randomUUID());
   const script = admin
     ? `'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`
     : `'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`;
   const csp = [
-    "default-src 'self'",
-    `script-src ${script}`,
-    "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
-    "font-src 'self'",
-    `connect-src 'self'${dev ? " ws:" : ""}`,
-    "object-src 'none'",
-    "base-uri 'self'",
-    "form-action 'self'",
-    "frame-ancestors 'none'",
+    "default-src 'self'", `script-src ${script}`, "script-src-attr 'none'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self'",
+    `connect-src 'self'${dev ? " ws:" : ""}`, "object-src 'none'", "frame-src 'none'", "worker-src 'self'", "manifest-src 'self'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
   ].join("; ");
-
   const h = new Headers(req.headers);
-  if (admin) {
-    h.set("x-nonce", nonce);
-    h.set("content-security-policy", csp);
-  }
+  if (admin) { h.set("x-nonce", nonce); h.set("content-security-policy", csp); }
   const res = NextResponse.next({ request: { headers: h } });
   res.headers.set("Content-Security-Policy", csp);
-  if (admin) {
-    res.headers.set("X-Robots-Tag", "noindex, nofollow");
-    res.headers.set("Cache-Control", "no-store");
-  }
+  if (admin) { res.headers.set("X-Robots-Tag", "noindex, nofollow"); res.headers.set("Cache-Control", "no-store"); res.headers.set("Referrer-Policy", "same-origin"); }
   return res;
+}
+/** Behind a host's proxy the app sees an internal address, so the redirect uses the one the visitor typed. */
+function publicUrl(req: NextRequest) {
+  const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
+  return host ? `${(req.headers.get("x-forwarded-proto") || req.nextUrl.protocol).replace(/:$/, "").split(",")[0]}://${host}` : req.url;
 }
 
 export const config = { matcher: ["/((?!_next/static|_next/image|art/|media/|favicon).*)"] };
