@@ -2,22 +2,23 @@
 
 What is done, what is next, and what is waiting on a decision. Newest work goes at the top of the log.
 
-**Status:** built and tested on a local computer. Not online yet.
+**Status:** live on the test address `early-gray-heron-71.hostingersite.com`. The current WordPress site at `mahekgiri.com` has not been switched yet.
 
 ## To do
 
 | Task | Waiting on |
 |---|---|
-| Sign in to the Hostinger connector, and confirm the plan | Owner |
-| After the first deploy, deploy again and check that content and pictures are still there | Hosting |
+| Upload one picture in the live admin and check that it shows | Owner |
 | Read and approve the service, country, city and privacy text, and 12 of the 13 blog guides | Owner |
 | Confirm experience: the site says "4+ years", the old site says "5+ years" | Owner |
 | Replace the temporary York Chutes link (`tempurl.host`) | Owner |
 | Add street address and Google Business Profile link in Settings | Owner |
 | List other Indian cities really served, then add pages for them | Owner |
 | Add email (SMTP) details, then test that lead emails arrive | Owner |
-| Put the site online with HTTPS and daily backups of `data` | Hosting |
-| Submit the sitemap in Google Search Console and Bing Webmaster Tools | Site online |
+| Set up regular backups of the `mg-data` folder on Hostinger | Owner |
+| Back up WordPress, then switch `mahekgiri.com` to the new site | Owner |
+| Submit the sitemap in Google Search Console and Bing Webmaster Tools | After the switch |
+| Optional: sign in to the Hostinger connector | Owner |
 
 ## Log
 
@@ -30,7 +31,7 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 - The admin can be hidden behind a secret address (`ADMIN_PATH`). Without it, `/admin` looks like any missing page.
 - Stronger sign-in: 5 attempts instead of 8, stricter session cookie, and common attack addresses are blocked.
 - Later builds update starter content nobody has edited. Edited and deleted items are left alone.
-- Not on the live site yet: waiting for "push in the both", plus the secret address in Hostinger.
+- Published to the test address on 28 December 2026.
 
 ### Usernames and one-step publishing
 
