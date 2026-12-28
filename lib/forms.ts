@@ -14,14 +14,15 @@ export const newField = (): FormField => f(`c_${Math.random().toString(36).slice
 export const DEFAULT_FORMS: FormDef[] = [
   { id: "ticket", name: "Contact ticket", button: "$ send --now", done: "Sent. I'll reply within 1 working day.", fields: [
     f("name", "Name", "text", { required: true, placeholder: "Your name" }), f("email", "Email", "email", { required: true, placeholder: "you@company.com" }),
-    f("kind", "Type", "choice", { options: ["Custom theme / plugin", "Figma / PSD → WordPress", "Elementor / Divi build", "Custom CMS", "SaaS-based solution", "AI-based solution", "SEO & site speed", "Google Ads / Meta Ads", "GHL automation / integrations", "Ongoing maintenance"] }),
+    f("phone", "Phone or WhatsApp", "phone", { required: true, placeholder: "+91 98765 43210" }),
+    f("kind", "Type", "choice", { required: true, options: ["Custom theme / plugin", "Figma / PSD → WordPress", "Elementor / Divi build", "Custom CMS", "SaaS-based solution", "AI-based solution", "SEO & site speed", "Google Ads / Meta Ads", "GHL automation / integrations", "Ongoing maintenance"] }),
     f("message", "Message", "area", { required: true, placeholder: "Tell me about the project…" })] },
   { id: "brief", name: "Project brief", button: "Seal the envelope", done: "Sent. I'll reply within 1 working day.", fields: [
-    f("kind", "What do you need?", "multi", { step: 1, options: ["Custom theme", "Plugin / integration", "Figma / PSD → WordPress", "Elementor / Divi", "Custom CMS", "SaaS-based solution", "AI-based solution", "Performance", "Technical SEO", "AEO / GEO", "GoHighLevel", "Google Ads", "Meta Ads", "Maintenance", "Something else"] }),
-    f("budget", "Budget", "choice", { step: 2, options: ["not sure yet", "under $1k", "$1k to $3k", "$3k to $8k", "$8k or more"] }), f("launch", "When do you want to launch?", "choice", { step: 2, options: ["as soon as possible", "within a month", "in 1 to 3 months", "later, just exploring"] }),
+    f("kind", "What do you need?", "multi", { step: 1, required: true, options: ["Custom theme", "Plugin / integration", "Figma / PSD → WordPress", "Elementor / Divi", "Custom CMS", "SaaS-based solution", "AI-based solution", "Performance", "Technical SEO", "AEO / GEO", "GoHighLevel", "Google Ads", "Meta Ads", "Maintenance", "Something else"] }),
+    f("budget", "Budget", "choice", { step: 2, required: true, options: ["not sure yet", "under $1k", "$1k to $3k", "$3k to $8k", "$8k or more"] }), f("launch", "When do you want to launch?", "choice", { step: 2, required: true, options: ["as soon as possible", "within a month", "in 1 to 3 months", "later, just exploring"] }),
     f("website", "Current website, optional", "url", { step: 2, placeholder: "https://" }), f("design", "Design link, optional", "url", { step: 2, placeholder: "Figma, Drive or Dropbox link" }),
     f("message", "What are you building?", "area", { step: 3, required: true, placeholder: "For example: a new site for my clinic, with online booking" }), f("name", "Your name", "text", { step: 3, required: true }), f("email", "Your email", "email", { step: 3, required: true, placeholder: "you@company.com" }),
-    f("company", "Company, optional", "text", { step: 3 }), f("nda", "I need an NDA before sharing details", "check", { step: 3 })] },
+    f("phone", "Phone or WhatsApp", "phone", { step: 3, required: true, placeholder: "+91 98765 43210" }), f("company", "Company, optional", "text", { step: 3 }), f("nda", "I need an NDA before sharing details", "check", { step: 3 })] },
 ];
 
 const str = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
@@ -48,12 +49,12 @@ export const blank = (d: FormDef): Answers => Object.fromEntries(d.fields.map((x
 export function fieldProblem(x: FormField, v: unknown): string {
   const L = x.label.replace(/, optional$/i, "").replace(/[?.:]$/, ""), s = typeof v === "string" ? v.trim() : "";
   if (x.kind === "check") return x.required && v !== true ? `Please tick “${L}”.` : "";
-  if (x.kind === "multi") { const l = Array.isArray(v) ? v : []; return l.some((o) => !x.options.includes(o)) ? `Choose from the list for “${L}”.` : x.required && !l.length ? `Pick at least one for “${L}”.` : ""; }
-  if (!s) return !x.required ? "" : x.id === "name" ? "Add your name." : x.kind === "email" ? "Add an email like you@company.com." : x.id === "message" ? "Add a line about the project." : `Please fill in “${L}”.`;
+  if (x.kind === "multi") { const l = Array.isArray(v) ? v : []; return l.some((o) => !x.options.includes(o)) ? `Choose from the list for “${L}”.` : x.required && !l.length ? "Pick at least one." : ""; }
+  if (!s) return !x.required ? "" : x.id === "name" ? "Add your name." : x.kind === "email" ? "Add an email like you@company.com." : x.kind === "phone" ? "Add a phone number like +91 98765 43210." : x.id === "message" ? "Add a line about the project." : `Please fill in “${L}”.`;
   if (s.length > (x.kind === "area" ? 5000 : 300)) return `“${L}” is too long.`;
   if ((x.kind === "select" || x.kind === "choice") && !x.options.includes(s)) return `Choose from the list for “${L}”.`;
   if (x.kind === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return "Add an email like you@company.com.";
-  if (x.kind === "phone" && !/^[+()\d][\d\s().-]{5,24}$/.test(s)) return `“${L}” doesn't look like a phone number.`;
+  if (x.kind === "phone" && !/^[+()\d][\d\s().-]{5,24}$/.test(s)) return "Add a phone number like +91 98765 43210.";
   if (x.kind === "number" && !Number.isFinite(Number(s))) return `“${L}” has to be a number.`;
   if (x.kind === "date" && !/^\d{4}-\d{2}-\d{2}$/.test(s)) return `“${L}” has to be a date.`;
   return "";

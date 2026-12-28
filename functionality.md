@@ -13,6 +13,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Work | Filter by industry and a case study for each site |
 | Locations | Country, city and local service pages, each listing every service |
 | Every service, anywhere | Pick a country to see all services, local time and shared hours |
+| Required form fields | Name, email, phone or WhatsApp, type of work and message. The brief also needs a budget and launch time. Marked with a star. Can be changed in the admin under Forms |
 | Footer clock | Live time in Rajkot, working status and the visitor's own time |
 | Footer animation | A moving line of website parts in the chosen colours. Pauses under the mouse, stays still for visitors who prefer less motion, and can be switched off in Settings |
 | Sitemap page | Every published page in one list, updated automatically |

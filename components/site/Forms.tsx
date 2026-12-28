@@ -28,24 +28,33 @@ function useForm(def: FormDef, before?: (id: string) => void) {
     try { const r = await sendLead({ form: def.id, values: f, page, trap: trap.current?.value ?? "", ms: Date.now() - born.current }); setState(r.ok ? "sent" : "fail"); setNote(r.note); return r.ok; }
     catch { setState("fail"); setNote("That didn't go through. Check your connection and try again."); return false; }
   };
-  return { f, put, err, state, note, send, trap, reset: () => { setF(blank(def)); setErr({}); setState(""); } };
+  /** Checks one step before moving on. The message is read out, and typed fields also get the cursor. */
+  const check = (list: FormField[]) => {
+    const x = Object.fromEntries(list.map((q) => [q.id, fieldProblem(q, f[q.id])]).filter((q) => q[1])); setErr((o) => ({ ...o, ...x }));
+    const first = list.find((q) => x[q.id]); if (first && !["multi", "choice"].includes(first.kind)) setTimeout(() => document.getElementById(`${def.id}-${first.id}`)?.focus(), 30);
+    return !first;
+  };
+  return { f, put, err, state, note, send, check, trap, reset: () => { setF(blank(def)); setErr({}); setState(""); } };
 }
 type S = ReturnType<typeof useForm>;
+/** The star people see. Screen readers get the same from aria-required. */
+const Star = ({ q }: { q: FormField }) => (q.required ? <span className="rq" aria-hidden="true"> *</span> : null);
+const Must = ({ list }: { list: FormField[] }) => (list.some((q) => q.required) ? <p className="rqn"><span className="rq">*</span> Required</p> : null);
 const AUTO: Record<string, string> = { name: "name", email: "email", company: "organization" };
 
 /** Draws any field from its settings. `tiles` and `bars` are the special looks from the design. */
 function Field({ q, s, form, look }: { q: FormField; s: S; form: string; look?: "tiles" | "bars" | "tabs" | "plain" }) {
   const id = `${form}-${q.id}`, v = s.f[q.id], bad = s.err[q.id], aria = { id, "aria-invalid": !!bad, "aria-describedby": bad ? `${id}-e` : undefined, "aria-required": q.required || undefined };
   const E = bad ? <span id={`${id}-e`} role="alert" className="er">{bad}</span> : null, set = (e: { target: { value: string } }) => s.put(q.id, e.target.value);
-  if (q.kind === "check") return <div className="wd2"><label className="cks"><input type="checkbox" checked={v === true} onChange={() => s.put(q.id, v !== true)} {...aria} />{q.label}</label>{E}</div>;
+  if (q.kind === "check") return <div className="wd2"><label className="cks"><input type="checkbox" checked={v === true} onChange={() => s.put(q.id, v !== true)} {...aria} /><span>{q.label}<Star q={q} /></span></label>{E}</div>;
   if (q.kind === "choice" || q.kind === "multi") {
     const on = (o: string) => (Array.isArray(v) ? v.includes(o) : v === o), pick = (o: string) => s.put(q.id, q.kind === "multi" ? (Array.isArray(v) && v.includes(o) ? v.filter((y) => y !== o) : [...(Array.isArray(v) ? v : []), o]) : !q.required && v === o && !KNOWN.includes(q.id) ? "" : o);
     const g = { role: "group", "aria-labelledby": `${id}-l`, id, tabIndex: -1 };
     if (look === "tiles") return <div className="wd2"><span id={`${id}-l`} className="vh">{q.label}</span><div className="tg" {...g}>{q.options.map((o) => <button key={o} type="button" aria-pressed={on(o)} onClick={() => pick(o)}>{picOf(o) ? <Art k={picOf(o)} eager /> : <i aria-hidden="true">?</i>}{o}<svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="square" aria-hidden="true"><path d="M3 10l5 5 9-10" /></svg></button>)}</div>{E}</div>;
     if (look === "bars") return <div className="wd2"><span id={`${id}-l`} className="vh">{q.label}</span><div className="bd2" {...g} style={{ gridTemplateColumns: `repeat(${Math.max(1, q.options.length)}, minmax(0, 1fr))` }}>{q.options.map((o, i) => <button key={o} type="button" style={{ "--i": i } as React.CSSProperties} aria-pressed={on(o)} onClick={() => pick(o)}>{cap(o)}</button>)}</div>{E}</div>;
-    return <div className="wd2">{look === "tabs" ? <h3 id={`${id}-l`}>{q.label}</h3> : <span id={`${id}-l`} style={{ fontWeight: 600 }}>{q.label}</span>}<div className={look === "tabs" ? "lc2" : "tps"} {...g}>{q.options.map((o) => <button key={o} type="button" aria-pressed={on(o)} onClick={() => pick(o)}>{look === "tabs" ? cap(o) : o}</button>)}</div>{E}</div>;
+    return <div className="wd2">{look === "tabs" ? <h3 id={`${id}-l`}>{q.label}<Star q={q} /></h3> : <span id={`${id}-l`} style={{ fontWeight: 600 }}>{q.label}<Star q={q} /></span>}<div className={look === "tabs" ? "lc2" : "tps"} {...g}>{q.options.map((o) => <button key={o} type="button" aria-pressed={on(o)} onClick={() => pick(o)}>{look === "tabs" ? cap(o) : o}</button>)}</div>{E}</div>;
   }
-  return <label className={q.kind === "area" ? "wd2" : undefined}>{q.label}
+  return <label className={q.kind === "area" ? "wd2" : undefined}><span>{q.label}<Star q={q} /></span>
     {q.kind === "area" ? <textarea className="in" rows={form === "brief" ? 4 : 3} placeholder={q.placeholder} maxLength={5000} value={v as string} onChange={set} {...aria} />
       : q.kind === "select" ? <select className="in" value={v as string} onChange={set} {...aria}>{!q.required && <option value="">Choose…</option>}{q.options.map((o) => <option key={o}>{o}</option>)}</select>
       : <input className="in" type={{ phone: "tel", url: "url", email: "email", number: "number", date: "date" }[q.kind as string] ?? "text"} step={q.kind === "number" ? "any" : undefined} autoComplete={AUTO[q.id] ?? (q.kind === "phone" ? "tel" : q.kind === "email" ? "email" : undefined)} placeholder={q.placeholder} maxLength={300} value={v as string} onChange={set} {...aria} />}{E}</label>;
@@ -61,7 +70,7 @@ export function Ticket({ title, intro, def, children }: { title: string; intro: 
   return (
     <section id="contact" className="ct"><div className="w ctl"><h2 className="ttl">{title}</h2><p style={{ fontSize: 21, maxWidth: "28em" }}>{intro}</p>
       <div className="tc" aria-hidden="true"><div className="tcr"><div className="tcc inv"><div className="tcb"><span className="m">your ticket</span><b>{kind || def.name}</b><p className="tcm">{text(s.f.message) || "Your message appears here as you type."}</p><div className="tcf m"><span>from: {text(s.f.name) || "your name"}</span><span>reply to: {text(s.f.email) || "you@company.com"}</span></div></div><div className="tcs"><span>{s.state === "sent" ? "sent" : left ? `${left} to fill in` : "ready to send"}</span></div></div><Art k={picOf(kind) || "bolt"} className={`tca n${tn % 2}`} /></div></div></div>
-      <form method="post" className="inv w" noValidate onSubmit={(e) => { e.preventDefault(); s.send(); }}>
+      <form method="post" className="inv w" noValidate onSubmit={(e) => { e.preventDefault(); s.send(); }}><Must list={def.fields} />
         {def.fields.map((q) => <Field key={q.id} q={q} s={s} form={def.id} />)}<Trap r={s.trap} />
         {s.state === "sent" ? <><Status s={s} /><button type="button" className="o b ln" onClick={s.reset}>Send another</button></> : <><button type="submit" className="f b m" style={{ minHeight: 72 }} disabled={s.state === "busy"}>{s.state === "busy" ? "sending…" : def.button}</button><Status s={s} /></>}
       </form>{children}</section>
@@ -72,7 +81,7 @@ export function Ticket({ title, intro, def, children }: { title: string; intro: 
 export function PlainForm({ title, intro, def, inv, id }: { title: string; intro: string; def: FormDef; inv?: boolean; id?: string }) {
   const s = useForm(def);
   return <section id={id || "form"} className={`${inv ? "inv " : ""}w pform`}><div>{title && <h2 className="h2 ttl">{title}</h2>}{intro && <p className="ans">{intro}</p>}</div>
-    <form method="post" noValidate onSubmit={(e) => { e.preventDefault(); s.send(); }}>{s.state === "sent" ? <><p role="status" className="ans">{s.note}</p><button type="button" className="o b ln" onClick={s.reset}>Send another</button></> : <><div className="mr">{def.fields.map((q) => <Field key={q.id} q={q} s={s} form={def.id} />)}</div><Trap r={s.trap} /><button type="submit" className="f b" disabled={s.state === "busy"}>{s.state === "busy" ? "Sending…" : def.button}</button>{Object.values(s.err).some(Boolean) && <p className="ers" role="alert">Please check the marked fields.</p>}<Status s={s} /></>}</form></section>;
+    <form method="post" noValidate onSubmit={(e) => { e.preventDefault(); s.send(); }}>{s.state === "sent" ? <><p role="status" className="ans">{s.note}</p><button type="button" className="o b ln" onClick={s.reset}>Send another</button></> : <><Must list={def.fields} /><div className="mr">{def.fields.map((q) => <Field key={q.id} q={q} s={s} form={def.id} />)}</div><Trap r={s.trap} /><button type="submit" className="f b" disabled={s.state === "busy"}>{s.state === "busy" ? "Sending…" : def.button}</button>{Object.values(s.err).some(Boolean) && <p className="ers" role="alert">Please check the marked fields.</p>}<Status s={s} /></>}</form></section>;
 }
 
 const STEPS = ["What you need", "Budget and time", "About you"];
@@ -86,19 +95,20 @@ export function Brief(p: { title: string; intro: string; status: string; def: Fo
   // Moves keyboard and screen reader users to the new step's heading.
   useEffect(() => { if (moved.current) box.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true }); }, [step]);
   const has = (id: string) => def.fields.some((q) => q.id === id), pick = Array.isArray(s.f.kind) ? s.f.kind : [], art = [...new Set(pick.map(picOf).filter(Boolean))].slice(0, 6);
-  const parts = ["kind", "name", "email", "message"].filter(has), have = parts.filter((k) => (k === "kind" ? pick.length : text(s.f[k]))).length;
+  const parts = def.fields.filter((q) => q.required || ["kind", "name", "email", "message"].includes(q.id)), have = parts.filter((q) => (q.kind === "multi" ? (s.f[q.id] as string[])?.length : q.kind === "check" ? s.f[q.id] === true : text(s.f[q.id])) && !fieldProblem(q, s.f[q.id])).length;
   const extra = def.fields.filter((q) => !KNOWN.includes(q.id) && (q.kind === "check" ? s.f[q.id] === true : q.kind === "multi" ? (s.f[q.id] as string[])?.length : text(s.f[q.id])));
   const errs = def.fields.filter((q) => q.step === step && s.err[q.id]).length > 0;
+  const on = () => { if (next && s.check(by(step))) go(next); };
   const lookOf = (q: FormField) => (q.id === "kind" ? "tiles" : q.id === "budget" ? "bars" : q.kind === "choice" || q.kind === "multi" ? "tabs" : "plain") as "tiles" | "bars" | "tabs" | "plain";
   return (
     <section><div className="hero"><h1 className="hc" style={{ whiteSpace: "normal" }}>{p.title}</h1></div>
       <div className="lh"><p>{p.intro}</p>{p.status && <p className="st8"><i />{p.status}</p>}</div>
-      <form method="post" className="bf" id="contact" noValidate onSubmit={(e) => { e.preventDefault(); if (sent) return; if (next) go(next); else s.send(); }}><div className="bfl inv">
+      <form method="post" className="bf" id="contact" noValidate onSubmit={(e) => { e.preventDefault(); if (sent) return; if (next) on(); else s.send(); }}><div className="bfl inv">
         <div className="stp" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>{steps.map((n, i) => <button key={n} type="button" aria-current={step === n ? "step" : undefined} onClick={() => go(n)}><b>{i + 1}</b>{STEPS[n - 1]}</button>)}</div>
-        <div className="sbd" ref={box}><h2 tabIndex={-1}>{HEAD[step - 1][0]}</h2><p className="hp">{HEAD[step - 1][1]}</p>
+        <div className="sbd" ref={box}><h2 tabIndex={-1}>{HEAD[step - 1][0]}</h2><p className="hp">{step === 1 && def.fields.some((q) => q.id === "kind" && q.required) ? "Pick at least one, or as many as you like. Each one puts a stamp on your envelope." : HEAD[step - 1][1]}</p>{step > 1 && <Must list={by(step)} />}
           <div className="mr">{by(step).map((q) => <Field key={q.id} q={q} s={s} form={def.id} look={lookOf(q)} />)}</div><Trap r={s.trap} />
           {(errs || s.state === "fail") && <p className="ers" role="alert" style={{ marginTop: 14 }}>{errs ? "Please check the marked fields." : s.note}</p>}
-          <div className="nx2">{/* Keys keep these as separate buttons. Without them the click on Next also lands on the send button that replaces it. */}{sent ? <button key="again" type="button" className="f b" onClick={() => { s.reset(); go(steps[0]); }}>Write another</button> : next ? <button key={`next${step}`} type="button" className="f b" onClick={() => go(next)}>{next === 3 && step === 1 ? "Next: about you" : HEAD[step - 1][2]}</button> : <button key="send" type="submit" className="f b" disabled={s.state === "busy"}>{s.state === "busy" ? "Sending…" : def.button}</button>}{!sent && prev && <button key="back" type="button" className="bk2" onClick={() => go(prev)}>Back</button>}</div>
+          <div className="nx2">{/* Keys keep these as separate buttons. Without them the click on Next also lands on the send button that replaces it. */}{sent ? <button key="again" type="button" className="f b" onClick={() => { s.reset(); go(steps[0]); }}>Write another</button> : next ? <button key={`next${step}`} type="button" className="f b" onClick={on}>{next === 3 && step === 1 ? "Next: about you" : HEAD[step - 1][2]}</button> : <button key="send" type="submit" className="f b" disabled={s.state === "busy"}>{s.state === "busy" ? "Sending…" : def.button}</button>}{!sent && prev && <button key="back" type="button" className="bk2" onClick={() => go(prev)}>Back</button>}</div>
         </div></div>
         <div className="bfr"><div className="stg"><p style={{ fontSize: 20, fontWeight: 600, marginBottom: 22 }} role="status">{sent ? s.note : have === parts.length ? "All set. Seal the envelope to send it." : `Your letter writes itself: ${have} of ${parts.length} parts done`}</p>
           <div style={{ position: "relative", overflow: "clip" }}><div className="pap inv" style={{ "--dn": sent ? "42%" : `${(parts.length - have) * 9}px` } as React.CSSProperties}><p className="hi2">Hi Mahek,</p>

@@ -53,3 +53,5 @@ html.dark{color-scheme:dark}html.light{color-scheme:light}
 /* Forms made in the admin */
 .pform{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px clamp(40px,6vw,90px)}.pform form{gap:26px;justify-content:flex-start}.pform .b{align-self:flex-start}.pform .ans{font-size:clamp(20px,1.7vw,24px);line-height:1.42;margin-top:20px}select.in{cursor:pointer}select.in option{background:#fff;color:#000}.sbd .mr>.wd2>h3{margin-top:10px}.pg [role=group]:focus{outline:none}.pg .cks+.er{display:block}
 @media (max-width:960px){.pform{grid-template-columns:minmax(0,1fr)}.pform .b{width:100%}}
+/* Required marks */
+.rq{color:var(--ht);font-weight:700}.pg .rqn{font-size:16px;color:var(--mut);margin:0}.sbd .rqn{margin:-14px 0 18px}.pform .rqn{margin-bottom:-6px}

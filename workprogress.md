@@ -22,6 +22,15 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### Required fields in the forms
+
+- Both forms now have a required "Phone or WhatsApp" field.
+- The brief also requires at least one service, a budget and a launch time. "Next" stays on the step until its required fields are filled in.
+- Required fields show a star. Company, website, design link and NDA are still optional.
+- The privacy page now mentions the phone number.
+- Checked on desktop and phone: both forms, sign-in, admin, design page and accessibility.
+- Not on the live site yet: waiting for the owner to say push.
+
 ### Contact form fix
 
 - Tested both forms on the live test site. Found and fixed a bug in the project brief: the click on "Next" also pressed "Send". Visitors saw errors before typing, and going Back and then Next sent the message by itself.
