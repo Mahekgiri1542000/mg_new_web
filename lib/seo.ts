@@ -45,9 +45,14 @@ export function crumbs(i: Item, every: Item[]) {
     const p = every.find((x) => x.path === path);
     if (p) out.push({ name: p.data.name || p.data.place?.replace(/^the /, "") || p.title, path });
   });
+  const topic = i.type === "post" && every.find((x) => x.type === "topic" && x.slug === i.data.topic);
+  if (topic) out.push({ name: topic.data.name, path: topic.path });
   out.push({ name: i.data.name || i.data.host || (i.data.level !== "service" && i.data.place?.replace(/^the /, "")) || i.title, path: i.path });
   return out;
 }
+
+/** Guides in a topic, in reading order. */
+export const topicPosts = (slug: string, every: Item[]) => every.filter((x) => x.type === "post" && x.data.topic === slug).sort((a, b) => (Number(a.data.order) || 99) - (Number(b.data.order) || 99) || (b.published_at ?? 0) - (a.published_at ?? 0));
 
 const drop = (o: any): any => {
   if (Array.isArray(o)) return o.map(drop).filter((x) => x !== undefined);
@@ -81,7 +86,7 @@ export function schemaFor(i: Item, every: Item[], s: Settings) {
       hasOfferCatalog: { "@type": "OfferCatalog", name: "Services", itemListElement: every.filter((x) => x.type === "service").map((x) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: x.data.name, url: abs(x.path) } })) },
     },
   );
-  const pageType = i.slug === "about" ? "ProfilePage" : i.slug === "contact" ? "ContactPage" : ["blog", "work", "services", "locations"].includes(i.slug) ? "CollectionPage" : "WebPage";
+  const pageType = i.type === "topic" ? "CollectionPage" : i.slug === "about" ? "ProfilePage" : i.slug === "contact" ? "ContactPage" : ["blog", "work", "services", "locations"].includes(i.slug) ? "CollectionPage" : "WebPage";
   g.push({
     "@type": pageType, "@id": page, url, name: i.seo.title || i.title, description: descOf(i, s), inLanguage: i.data.lang?.startsWith("en-") ? i.data.lang : "en", isPartOf: { "@id": site }, about: { "@id": pageType === "ProfilePage" ? person : org },
     mainEntity: pageType === "ProfilePage" ? { "@id": person } : undefined, datePublished: new Date(i.published_at ?? i.created_at).toISOString(), dateModified: new Date(i.updated_at).toISOString(),
@@ -92,7 +97,8 @@ export function schemaFor(i: Item, every: Item[], s: Settings) {
     const base = every.find((x) => x.type === "service" && x.slug === i.data.service);
     g.push({ "@type": "Service", "@id": `${url}#service`, name: i.data.name || i.title, serviceType: base?.data.name || i.data.name, description: i.data.answer, url, provider: { "@id": org }, areaServed: i.type === "location" ? { "@type": i.data.country && i.slug.split("/").length < 3 ? "Country" : "Place", name: i.data.place } : b.areas.map((name) => ({ "@type": "Place", name })) });
   }
-  if (i.type === "post") g.push({ "@type": "BlogPosting", "@id": `${url}#article`, headline: i.title, description: descOf(i, s), abstract: i.data.answer, image: abs(i.data.image || `/og/${i.id}/`), datePublished: new Date(i.published_at ?? i.created_at).toISOString(), dateModified: new Date(i.updated_at).toISOString(), author: { "@id": person }, publisher: { "@id": person }, mainEntityOfPage: { "@id": page }, articleSection: i.data.category, wordCount: plain(i.data.html ?? "").split(" ").length, inLanguage: "en" });
+  if (i.type === "post") g.push({ "@type": "BlogPosting", "@id": `${url}#article`, headline: i.title, description: descOf(i, s), abstract: i.data.answer, image: abs(`/og/${i.id}/`), datePublished: new Date(i.published_at ?? i.created_at).toISOString(), dateModified: new Date(i.updated_at).toISOString(), author: { "@id": person }, publisher: { "@id": person }, mainEntityOfPage: { "@id": page }, articleSection: every.find((x) => x.type === "topic" && x.slug === i.data.topic)?.data.name, wordCount: plain(i.data.html ?? "").split(" ").length, inLanguage: "en" });
+  if (i.type === "topic") g.push({ "@type": "ItemList", "@id": `${url}#guides`, name: i.data.name, itemListElement: topicPosts(i.slug, every).map((p, n) => ({ "@type": "ListItem", position: n + 1, name: p.title, url: abs(p.path) })) });
   if (i.type === "work") g.push({ "@type": "CreativeWork", "@id": `${url}#work`, name: `${i.data.host}: WordPress website`, headline: i.title, description: i.data.what, url, image: i.data.image ? abs(i.data.image) : undefined, creator: { "@id": person }, genre: "WordPress website development", about: { "@type": "WebSite", name: i.data.host, url: i.data.url } });
   if (faq.length) g.push({ "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
   if (i.seo.schema) try { const x = JSON.parse(i.seo.schema); g.push(...(Array.isArray(x) ? x : [x])); } catch { /* the editor reports invalid JSON before saving */ }

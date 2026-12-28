@@ -1,5 +1,5 @@
 "use server";
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomInt } from "node:crypto";
 import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { revalidatePath } from "next/cache";
@@ -8,11 +8,11 @@ import * as OTPAuth from "otpauth";
 import QRCode from "qrcode";
 import { all, allow, audit, clearHits, one, run } from "@/lib/db";
 import { authorize, clientIp, endOtherSessions, endSession, getUser, startSession, type User } from "@/lib/auth";
-import { checkPassword, hashPassword, passwordProblem, seal, unseal } from "@/lib/crypto";
+import { checkPassword, hashPassword, passwordProblem, seal, sha, unseal } from "@/lib/crypto";
 import { cleanBlocks, cleanFields, safeUrl, slugify } from "@/lib/clean";
 import { SEO_FIELDS, TYPES, isType, pathOf, type TypeKey } from "@/lib/schema";
 import { LINK_FIELDS, SETTING_GROUPS } from "@/lib/settings";
-import { ROLES, can, type Permission, type Role } from "@/lib/roles";
+import { ROLES, can, needsTwoStep, type Permission, type Role } from "@/lib/roles";
 import { UPLOADS } from "@/lib/uploads";
 
 export type Result = { ok: boolean; note: string; id?: number; src?: string; at?: number; [k: string]: unknown };
@@ -38,6 +38,18 @@ async function codeOk(userId: number, email: string, sealed: string, code: strin
   const step = Math.floor(Date.now() / 30000) + delta;
   return (await run("UPDATE users SET totp_last=? WHERE id=? AND totp_last<?", [step, userId, step])).changes === 1;
 }
+/** Ten one-time codes for when the phone is lost. Only scrambled copies are stored. */
+const LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+async function newBackupCodes(userId: number) {
+  const codes = Array.from({ length: 10 }, () => { const c = Array.from({ length: 10 }, () => LETTERS[randomInt(LETTERS.length)]).join(""); return `${c.slice(0, 5)}-${c.slice(5)}`; });
+  await run("UPDATE users SET backup=? WHERE id=?", [JSON.stringify(codes.map((c) => sha(c.replace("-", "")))), userId]);
+  return codes;
+}
+async function useBackupCode(userId: number, code: string) {
+  const h = sha(code.toUpperCase().replace(/[^A-Z0-9]/g, "")), r = await one<{ backup: string }>("SELECT backup FROM users WHERE id=?", [userId]), list: string[] = JSON.parse(r?.backup || "[]");
+  if (!list.includes(h)) return false;
+  return (await run("UPDATE users SET backup=? WHERE id=? AND backup=?", [JSON.stringify(list.filter((x) => x !== h)), userId, r!.backup])).changes === 1;
+}
 export async function login(f: { email: string; password: string; code?: string }): Promise<Result> {
   const email = String(f.email ?? "").trim().toLowerCase().slice(0, 200), pw = String(f.password ?? "").slice(0, 200), ip = await clientIp();
   const okIp = await allow(`ip:${ip}`, 30, 9e5), okUser = await allow(`login:${email}`, 8, 9e5);
@@ -47,7 +59,9 @@ export async function login(f: { email: string; password: string; code?: string 
   if (!u || !u.active || !good) { await audit(null, "Failed sign-in", email, ip); return no("That email and password don't match."); }
   if (u.totp_on) {
     if (!f.code) return { ok: false, note: "", needCode: true };
-    if (!(await codeOk(u.id, email, u.totp, String(f.code)))) { await audit(u.name, "Failed sign-in code", email, ip); return { ok: false, note: "That code didn't work. Wait for the next one and try again.", needCode: true }; }
+    const code = String(f.code).slice(0, 20), byApp = await codeOk(u.id, email, u.totp, code), byBackup = !byApp && (await useBackupCode(u.id, code));
+    if (byBackup) await audit(u.name, "Used a backup code", email, ip);
+    if (!byApp && !byBackup) { await audit(u.name, "Failed sign-in code", email, ip); return { ok: false, note: "That code didn't work. Wait for the next one and try again.", needCode: true }; }
   }
   await clearHits(`login:${email}`);
   await run("UPDATE users SET last_login=? WHERE id=?", [Date.now(), u.id]);
@@ -67,28 +81,46 @@ export async function changePassword(f: { current?: string; next: string }): Pro
   await endOtherSessions(u.id, u.sid); await log(u, "Changed own password");
   return yes("Password changed. Other devices were signed out.");
 }
+/** Setting up two-step sign-in has to work before the other actions do, so it has its own check. */
+async function mine(fn: (u: User) => Promise<Result>): Promise<Result> {
+  const u = await getUser(); if (!u || u.must_change) return no("Please sign in again.");
+  try { return await fn(u); } catch (e) { console.error(e); return no("Something went wrong and nothing was saved. Please try again."); }
+}
+const samePassword = async (u: User, pw: string) => checkPassword(String(pw).slice(0, 200), (await one<{ pass: string }>("SELECT pass FROM users WHERE id=?", [u.id]))!.pass);
 export async function startTwoStep(): Promise<Result> {
-  return guard("write", async (u) => {
+  return mine(async (u) => {
     if (u.totp_on) return no("Two-step sign-in is already on.");
     const secret = new OTPAuth.Secret({ size: 20 }).base32;
-    await run("UPDATE users SET totp=? WHERE id=?", [seal(secret), u.id]);
+    await run("UPDATE users SET totp=? WHERE id=? AND totp_on=0", [seal(secret), u.id]);
     return yes("", { secret, qr: await QRCode.toDataURL(otp(secret, u.email).toString(), { margin: 2, width: 240 }) });
   });
 }
 export async function confirmTwoStep(code: string): Promise<Result> {
-  return guard("write", async (u) => {
+  return mine(async (u) => {
+    if (u.totp_on) return no("Two-step sign-in is already on.");
     if (!(await allow(`2fa:${u.id}`, 10, 9e5))) return no("Too many attempts. Wait 15 minutes.");
     const r = await one<{ totp: string }>("SELECT totp FROM users WHERE id=?", [u.id]);
     if (!r?.totp || !(await codeOk(u.id, u.email, r.totp, String(code)))) return no("That code didn't match. Try the newest one in your app.");
-    await run("UPDATE users SET totp_on=1 WHERE id=?", [u.id]); await log(u, "Turned on two-step sign-in"); return yes("Two-step sign-in is on.");
+    const codes = await newBackupCodes(u.id);
+    await run("UPDATE users SET totp_on=1 WHERE id=?", [u.id]); await endOtherSessions(u.id, u.sid); await log(u, "Turned on two-step sign-in");
+    return yes("Two-step sign-in is on.", { codes });
   });
 }
+/** Turns it off. Super admins and admins are then asked to set up their new phone straight away. */
 export async function stopTwoStep(password: string): Promise<Result> {
-  return guard("write", async (u) => {
+  return mine(async (u) => {
     if (!(await allow(`pw:${u.id}`, 8, 9e5))) return no("Too many attempts. Wait 15 minutes, then try again.");
-    const r = await one<{ pass: string }>("SELECT pass FROM users WHERE id=?", [u.id]);
-    if (!(await checkPassword(String(password), r!.pass))) return no("That password is not right.");
-    await run("UPDATE users SET totp=NULL,totp_on=0 WHERE id=?", [u.id]); await log(u, "Turned off two-step sign-in"); return yes("Two-step sign-in is off.");
+    if (!(await samePassword(u, password))) return no("That password is not right.");
+    await run("UPDATE users SET totp=NULL,totp_on=0,backup='[]' WHERE id=?", [u.id]); await log(u, needsTwoStep(u.role) ? "Started moving two-step sign-in to a new phone" : "Turned off two-step sign-in");
+    return yes("Two-step sign-in is off.");
+  });
+}
+export async function freshBackupCodes(password: string): Promise<Result> {
+  return mine(async (u) => {
+    if (!u.totp_on) return no("Turn on two-step sign-in first.");
+    if (!(await allow(`pw:${u.id}`, 8, 9e5))) return no("Too many attempts. Wait 15 minutes, then try again.");
+    if (!(await samePassword(u, password))) return no("That password is not right.");
+    const codes = await newBackupCodes(u.id); await log(u, "Made new backup codes"); return yes("New codes made. The old ones no longer work.", { codes });
   });
 }
 export async function signOutOthers(): Promise<Result> { return guard("write", async (u) => { await endOtherSessions(u.id, u.sid); await log(u, "Signed out other devices"); return yes("Other devices were signed out."); }); }
@@ -248,7 +280,7 @@ export async function updateUser(id: number, f: { role?: string; active?: boolea
 export async function resetUser(id: number): Promise<Result> {
   return guard("users", async (u) => {
     if (id === u.id) return no("Use My account to change your own password."); const t = await one<{ email: string }>("SELECT email FROM users WHERE id=?", [Number(id)]); if (!t) return no("Not found.");
-    const pw = randomBytes(12).toString("base64url"); await run("UPDATE users SET pass=?,must_change=1,totp=NULL,totp_on=0 WHERE id=?", [await hashPassword(pw), id]); await run("DELETE FROM sessions WHERE user_id=?", [id]); await clearHits(`login:${t.email}`);
+    const pw = randomBytes(12).toString("base64url"); await run("UPDATE users SET pass=?,must_change=1,totp=NULL,totp_on=0,backup='[]' WHERE id=?", [await hashPassword(pw), id]); await run("DELETE FROM sessions WHERE user_id=?", [id]); await clearHits(`login:${t.email}`);
     await log(u, "Reset sign-in", t.email); return yes("Sign-in reset.", { password: pw });
   });
 }

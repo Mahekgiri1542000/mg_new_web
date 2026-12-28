@@ -12,19 +12,22 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Services | Interactive shelf on the home page and a page for each service |
 | Work | Filter by industry and a case study for each site |
 | Locations | Country, city and local service pages |
-| Blog | Quick answer, contents list, questions, author and related posts |
+| Blog | Search, featured guide, topic filters and a "show more" button |
+| Blog topics | A page for each topic with a reading order and quick answers |
+| Blog guides | Cover, reading bar, contents list, steps, checklists, code to copy, notes, share buttons and related guides |
 | Editor demo | Visitors edit a sample section and see the code change |
 | Backup picker | Interactive demo of the MG True Backup plugin |
 | Time zones | Live chart of shared working hours, using the hours in Settings |
-| Contact forms | Short ticket on the home page and full brief on the contact page |
+| Contact forms | Short ticket on the home page. Three-step brief on the contact page, with a letter that writes itself |
 
 ## Admin (`/admin/`)
 
 | Feature | What it does |
 |---|---|
 | Dashboard | New leads and recent edits |
-| Pages | Build pages from 29 ready sections: add, move, copy, hide, remove |
-| Blog | Write, preview, publish, unpublish and schedule posts |
+| Pages | Build pages from 31 ready sections: add, move, copy, hide, remove |
+| Blog | Write, preview, publish, unpublish and schedule posts. The editor has tables, checklists, notes and code |
+| Blog topics | Add topics, choose their picture, and set the reading order |
 | Services, locations, work | Add, edit and reorder |
 | History | Keeps the last 25 versions of each item |
 | Unsaved changes | Asks before you leave the editor without saving |
@@ -36,7 +39,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Settings | Business details, brand colour, footer, search and AI access |
 | People | Add people, change roles, reset sign-in and turn off access |
 | Activity | Record of sign-ins and changes |
-| My account | Password, two-step sign-in and signed-in devices |
+| My account | Password, two-step sign-in, backup codes and signed-in devices |
 
 ## Roles
 
@@ -62,7 +65,8 @@ Everything the website and its admin can do. Update this file whenever a feature
 ## Security
 
 - Passwords stored as scrypt hashes, 12 characters or more
-- Two-step sign-in, with each code accepted once
+- Two-step sign-in, required for super admins and admins, optional for editors and authors
+- Each code is accepted once. Ten backup codes cover a lost phone
 - Lockout after repeated wrong passwords
 - Sessions end after 12 hours without use or 7 days in total
 - Permissions checked on the server for every action

@@ -20,7 +20,7 @@ export function safeUrl(v: unknown): string {
 export const safeHtml = (v: unknown) =>
   sanitizeHtml(String(v ?? "").slice(0, 200_000), {
     allowedTags: ["p", "h2", "h3", "h4", "ul", "ol", "li", "a", "strong", "em", "s", "u", "code", "pre", "blockquote", "br", "hr", "img", "table", "thead", "tbody", "tr", "th", "td"],
-    allowedAttributes: { a: ["href", "target", "rel"], img: ["src", "alt", "width", "height", "loading"], th: ["scope"] },
+    allowedAttributes: { a: ["href", "target", "rel"], img: ["src", "alt", "width", "height", "loading"], th: ["scope"], ul: [{ name: "data-type", values: ["taskList"] }], li: [{ name: "data-type", values: ["taskItem"] }] },
     allowedSchemes: ["https", "http", "mailto", "tel"],
     allowProtocolRelative: false,
     transformTags: {
@@ -44,6 +44,7 @@ export function cleanFields(fields: Field[], raw: any): Record<string, any> {
     else if (f.kind === "lines") out[f.key] = (Array.isArray(v) ? v : String(v ?? "").split("\n")).map((x: unknown) => str(x, 3000).trim()).filter(Boolean).slice(0, 100);
     else if (f.kind === "select") { const ok = (f.options ?? []).map((o) => (typeof o === "string" ? o : o[0])); out[f.key] = ok.includes(v) ? v : ok[0] ?? ""; }
     else if (f.kind === "list") out[f.key] = (Array.isArray(v) ? v : []).slice(0, 80).map((x: any) => cleanFields(f.fields ?? [], x));
+    else if (f.kind === "topic") out[f.key] = str(v, 120).replace(/[^a-z0-9-]/g, "");
     else out[f.key] = str(v, f.kind === "area" ? 6000 : 500).trim();
   }
   return out;

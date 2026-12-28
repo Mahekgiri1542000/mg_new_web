@@ -52,32 +52,58 @@ export function Ticket({ title, intro, children }: { title: string; intro: strin
   );
 }
 
-export function Brief(p: { title: string; intro: string; status: string; formTitle: string; budgets: string[] }) {
-  const blank = { name: "", company: "", email: "", budget: p.budgets[0] ?? "", time: "as soon as possible", message: "", site: "", design: "", nda: false };
-  const [f, setF] = useState(blank), [pick, setPick] = useState<string[]>([]), [err, setErr] = useState<Record<string, string>>({}), s = useSend();
-  const set = (k: string) => (e: { target: { value: string } }) => { setF({ ...f, [k]: e.target.value }); setErr({ ...err, [k]: "" }); if (s.state !== "busy") s.reset(); };
-  const art = [...new Set(BRIEF_KINDS.filter((k) => pick.includes(k[0]) && k[1]).map((k) => k[1]))], errs = Object.values(err).filter(Boolean).join(" ");
-  const go = async (e: React.FormEvent) => {
-    e.preventDefault(); const x: Record<string, string> = {};
-    if (!f.name.trim()) x.name = "Add your name."; if (!MAIL.test(f.email)) x.email = "Add an email like you@company.com."; if (!f.message.trim()) x.message = "Add a line about what you're building.";
+const STEPS = ["What you need", "Budget and time", "About you"], TIMES = ["as soon as possible", "within a month", "in 1 to 3 months", "later, just exploring"];
+const B = ({ v, or }: { v: string; or: string }) => <b data-off={!v}>{v || or}</b>;
+const cap = (v: string) => v.charAt(0).toUpperCase() + v.slice(1);
+/** Three short steps. The letter on the right writes itself and drops into the envelope when it is sent. */
+export function Brief(p: { title: string; intro: string; status: string; budgets: string[]; name: string; email: string; place: string }) {
+  const blank = { name: "", company: "", email: "", budget: p.budgets[0] ?? "", time: TIMES[0], message: "", site: "", design: "", nda: false };
+  const [f, setF] = useState(blank), [step, setStep] = useState(1), [pick, setPick] = useState<string[]>([]), [err, setErr] = useState<Record<string, string>>({}), s = useSend(), box = useRef<HTMLDivElement>(null), moved = useRef(false);
+  const put = (k: string, v: string) => { setF({ ...f, [k]: v }); setErr({ ...err, [k]: "" }); if (s.state === "sent" || s.state === "fail") s.reset(); };
+  const set = (k: string) => (e: { target: { value: string } }) => put(k, e.target.value);
+  const go = (n: number) => { moved.current = true; setStep(n); };
+  // Moves keyboard and screen reader users to the new step's heading.
+  useEffect(() => { if (moved.current) box.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true }); }, [step]);
+  const art = [...new Set(BRIEF_KINDS.filter((k) => pick.includes(k[0]) && k[1]).map((k) => k[1]))].slice(0, 6), errs = Object.values(err).filter(Boolean).join(" "), sent = s.state === "sent";
+  const have = [pick.length, f.name.trim(), f.email.trim(), f.message.trim()].filter(Boolean).length;
+  const send = async (e: React.FormEvent) => {
+    e.preventDefault(); if (step < 3) return go(step + 1); if (sent || s.state === "busy") return;
+    const x: Record<string, string> = {};
+    if (!f.message.trim()) x.message = "Add a line about what you're building."; if (!f.name.trim()) x.name = "Add your name."; if (!MAIL.test(f.email)) x.email = "Add an email like you@company.com.";
     setErr(x); if (Object.keys(x).length) { document.getElementById(`f-${Object.keys(x)[0]}`)?.focus(); return; }
-    if (await s.send({ name: f.name, email: f.email, company: f.company, message: f.message, kinds: pick, extra: { budget: f.budget, launch: f.time, website: f.site, design: f.design, nda: f.nda ? "yes" : "" } })) { setF(blank); setPick([]); }
+    await s.send({ name: f.name, email: f.email, company: f.company, message: f.message, kinds: pick, extra: { budget: f.budget, launch: f.time, website: f.site, design: f.design, nda: f.nda ? "yes" : "" } });
   };
   const ar = (k: string) => ({ id: `f-${k}`, "aria-invalid": !!err[k] });
+  const again = () => { setF(blank); setPick([]); s.reset(); go(1); };
   return (
     <section><Lens><h1 className="hc" style={{ whiteSpace: "normal" }}>{p.title}</h1></Lens>
       <div className="lh"><p>{p.intro}</p>{p.status && <p className="st8"><i />{p.status}</p>}</div>
-      <form method="post" className="mad inv" id="contact" noValidate onSubmit={go}><h2>{p.formTitle}</h2>
-        <p className="say">Hi Mahek, I'm <input type="text" aria-label="Your name, required" autoComplete="name" placeholder="your name" maxLength={120} value={f.name} onChange={set("name")} {...ar("name")} /> from <input type="text" aria-label="Company, optional" autoComplete="organization" placeholder="company, if any" maxLength={160} value={f.company} onChange={set("company")} />. I need help with</p>
-        <div className="tys" role="group" aria-label="Project type, pick any">{BRIEF_KINDS.map(([k]) => <button key={k} type="button" aria-pressed={pick.includes(k)} onClick={() => setPick(pick.includes(k) ? pick.filter((y) => y !== k) : [...pick, k])}>{k}</button>)}</div>
-        <div className="tray" aria-hidden="true">{art.map((k) => <Art key={k} k={k} eager />)}{!art.length && <span>Pick any that fit. Each one drops in here.</span>}</div>
-        <p className="say">My budget is <select aria-label="Budget" value={f.budget} onChange={set("budget")}>{p.budgets.map((b) => <option key={b}>{b}</option>)}</select> and I'd like to launch <select aria-label="Timeline" value={f.time} onChange={set("time")}>{["as soon as possible", "within a month", "in 1 to 3 months", "later, just exploring"].map((b) => <option key={b}>{b}</option>)}</select>. Reply to me at <input type="email" aria-label="Your email, required" autoComplete="email" placeholder="you@company.com" maxLength={200} value={f.email} onChange={set("email")} {...ar("email")} />.</p>
-        <div className="mr" style={{ marginTop: 30 }}><label className="wd2">What are you building?<textarea className="in" rows={3} placeholder="A few lines are enough" maxLength={5000} value={f.message} onChange={set("message")} {...ar("message")} /></label>
-          <label>Current website, optional<input className="in" type="url" placeholder="https://" maxLength={300} value={f.site} onChange={set("site")} /></label><label>Design link, optional<input className="in" type="url" placeholder="Figma, Drive or Dropbox link" maxLength={300} value={f.design} onChange={set("design")} /></label></div>
-        <Trap r={s.trap} />
-        <div className="sb"><button type="submit" className="f b" disabled={s.state === "busy"}>{s.state === "busy" ? "Sending…" : "Send the brief"}</button><label className="cks"><input type="checkbox" checked={f.nda} onChange={() => setF({ ...f, nda: !f.nda })} />I need an NDA before sharing details</label></div>
-        {(errs || s.state === "fail") && <p className="ers" role="alert" style={{ marginTop: 18 }}>{errs || s.note}</p>}
-        {s.state === "sent" && <p role="status" style={{ marginTop: 18, fontSize: 21, fontWeight: 700 }}>{s.note}</p>}
+      <form method="post" className="bf" id="contact" noValidate onSubmit={send}><div className="bfl inv">
+        <div className="stp">{STEPS.map((n, i) => <button key={n} type="button" aria-current={step === i + 1 ? "step" : undefined} onClick={() => go(i + 1)}><b>{i + 1}</b>{n}</button>)}</div>
+        <div className="sbd" ref={box}>
+          {step === 1 && <><h2 tabIndex={-1}>What do you need?</h2><p className="hp">Pick as many as you like. Each one puts a stamp on your envelope.</p>
+            <div className="tg" role="group" aria-label="What you need, pick any">{BRIEF_KINDS.map(([k, a]) => <button key={k} type="button" aria-pressed={pick.includes(k)} onClick={() => { setPick(pick.includes(k) ? pick.filter((y) => y !== k) : [...pick, k]); if (sent) s.reset(); }}>{a ? <Art k={a} eager /> : <i aria-hidden="true">?</i>}{k}<svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="square" aria-hidden="true"><path d="M3 10l5 5 9-10" /></svg></button>)}</div>
+            <div className="nx2"><button type="button" className="f b" onClick={() => go(2)}>Next: budget and time</button></div></>}
+          {step === 2 && <><h2 tabIndex={-1}>Budget and time</h2><p className="hp">A rough idea is fine. It helps me suggest the right plan.</p>
+            <div className="bd2" role="group" aria-label="Budget" style={{ gridTemplateColumns: `repeat(${Math.max(1, p.budgets.length)}, minmax(0, 1fr))` }}>{p.budgets.map((b, i) => <button key={b} type="button" style={{ "--i": i } as React.CSSProperties} aria-pressed={f.budget === b} onClick={() => put("budget", b)}>{cap(b)}</button>)}</div>
+            <h3 id="lc">When do you want to launch?</h3><div className="lc2" role="group" aria-labelledby="lc">{TIMES.map((t) => <button key={t} type="button" aria-pressed={f.time === t} onClick={() => put("time", t)}>{cap(t)}</button>)}</div>
+            <h3>Anything I can look at?</h3><div className="mr"><label>Current website, optional<input className="in" type="url" placeholder="https://" maxLength={300} value={f.site} onChange={set("site")} /></label><label>Design link, optional<input className="in" type="url" placeholder="Figma, Drive or Dropbox link" maxLength={300} value={f.design} onChange={set("design")} /></label></div>
+            <div className="nx2"><button type="button" className="f b" onClick={() => go(3)}>Next: about you</button><button type="button" className="bk2" onClick={() => go(1)}>Back</button></div></>}
+          {step === 3 && <><h2 tabIndex={-1}>Tell me about it</h2><p className="hp">Two or three lines are enough. I&apos;ll ask the rest when I reply.</p>
+            <div className="mr"><label className="wd2">What are you building?<textarea className="in" rows={4} placeholder="For example: a new site for my clinic, with online booking" maxLength={5000} value={f.message} onChange={set("message")} {...ar("message")} /></label>
+              <label>Your name<input className="in" type="text" autoComplete="name" maxLength={120} value={f.name} onChange={set("name")} {...ar("name")} /></label><label>Your email<input className="in" type="email" autoComplete="email" placeholder="you@company.com" maxLength={200} value={f.email} onChange={set("email")} {...ar("email")} /></label>
+              <label className="wd2">Company, optional<input className="in" type="text" autoComplete="organization" maxLength={160} value={f.company} onChange={set("company")} /></label></div>
+            <label className="cks" style={{ marginTop: 18 }}><input type="checkbox" checked={f.nda} onChange={() => setF({ ...f, nda: !f.nda })} />I need an NDA before sharing details</label>
+            {(errs || s.state === "fail") && <p className="ers" role="alert" style={{ marginTop: 14 }}>{errs || s.note}</p>}
+            <div className="nx2">{sent ? <button type="button" className="f b" onClick={again}>Write another</button> : <><button type="submit" className="f b" disabled={s.state === "busy"}>{s.state === "busy" ? "Sending…" : "Seal the envelope"}</button><button type="button" className="bk2" onClick={() => go(2)}>Back</button></>}</div></>}
+          <Trap r={s.trap} />
+        </div></div>
+        <div className="bfr"><div className="stg"><p style={{ fontSize: 20, fontWeight: 700, marginBottom: 22 }} role="status">{sent ? s.note : have === 4 ? "All set. Seal the envelope to send it." : `Your letter writes itself: ${have} of 4 parts done`}</p>
+          <div style={{ position: "relative", overflow: "clip" }}><div className="pap inv" style={{ "--dn": sent ? "42%" : `${(4 - have) * 9}px` } as React.CSSProperties}><p className="hi2">Hi Mahek,</p>
+            <p>I&apos;m <B v={f.name} or="your name" />{f.company && ` from ${f.company}`}. I need help with <B v={pick.join(", ")} or="pick a service" />.</p><p>My budget is <b>{f.budget}</b> and I&apos;d like to launch <b>{f.time}</b>.</p><p className="msg"><b data-off={!f.message} style={{ fontWeight: 500 }}>{f.message || "A few lines about your project will show here."}</b></p><p>Reply to me at <B v={f.email} or="your email" />.</p></div>
+            {sent && <span className="stm">Sent</span>}
+            <div className="evf"><div><address><b>{p.name}</b>{p.email}<br />{p.place}</address><div className="sts" aria-hidden="true">{art.map((k) => <span key={k}><Art k={k} eager /></span>)}</div></div></div></div>
+          <div style={{ height: "clamp(28px, 3vw, 44px)" }} /></div></div>
       </form></section>
   );
 }

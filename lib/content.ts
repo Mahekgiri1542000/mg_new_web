@@ -30,7 +30,7 @@ export const allLive = cache(async (): Promise<Item[]> =>
 export const findLive = cache(async (path: string): Promise<Item | null> => {
   const slug = path || "home";
   const tries: [TypeKey, string][] = [];
-  for (const [type, pre] of [["post", "blog/"], ["service", "services/"], ["work", "work/"]] as const)
+  for (const [type, pre] of [["topic", "blog/topic/"], ["post", "blog/"], ["service", "services/"], ["work", "work/"]] as const)
     if (slug.startsWith(pre)) tries.push([type, slug.slice(pre.length)]);
   tries.push(["page", slug], ["location", slug]);
   if (path === "home") return null; // the home page only lives at /

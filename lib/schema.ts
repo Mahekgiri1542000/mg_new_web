@@ -2,7 +2,7 @@
 export type Field = {
   key: string;
   label: string;
-  kind: "text" | "area" | "rich" | "url" | "image" | "select" | "toggle" | "lines" | "list";
+  kind: "topic" | "text" | "area" | "rich" | "url" | "image" | "select" | "toggle" | "lines" | "list";
   help?: string;
   options?: readonly (string | readonly [string, string])[];
   fields?: Field[];
@@ -34,13 +34,15 @@ export const BLOCKS: Record<string, { name: string; group: string; note: string;
   pageHero: { name: "Page title", group: "Start of page", note: "Big heading, intro and buttons.", fields: [t("title", "Heading"), a("intro", "Intro"), buttons] },
   homeHero: { name: "Home hero", group: "Start of page", note: "Rolling words and the pieces you can throw.", fields: [t("before", "First words"), lines("words", "Rolling words", "Exactly 7, one per line. They match WordPress, AI, SEO, GHL, CMS, SaaS and Ads."), t("line2", "Second line"), t("line3", "Third line"), a("intro", "Intro"), a("note", "Small note"), buttons] },
   editorDemo: { name: "Editor demo", group: "Start of page", note: "Visitors edit a section and see the code.", fields: [lines("title", "Heading", "One line per row."), a("intro", "Intro"), buttons, t("left", "Left title"), t("right", "Right title"), t("codeTitle", "Code title"), a("codeText", "Code text"), t("h", "Example heading"), t("t", "Example text"), t("b", "Example button")] },
-  brief: { name: "Brief form", group: "Start of page", note: "Contact heading and the full enquiry form.", fields: [t("title", "Heading"), a("intro", "Intro"), t("status", "Status", "For example: Taking new projects"), t("formTitle", "Form title"), lines("budgets", "Budget options")] },
+  brief: { name: "Brief form", group: "Start of page", note: "Contact heading and the full enquiry form.", fields: [t("title", "Heading"), a("intro", "Intro"), t("status", "Status", "For example: Taking new projects"), lines("budgets", "Budget options")] },
   siteStrip: { name: "Moving site names", group: "Work", note: "Pulled from Work.", fields: [] },
   workTiles: { name: "Work tiles with filter", group: "Work", note: "Pulled from Work.", fields: [t("title", "Heading"), t("button", "Button text"), tog("showAll", "Show every site", "Off shows the first five, like the home page."), invert] },
   clients: { name: "Client types", group: "Work", note: "Pulled from Work items that have a client type.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
   servicesShelf: { name: "Services shelf", group: "Services", note: "Pulled from Services.", fields: [t("title", "Heading"), a("intro", "Intro")] },
   serviceGrid: { name: "Services grid", group: "Services", note: "All services as cards.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
   locationLinks: { name: "Location links", group: "Services", note: "Pulled from Locations.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
+  blogIndex: { name: "Blog with search", group: "Start of page", note: "Heading, search, featured guide and topic filters.", fields: [t("title", "Heading"), a("intro", "Intro"), t("hint", "Search hint")] },
+  topicList: { name: "Blog topics", group: "Blog", note: "Every topic with its number of guides.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
   postList: { name: "Blog posts", group: "Blog", note: "Latest published posts.", fields: [t("title", "Heading"), a("intro", "Intro"), sel("limit", "How many", [["3", "3"], ["6", "6"], ["0", "All"]]), invert] },
   richText: { name: "Text", group: "Content", note: "Headings, paragraphs, lists, links and pictures.", fields: [t("title", "Heading"), rich("html", "Text"), invert] },
   mediaText: { name: "Text with picture", group: "Content", note: "Text on one side, picture on the other.", fields: [t("title", "Heading"), rich("html", "Text"), img("image", "Picture"), t("alt", "Picture description"), sel("side", "Picture side", [["right", "Right"], ["left", "Left"]]), buttons, invert] },
@@ -65,12 +67,16 @@ export const BLOCKS: Record<string, { name: string; group: string; note: string;
 const LANGS = [["", "Not a country page"], ["en-US", "United States (en-US)"], ["en-GB", "United Kingdom (en-GB)"], ["en-IN", "India (en-IN)"], ["en-CA", "Canada (en-CA)"], ["en-AU", "Australia (en-AU)"], ["en-AE", "UAE (en-AE)"], ["x-default", "Everyone else (x-default)"]] as const;
 const geo = [sel("lang", "Country version", LANGS), t("group", "Version group", "Pages in the same group are linked as country versions of each other (hreflang). Example: wordpress")];
 
-export type TypeKey = "page" | "post" | "service" | "location" | "work";
+export type TypeKey = "page" | "post" | "topic" | "service" | "location" | "work";
 export const TYPES: Record<TypeKey, { name: string; one: string; prefix: string; note: string; blocks: boolean; fields: Field[] }> = {
   page: { name: "Pages", one: "page", prefix: "", note: "Build any page from sections.", blocks: true, fields: geo },
   post: {
     name: "Blog", one: "post", prefix: "blog/", note: "Articles, newest first.", blocks: false,
-    fields: [a("answer", "Quick answer", "40 to 60 words. Shown at the top and used by AI answers."), rich("html", "Article"), img("image", "Main picture"), t("alt", "Picture description"), t("category", "Category"), a("excerpt", "Short summary", "Used in lists and the feed."), { ...faqItems, key: "faq", label: "Questions at the end" }],
+    fields: [{ key: "topic", label: "Topic", kind: "topic" }, t("order", "Place in the topic", "1 for the guide people should read first."), t("word", "Cover word", "One short word, like ACF."), art, a("answer", "The short answer", "40 to 60 words. Shown at the top and used by AI answers."), rich("html", "Article", "Steps: start each numbered item with bold text. Note: use a quote. Code title: a bold line just above the code. Picture caption: an italic line just below the picture."), a("excerpt", "Short summary", "Used in lists and the feed."), t("share", "Share line", "Like: Know someone without a backup?"), t("help", "Help line", "Shown above the Ask for help button."), { ...faqItems, key: "faq", label: "Common questions" }],
+  },
+  topic: {
+    name: "Blog topics", one: "topic", prefix: "blog/topic/", note: "Group guides and give them a reading order.", blocks: false,
+    fields: [t("name", "Name"), a("tip", "One-line description"), a("answer", "Intro", "Shown under the heading."), art, t("helpTitle", "Services heading"), a("helpText", "Services text"), { ...faqItems, key: "faq", label: "Quick answers" }],
   },
   service: {
     name: "Services", one: "service", prefix: "services/", note: "Each has its own page and shows in the menu and the shelf.", blocks: true,

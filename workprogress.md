@@ -10,7 +10,7 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 |---|---|
 | Confirm which hosting is being used, and change picture storage if it does not keep files | Owner |
 | Create the online database (Turso), run the setup steps against it, then test it | Owner |
-| Read and approve the service, country, city, blog and privacy text | Owner |
+| Read and approve the service, country, city and privacy text, and 12 of the 13 blog guides | Owner |
 | Confirm experience: the site says "4+ years", the old site says "5+ years" | Owner |
 | Replace the temporary York Chutes link (`tempurl.host`) | Owner |
 | Add street address and Google Business Profile link in Settings | Owner |
@@ -20,6 +20,17 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Submit the sitemap in Google Search Console and Bing Webmaster Tools | Site online |
 
 ## Log
+
+### Design update and two-step sign-in
+
+- Compared every page with the updated design in Chrome.
+- Rebuilt the contact form: three steps, a letter that writes itself, and an envelope.
+- Rebuilt the blog: search, featured guide, topic filters, six topic pages and the new article page.
+- Added 13 guides. The backup guide is word for word from the design. The design only had titles and summaries for the others, so their text was written for this site and needs approval.
+- Redesigned the sign-in pages to match the site.
+- Two-step sign-in is now required for super admins and admins, with ten backup codes.
+- Fixed: squashed pictures on topic pages, lost clicks on the editor toolbar, wrong item highlighted in the article contents, and long cover words cut off.
+- Checks passed: 37 admin, 22 sign-in and blog, 12 editor, 154 screen-size views, 65 pages and 91 links.
 
 ### 28 December 2026
 

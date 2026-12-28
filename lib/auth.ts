@@ -4,7 +4,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { all, one, run } from "./db";
 import { sha, token } from "./crypto";
-import { can, type Permission, type Role } from "./roles";
+import { can, needsTwoStep, type Permission, type Role } from "./roles";
 
 const COOKIE = process.env.NODE_ENV === "production" && process.env.INSECURE_COOKIES !== "1" ? "__Host-mg" : "mg";
 const MAX = 7 * 864e5; // signed out after 7 days
@@ -46,6 +46,7 @@ export async function requireUser(p?: Permission): Promise<User> {
   const u = await getUser();
   if (!u) redirect("/admin/login/");
   if (u.must_change) redirect("/admin/welcome/");
+  if (needsTwoStep(u.role) && !u.totp_on) redirect("/admin/two-step/");
   if (p && !can(u.role, p)) redirect("/admin/?denied=1");
   return u;
 }
@@ -54,6 +55,7 @@ export async function requireUser(p?: Permission): Promise<User> {
 export async function authorize(p: Permission): Promise<User> {
   const u = await getUser();
   if (!u || u.must_change) throw new Error("Please sign in again.");
+  if (needsTwoStep(u.role) && !u.totp_on) throw new Error("Set up two-step sign-in first.");
   if (!can(u.role, p)) throw new Error("Your role does not allow this.");
   return u;
 }

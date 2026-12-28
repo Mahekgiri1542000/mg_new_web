@@ -2,7 +2,7 @@ import { allLive, getSettings, type Item } from "./content";
 import { abs, descOf, faqsOf } from "./seo";
 import { plain } from "./clean";
 
-const GROUPS: [string, string][] = [["service", "Services"], ["location", "Locations"], ["page", "Pages"], ["work", "Client work"], ["post", "Articles"]];
+const GROUPS: [string, string][] = [["service", "Services"], ["location", "Locations"], ["page", "Pages"], ["work", "Client work"], ["topic", "Blog topics"], ["post", "Articles"]];
 /** Plain-text guide to the site for AI tools (llmstxt.org format). */
 export async function llms(full: boolean) {
   const [s, every] = [await getSettings(), (await allLive()).filter((i) => !i.seo.noindex)], b = s.business;

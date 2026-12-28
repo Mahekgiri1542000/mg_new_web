@@ -1,23 +1,28 @@
 "use client";
-import { useId, useState } from "react";
+import { createContext, useContext, useId, useState } from "react";
 import dynamic from "next/dynamic";
 import { emptyOf, type Field } from "@/lib/schema";
 import { MediaPicker } from "./Media";
 const Rich = dynamic(() => import("./Rich"), { ssr: false, loading: () => <div className="in rich">Loading editor…</div> });
+
+/** Blog topics for the topic picker. */
+export const Topics = createContext<{ slug: string; name: string }[]>([]);
 
 type P = { fields: Field[]; value: Record<string, any>; onChange: (v: Record<string, any>) => void };
 export function Fields({ fields, value, onChange }: P) {
   return <div className="fs">{fields.map((f) => <One key={f.key} f={f} v={value[f.key]} set={(v) => onChange({ ...value, [f.key]: v })} />)}</div>;
 }
 function One({ f, v, set }: { f: Field; v: any; set: (v: any) => void }) {
+  const topics = useContext(Topics);
   const id = useId(), help = f.help && <small id={`${id}h`}>{f.help}</small>, d = f.help ? `${id}h` : undefined;
-  if (f.kind === "toggle") return <div className="fd"><label className="tg"><input type="checkbox" checked={!!v} onChange={(e) => set(e.target.checked)} aria-describedby={d} />{f.label}</label>{help}</div>;
+  if (f.kind === "toggle") return <div className="fd"><label className="tgl"><input type="checkbox" checked={!!v} onChange={(e) => set(e.target.checked)} aria-describedby={d} />{f.label}</label>{help}</div>;
   if (f.kind === "list") return <List f={f} v={Array.isArray(v) ? v : []} set={set} />;
   if (f.kind === "rich") return <div className="fd wide"><span className="lb">{f.label}</span>{help}<Rich value={v || ""} onChange={set} label={f.label} /></div>;
   if (f.kind === "image") return <div className="fd"><span className="lb">{f.label}</span>{help}<MediaPicker value={v || ""} onChange={set} /></div>;
   const c = { id, className: "in", "aria-describedby": d };
   return <div className={`fd ${f.kind === "area" || f.kind === "lines" ? "wide" : ""}`}><label htmlFor={id} className="lb">{f.label}</label>{help}
-    {f.kind === "area" ? <textarea {...c} rows={3} value={v ?? ""} onChange={(e) => set(e.target.value)} />
+    {f.kind === "topic" ? <select {...c} value={v ?? ""} onChange={(e) => set(e.target.value)}><option value="">No topic</option>{topics.map((o) => <option key={o.slug} value={o.slug}>{o.name}</option>)}</select>
+      : f.kind === "area" ? <textarea {...c} rows={3} value={v ?? ""} onChange={(e) => set(e.target.value)} />
       : f.kind === "lines" ? <textarea {...c} rows={Math.min(9, Math.max(3, (v?.length ?? 0) + 1))} value={(v ?? []).join("\n")} onChange={(e) => set(e.target.value.split("\n"))} />
       : f.kind === "select" ? <select {...c} value={v ?? ""} onChange={(e) => set(e.target.value)}>{f.options?.map((o) => { const [k, n] = typeof o === "string" ? [o, o] : o; return <option key={k} value={k}>{n}</option>; })}</select>
       : <input {...c} type="text" value={v ?? ""} placeholder={f.kind === "url" ? "/contact/ or https://" : undefined} onChange={(e) => set(e.target.value)} />}</div>;

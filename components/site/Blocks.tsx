@@ -6,9 +6,11 @@ import { HomeHero } from "./HomeHero";
 import { Brief, Ticket } from "./Forms";
 import { AskBox, BackupPicker, Clients, EditorDemo, Shelf, Versions, WorkTiles, Zones, type Site } from "./Live";
 import { DRAW } from "./drawings";
+import { BlogIndex, Cover, type Card } from "./BlogIndex";
+import { topicPosts } from "@/lib/seo";
 
 type Ctx = { every: Item[]; s: Settings };
-const PAD = { paddingTop: "clamp(50px, 3.8vw, 55px)" }, SIDE = { padding: "0 clamp(20px, 2.8vw, 40px)" };
+export const PAD = { paddingTop: "clamp(50px, 3.8vw, 55px)" }, SIDE = { padding: "0 clamp(20px, 2.8vw, 40px)" };
 const Html = ({ html, className = "rt" }: { html?: string; className?: string }) => (html ? <div className={className} dangerouslySetInnerHTML={{ __html: html }} /> : null);
 const Head = ({ b, side }: { b: Block; side?: boolean }) => b.title || b.intro ? <div className="hd" style={side ? SIDE : undefined}>{b.title && <h2 className="h2 ttl">{b.title}</h2>}{b.intro && <p>{b.intro}</p>}</div> : null;
 export const Buttons = ({ list }: { list?: { label: string; href: string }[] }) => list?.length ? <div className="cta">{list.map((x, i) => <A key={x.label + i} href={x.href} className={i ? "o b ln" : "f b"}>{x.label}</A>)}</div> : null;
@@ -21,11 +23,12 @@ const month = (v: string) => { const [y, m] = v.split("-").map(Number); return y
 export function Faq({ items, name }: { items: { q: string; a: string; art?: string }[]; name: string }) {
   return <div className="qa">{items.map((f, i) => <details key={f.q + i} name={name} open={i === 0}><summary className="o">{f.q}<Down /></summary><Art k={f.art} /><p>{f.a}</p></details>)}</div>;
 }
-export function PostCards({ posts }: { posts: Item[] }) {
-  return <div className="pcs">{posts.map((p) => (
-    <A key={p.id} href={p.path} className="tile o"><span className="ph">{p.data.image ? <img src={p.data.image} alt={p.data.alt || ""} loading="lazy" /> : <Art k={p.data.faq?.[0]?.art || "code"} className="pca" />}</span>
-      <span className="cap"><span style={{ minWidth: 0 }}><b>{p.title}</b><i>{p.data.excerpt}</i><i className="m">{day(p.published_at ?? p.created_at)}</i></span></span></A>))}</div>;
+/** Blog posts, newest first, in the shape the cards need. */
+export function cardsOf(every: Item[]): Card[] {
+  const topics = every.filter((x) => x.type === "topic");
+  return every.filter((x) => x.type === "post").sort((a, b) => (b.published_at ?? 0) - (a.published_at ?? 0)).map((p) => ({ id: p.id, path: p.path, title: p.title, text: p.data.excerpt, topic: topics.find((t) => t.slug === p.data.topic)?.data.name ?? "", word: p.data.word || p.title.split(" ")[0], art: p.data.art }));
 }
+export const PostCards = ({ cards }: { cards: Card[] }) => <div className="rel">{cards.map((p, i) => <A key={p.id} className="o" href={p.path}><Cover word={p.word} art={p.art} white={i % 2 === 1} /><span className="tx"><span className="meta">{p.topic}</span><h3>{p.title}</h3></span></A>)}</div>;
 export const day = (t: number) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 
 function One({ b, every, s }: { b: Block } & Ctx) {
@@ -35,7 +38,7 @@ function One({ b, every, s }: { b: Block } & Ctx) {
     case "pageHero": return <section id={id}><div className="ah"><h1 className="h1">{b.title}</h1></div>{(b.intro || b.buttons?.length > 0) && <div className="intro"><p>{b.intro}</p><Buttons list={b.buttons} /></div>}</section>;
     case "homeHero": return <HomeHero before={b.before} words={b.words} line2={b.line2} line3={b.line3} intro={b.intro} note={b.note} buttons={b.buttons} />;
     case "editorDemo": return <section id={id}><div className="ah"><h1 className="h1">{b.title.map((x: string) => <span key={x}>{x} </span>)}</h1></div><div className="intro"><p>{b.intro}</p><Buttons list={b.buttons} /></div><EditorDemo left={b.left} right={b.right} codeTitle={b.codeTitle} codeText={b.codeText} h={b.h} t={b.t} b={b.b} /></section>;
-    case "brief": return <Brief title={b.title} intro={b.intro} status={b.status} formTitle={b.formTitle} budgets={b.budgets} />;
+    case "brief": return <Brief title={b.title} intro={b.intro} status={b.status} budgets={b.budgets} name={s.business.person} email={s.business.email} place={`${s.business.city}, ${s.business.region}, India`} />;
     case "siteStrip": return <div className="strip" id={id}><div className="run">{[...work, ...work].map((x, i) => <A key={i} className="o" href={x.path} aria-hidden={i >= work.length} tabIndex={i >= work.length ? -1 : 0}>{x.data.host}</A>)}</div></div>;
     case "workTiles": return <section id={id || "work"} className={inv} style={PAD}><div style={SIDE}><div className="hd" style={{ marginBottom: 32 }}><h2 className="h2 ttl">{b.title}</h2>{b.button && !b.showAll && <A href="/work/" className="f b">{b.button}</A>}</div></div><WorkTiles sites={work.map(siteOf)} all={b.showAll} /></section>;
     case "clients": return <section id={id} className={inv} style={PAD}><Head b={b} side /><Clients sites={work.filter((x) => x.data.client).map(siteOf)} /><A href="/work/" className="more f"><span>View all {work.length} live sites</span></A></section>;
@@ -45,7 +48,9 @@ function One({ b, every, s }: { b: Block } & Ctx) {
       const loc = every.filter((x) => x.type === "location"), tops = loc.filter((x) => x.data.level === "country");
       return <section id={id} className={inv + "w"}><Head b={b} /><div className="stw">{tops.map((c) => <div className="stk" key={c.id}><h3><A className="t" href={c.path}>{c.data.place.replace(/^the /, "").replace(/^./, (x: string) => x.toUpperCase())}</A></h3><ul style={{ flexDirection: "column" }}>{loc.filter((x) => x.slug.startsWith(c.slug + "/")).map((x) => <li key={x.id} style={{ padding: 0 }}><A className="o" style={{ display: "block", padding: "8px 12px" }} href={x.path}>{x.data.level === "service" ? every.find((y) => y.type === "service" && y.slug === x.data.service)?.data.name || x.title : x.data.place}</A></li>)}</ul></div>)}</div></section>;
     }
-    case "postList": { const n = Number(b.limit), posts = every.filter((x) => x.type === "post").sort((x, y) => (y.published_at ?? 0) - (x.published_at ?? 0)); return posts.length ? <section id={id} className={inv} style={PAD}><Head b={b} side /><PostCards posts={n ? posts.slice(0, n) : posts} /></section> : <section className={inv + "w"}><Head b={b} /><p>New articles are on the way.</p></section>; }
+    case "postList": { const cards = cardsOf(every), n = Number(b.limit); return <section id={id} className={inv} style={PAD}><Head b={b} side />{cards.length ? <PostCards cards={n ? cards.slice(0, n) : cards} /> : <p style={{ ...SIDE, paddingBottom: 50 }}>New guides are on the way.</p>}</section>; }
+    case "blogIndex": return <BlogIndex title={b.title} intro={b.intro} hint={b.hint} posts={cardsOf(every)} topics={every.filter((x) => x.type === "topic").map((x) => x.data.name)} />;
+    case "topicList": return <section id={id} className={inv} style={PAD}><Head b={b} side /><ul className="tl2">{every.filter((x) => x.type === "topic").map((x) => { const n = topicPosts(x.slug, every).length; return <li key={x.id}><A className="o" href={x.path}><Art k={x.data.art} /><b>{x.data.name}</b><span className="ds">{x.data.tip}</span><span>{n} {n === 1 ? "guide" : "guides"}</span></A></li>; })}</ul></section>;
     case "richText": return <section id={id} className={inv + "w"}>{b.title && <h2 className="h2 ttl" style={{ marginBottom: 28 }}>{b.title}</h2>}<Html html={b.html} /></section>;
     case "mediaText": return <section id={id} className={inv + "w mt " + (b.side === "left" ? "mtl" : "")}><div>{b.title && <h2 className="h2 ttl" style={{ marginBottom: 24 }}>{b.title}</h2>}<Html html={b.html} /><Buttons list={b.buttons} /></div>{b.image && <img src={b.image} alt={b.alt} loading="lazy" decoding="async" />}</section>;
     case "answer": return <section id={id} className={inv + "w who"}><div><h2 className="h2 ttl">{b.title}</h2><p className="ans quick">{b.answer}</p><Html html={b.html} className="rt sm" /></div>{b.facts?.length > 0 && <dl className="fx">{b.facts.map((f: any) => <div key={f.k}><dt>{f.k}</dt><dd>{f.href ? <A className="t" style={{ padding: 0 }} href={f.href}>{f.v}</A> : f.v}</dd></div>)}</dl>}</section>;

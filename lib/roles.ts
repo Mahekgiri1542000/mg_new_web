@@ -6,6 +6,9 @@ export const ROLES = {
 } as const;
 export type Role = keyof typeof ROLES;
 
+/** People who can change the whole site have to use two-step sign-in. */
+export const needsTwoStep = (role: Role) => role === "super_admin" || role === "admin";
+
 const LEVEL = {
   write: ["super_admin", "admin", "editor", "author"],
   media: ["super_admin", "admin", "editor", "author"],

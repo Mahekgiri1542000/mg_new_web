@@ -3,16 +3,40 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import * as A from "@/app/admin/actions";
 import { ROLES, type Role } from "@/lib/roles";
+import { Art } from "@/components/site/A";
 import { LINK_FIELDS, SETTING_GROUPS, type Settings } from "@/lib/settings";
 import { Fields } from "./Fields";
 import { Note, Secret, Sure, useAct, when } from "./ui";
 
+/** Sign-in in the style of the contact ticket: the pass fills in as you type. */
 export function LoginForm() {
-  const [f, set] = useState({ email: "", password: "", code: "" }), [need, setNeed] = useState(false), { busy, msg, act } = useAct(), router = useRouter();
-  return <form method="post" onSubmit={(e) => { e.preventDefault(); act(() => A.login(f), (r) => (r.needCode ? setNeed(true) : router.replace("/admin/"))); }}>
-    {!need ? <><label>Email<input className="in" type="email" autoComplete="username" required value={f.email} onChange={(e) => set({ ...f, email: e.target.value })} /></label><label>Password<input className="in" type="password" autoComplete="current-password" required value={f.password} onChange={(e) => set({ ...f, password: e.target.value })} /></label></>
-      : <label>6-digit code from your authenticator app<input className="in" inputMode="numeric" autoComplete="one-time-code" autoFocus maxLength={7} value={f.code} onChange={(e) => set({ ...f, code: e.target.value })} /></label>}
-    <button className="f b" disabled={busy}>{busy ? "Checking…" : "Sign in"}</button><Note m={msg} /></form>;
+  const [f, set] = useState({ email: "", password: "", code: "" }), [need, setNeed] = useState(false), [backup, setBackup] = useState(false), [done, setDone] = useState(false), { busy, msg, setMsg, act } = useAct(), router = useRouter();
+  const change = (k: string) => (e: { target: { value: string } }) => { set({ ...f, [k]: e.target.value }); setMsg(null); };
+  return <Pass title="Back to work." text="Sign in to write, edit and publish. Your pass fills in as you type." type={done ? "Welcome back" : need ? "Step 2: your code" : "Step 1: password"} line={need ? "Open your authenticator app and enter the newest code." : "Your email and password come first."} from={f.email || "you@company.com"} stub={done ? "come in" : need ? "1 of 2 done" : "admit one"} art={need ? "plug" : "blocks"}>
+    <form method="post" className="inv w" onSubmit={(e) => { e.preventDefault(); act(() => A.login(f), (r) => { if (r.needCode) setNeed(true); else { setDone(true); router.replace("/admin/"); } }); }}>
+      {!need ? <><label>Email<input className="in" type="email" autoComplete="username" required value={f.email} onChange={change("email")} /></label><label>Password<input className="in" type="password" autoComplete="current-password" required value={f.password} onChange={change("password")} /></label></>
+        : backup ? <label key="b">Backup code<small>One of the ten codes you saved. Each works once.</small><input className="in code" autoComplete="off" autoFocus maxLength={12} placeholder="ABCDE-12345" value={f.code} onChange={change("code")} /></label>
+        : <label key="c">6-digit code<small>From your authenticator app.</small><input className="in code" inputMode="numeric" autoComplete="one-time-code" autoFocus maxLength={7} placeholder="000000" value={f.code} onChange={change("code")} /></label>}
+      <button className="f b m" style={{ minHeight: 72 }} disabled={busy || done}>{busy || done ? "checking…" : need ? "$ verify --code" : "$ sign in"}</button><Note m={msg} />
+      {need && <div className="acts"><button type="button" className="bk2" onClick={() => { setBackup(!backup); set({ ...f, code: "" }); setMsg(null); }}>{backup ? "Use my app instead" : "Lost your phone? Use a backup code"}</button><button type="button" className="bk2" onClick={() => { setNeed(false); setBackup(false); set({ ...f, password: "", code: "" }); setMsg(null); }}>Start again</button></div>}
+    </form></Pass>;
+}
+export function Pass(p: { title: string; text: string; type: string; line: string; from: string; stub: string; art: string; children: React.ReactNode }) {
+  return <section className="ct gate2"><div className="w ctl"><h1>{p.title}</h1><p style={{ fontSize: 21, maxWidth: "28em" }}>{p.text}</p><div className="tc" aria-hidden="true"><div className="tcr"><div className="tcc inv"><div className="tcb"><span className="m">your pass</span><b>{p.type}</b><p className="tcm">{p.line}</p><div className="tcf m"><span>for: {p.from}</span><span>to: ~/mahekgiri/admin</span></div></div><div className="tcs"><span>{p.stub}</span></div></div><Art key={p.art} k={p.art} eager className="tca n0" /></div></div></div>{p.children}</section>;
+}
+export function Codes({ codes, onDone, label }: { codes: string[]; onDone: () => void; label: string }) {
+  const [c, set] = useState(false), [ok, setOk] = useState(false);
+  return <div className="codes"><h2 className="h3">Save your backup codes</h2><p>If you lose your phone, one of these lets you in. Each works once. They are shown only now, so print them or keep them in a password manager.</p><ul>{codes.map((x) => <li key={x}><code className="m">{x}</code></li>)}</ul><div className="acts"><button type="button" className="ab1" onClick={() => navigator.clipboard?.writeText(codes.join("\n")).then(() => set(true), () => {})}>{c ? "Copied" : "Copy all"}</button><button type="button" className="ab1" onClick={() => window.print()}>Print</button></div><label className="tgl"><input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} />I saved these codes</label><button type="button" className="ab1 on" disabled={!ok} onClick={onDone}>{label}</button></div>;
+}
+export function TwoStepSetup({ onDone, label }: { onDone: () => void; label: string }) {
+  const [s, set] = useState<{ qr: string; secret: string } | null>(null), [codes, setCodes] = useState<string[] | null>(null), [v, setV] = useState(""), { busy, msg, act } = useAct();
+  if (codes) return <Codes codes={codes} onDone={onDone} label={label} />;
+  if (!s) return <div><p style={{ marginBottom: 18 }}>You need an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator or Authy.</p><button type="button" className="ab1 on" disabled={busy} onClick={() => act(A.startTwoStep, (r) => set({ qr: r.qr as string, secret: r.secret as string }))}>{busy ? "Preparing…" : "Show my QR code"}</button><Note m={msg} /></div>;
+  return <form method="post" onSubmit={(e) => { e.preventDefault(); act(() => A.confirmTwoStep(v), (r) => setCodes(r.codes as string[])); }}><p>Scan this with your app, then enter the code it shows.</p><img className="qr" src={s.qr} width={240} height={240} alt="QR code for your authenticator app" /><p>Can&apos;t scan? Enter this key: <code className="m" style={{ overflowWrap: "anywhere" }}>{s.secret}</code></p><label>6-digit code<input className="in code" inputMode="numeric" autoComplete="one-time-code" maxLength={7} placeholder="000000" value={v} onChange={(e) => setV(e.target.value)} /></label><button className="ab1 on" disabled={busy}>{busy ? "Checking…" : "Turn on"}</button><Note m={msg} /></form>;
+}
+export function FirstTwoStep({ email }: { email: string }) {
+  const router = useRouter();
+  return <Pass title="One more lock." text="Your role can change the whole site, so signing in needs your phone as well as your password." type="Two-step sign-in" line="Scan the code, enter six digits, save your backup codes." from={email} stub="almost in" art="plug"><div className="inv w setup"><TwoStepSetup label="Open the admin" onDone={() => { router.replace("/admin/"); router.refresh(); }} /></div></Pass>;
 }
 export function PasswordForm({ first }: { first?: boolean }) {
   const blank = { current: "", next: "", again: "" }, [f, set] = useState(blank), { busy, msg, setMsg, act } = useAct(), router = useRouter();
@@ -21,11 +45,11 @@ export function PasswordForm({ first }: { first?: boolean }) {
     <label>New password<small>At least 12 characters. A few unrelated words work well.</small><input className="in" type="password" autoComplete="new-password" required value={f.next} onChange={(e) => set({ ...f, next: e.target.value })} /></label><label>New password again<input className="in" type="password" autoComplete="new-password" required value={f.again} onChange={(e) => set({ ...f, again: e.target.value })} /></label>
     <button className="ab1 on" disabled={busy}>{busy ? "Saving…" : "Save password"}</button><Note m={msg} /></form>;
 }
-export function TwoStep({ on }: { on: boolean }) {
-  const [s, set] = useState<{ qr: string; secret: string } | null>(null), [v, setV] = useState(""), { busy, msg, act } = useAct();
-  if (on) return <form method="post" onSubmit={(e) => { e.preventDefault(); act(() => A.stopTwoStep(v), () => setV("")); }}><p>On. You need your phone as well as your password to sign in.</p><label>Password, to turn it off<input className="in" type="password" autoComplete="current-password" value={v} onChange={(e) => setV(e.target.value)} /></label><button className="ab1" disabled={busy || !v}>Turn off</button><Note m={msg} /></form>;
-  if (!s) return <div><p>Off. Turn it on so a stolen password alone can't open your site. You need an authenticator app such as Google Authenticator.</p><button type="button" className="ab1 on" disabled={busy} onClick={() => act(A.startTwoStep, (r) => set({ qr: r.qr as string, secret: r.secret as string }))}>Set up two-step sign-in</button><Note m={msg} /></div>;
-  return <form method="post" onSubmit={(e) => { e.preventDefault(); act(() => A.confirmTwoStep(v), () => { set(null); setV(""); }); }}><p>Scan this with your authenticator app, then enter the code it shows.</p><img src={s.qr} width={240} height={240} alt="QR code for your authenticator app" /><p>Can&apos;t scan? Enter this key: <code className="m" style={{ overflowWrap: "anywhere" }}>{s.secret}</code></p><label>6-digit code<input className="in" inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={v} onChange={(e) => setV(e.target.value)} /></label><button className="ab1 on" disabled={busy}>Turn on</button><Note m={msg} /></form>;
+export function TwoStep({ on, left, required }: { on: boolean; left: number; required: boolean }) {
+  const [v, setV] = useState(""), [codes, setCodes] = useState<string[] | null>(null), [fresh, setFresh] = useState(false), { busy, msg, act } = useAct(), router = useRouter();
+  if (codes) return <Codes codes={codes} label="Done" onDone={() => setCodes(null)} />;
+  if (!on || fresh) return <>{!fresh && <p style={{ marginBottom: 14 }}>Off. Turn it on so a stolen password alone can&apos;t open your account.</p>}<div onSubmitCapture={() => setFresh(true)}><TwoStepSetup label="Done" onDone={() => { setFresh(false); router.refresh(); }} /></div></>;
+  return <form method="post" onSubmit={(e) => { e.preventDefault(); act(() => A.freshBackupCodes(v), (r) => { setV(""); setCodes(r.codes as string[]); }); }}><p><b>On.</b> {left} of 10 backup codes left.{required && " Your role needs it, so it can be moved to a new phone but not switched off."}</p><label>Your password<input className="in" type="password" autoComplete="current-password" value={v} onChange={(e) => setV(e.target.value)} /></label><div className="acts"><button className="ab1" disabled={busy || !v}>Make new backup codes</button><button type="button" className="ab1" disabled={busy || !v} onClick={() => act(() => A.stopTwoStep(v), () => setV(""))}>{required ? "Move to a new phone" : "Turn off"}</button></div><Note m={msg} /></form>;
 }
 export function SignOutOthers() { const { busy, msg, act } = useAct(); return <><button type="button" className="ab1" disabled={busy} onClick={() => act(A.signOutOthers)}>Sign out other devices</button><Note m={msg} /></>; }
 

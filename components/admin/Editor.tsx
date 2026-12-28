@@ -5,7 +5,7 @@ import { deleteItem, duplicateItem, getRevision, saveItem } from "@/app/admin/ac
 import { BLOCKS, SEO_FIELDS, TYPES, emptyOf, type Block, type TypeKey } from "@/lib/schema";
 import { seoChecks } from "@/lib/checks";
 import { slugify } from "@/lib/clean-text";
-import { Fields, Move, swap } from "./Fields";
+import { Fields, Move, Topics, swap } from "./Fields";
 import { Note, Sure, useAct, when } from "./ui";
 
 type Item = { id?: number; slug: string; title: string; status: string; data: Record<string, any>; seo: Record<string, any>; published_at: number | null; updated_at?: number };
@@ -14,7 +14,7 @@ let carried: { ok: boolean; note: string } | null = null;
 const uid = () => Math.random().toString(36).slice(2, 10);
 const local = (t: number | null) => { if (!t) return ""; const d = new Date(t); return new Date(t - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
 
-export function Editor({ type, item, site, titleEnd, canPublish, revisions }: { type: TypeKey; item: Item; site: string; titleEnd: string; canPublish: boolean; revisions: { id: number; user_name: string; created_at: number }[] }) {
+export function Editor({ type, item, site, titleEnd, canPublish, revisions, topics }: { type: TypeKey; item: Item; site: string; titleEnd: string; canPublish: boolean; topics: { slug: string; name: string }[]; revisions: { id: number; user_name: string; created_at: number }[] }) {
   const T = TYPES[type], [x, setX] = useState(item), [tab, setTab] = useState<"content" | "seo" | "history">("content"), [dirty, setDirty] = useState(false), [open, setOpen] = useState(""), [adding, setAdding] = useState(false);
   const { busy, msg, act, setMsg } = useAct(), router = useRouter(), touched = useRef(!!item.id), home = type === "page" && item.slug === "home";
   const set = (p: Partial<Item>) => { setX((o) => ({ ...o, ...p })); setDirty(true); setMsg(null); };
@@ -32,7 +32,7 @@ export function Editor({ type, item, site, titleEnd, canPublish, revisions }: { 
   const shownTitle = x.seo.title || x.title + titleEnd, shownDesc = x.seo.description || x.data.excerpt || x.data.answer || x.data.what || "";
 
   return (
-    <div className="ed"><div className="bar2"><div><b>{live ? (x.published_at && x.published_at > Date.now() ? "Scheduled" : "Published") : "Draft"}</b>{dirty && <span> · Unsaved changes</span>}</div><Note m={msg} />
+    <Topics.Provider value={topics}><div className="ed"><div className="bar2"><div><b>{live ? (x.published_at && x.published_at > Date.now() ? "Scheduled" : "Published") : "Draft"}</b>{dirty && <span> · Unsaved changes</span>}</div><Note m={msg} />
       <div className="acts">{x.id && <a className="ab1" href={`/admin/preview/${x.id}/`} target="_blank" title="Shows the last saved version">Preview</a>}{!home && (!live || canPublish) && <button type="button" className="ab1" disabled={busy} onClick={() => save("draft")}>{live ? "Unpublish" : "Save draft"}</button>}{canPublish && <button type="button" className="ab1 on" disabled={busy} onClick={() => save("published")}>{busy ? "Saving…" : live ? "Update" : "Publish"}</button>}</div></div>
       <div className="ttl2"><label className="lb" htmlFor="ttl">{type === "page" ? "Page name" : "Title"}</label><input id="ttl" className="in big2" value={x.title} placeholder={`Name this ${T.one}`} onChange={(e) => set({ title: e.target.value, ...(touched.current ? {} : { slug: slugify(e.target.value) }) })} />
         <div className="sl"><label htmlFor="slug" className="m">{site}/{home ? "" : T.prefix}</label>{!home && <input id="slug" className="in m" value={x.slug} onChange={(e) => { touched.current = true; set({ slug: e.target.value }); }} onBlur={() => set({ slug: slugify(x.slug, T.prefix === "") })} />}{live && x.id && <a className="m lnk" href={path} target="_blank">Open ↗</a>}</div>{item.id && live && x.slug !== item.slug && <small>The old address will redirect here automatically.</small>}</div>
@@ -48,6 +48,6 @@ export function Editor({ type, item, site, titleEnd, canPublish, revisions }: { 
         <div className="card chk"><h2 className="h3">Checks</h2><ul>{checks.map((c) => <li key={c.text} data-ok={c.ok}><span aria-hidden="true">{c.ok ? "✓" : "!"}</span><span className="vh">{c.ok ? "Good: " : "To improve: "}</span>{c.text}</li>)}</ul></div></div>}
 
       {tab === "history" && <div role="tabpanel" className="card">{revisions.length ? <ul className="rv">{revisions.map((r) => <li key={r.id}><span>{when(r.created_at)}</span><span>{r.user_name}</span><button type="button" className="ab1" disabled={busy} onClick={() => act(() => getRevision(r.id), (v) => { setX((o) => ({ ...o, title: v.title as string, data: v.data as any, seo: v.seo as any })); setDirty(true); setTab("content"); })}>Load this version</button></li>)}</ul> : <p>No older versions yet. Each time you save, the previous version is kept here.</p>}</div>}
-      {x.id && !home && <div className="acts end2"><button type="button" className="ab1" disabled={busy} onClick={() => act(() => duplicateItem(x.id!), (r) => router.push(`/admin/content/${type}/${r.id}/`))}>Make a copy</button><Sure label={`Delete ${T.one}`} ask="Click again to delete for good" busy={busy} onYes={() => act(() => deleteItem(x.id!), () => { setDirty(false); router.push(`/admin/content/${type}/`); })} /></div>}</div>
+      {x.id && !home && <div className="acts end2"><button type="button" className="ab1" disabled={busy} onClick={() => act(() => duplicateItem(x.id!), (r) => router.push(`/admin/content/${type}/${r.id}/`))}>Make a copy</button><Sure label={`Delete ${T.one}`} ask="Click again to delete for good" busy={busy} onYes={() => act(() => deleteItem(x.id!), () => { setDirty(false); router.push(`/admin/content/${type}/`); })} /></div>}</div></Topics.Provider>
   );
 }

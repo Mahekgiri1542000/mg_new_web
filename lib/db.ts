@@ -39,6 +39,9 @@ function open(): Promise<Client> {
     const c = createClient({ url, authToken: process.env.DATABASE_TOKEN || undefined });
     if (url.startsWith("file:")) await c.execute("PRAGMA busy_timeout=8000");
     for (const s of SCHEMA) await c.execute(s);
+    // Columns added after the first release.
+    const cols = (await c.execute("PRAGMA table_info(users)")).rows.map((x) => String(x.name));
+    if (!cols.includes("backup")) await c.execute("ALTER TABLE users ADD COLUMN backup TEXT NOT NULL DEFAULT '[]'").catch((e) => { if (!/duplicate/i.test(String(e))) throw e; });
     return c;
   })());
 }
