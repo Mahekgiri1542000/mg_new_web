@@ -8,7 +8,8 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 | Task | Waiting on |
 |---|---|
-| Confirm which hosting is being used, and change picture storage if it does not keep files | Owner |
+| Sign in to the Hostinger connector, and confirm the plan | Owner |
+| After the first deploy, deploy again and check that content and pictures are still there | Hosting |
 | Create the online database (Turso), run the setup steps against it, then test it | Owner |
 | Read and approve the service, country, city and privacy text, and 12 of the 13 blog guides | Owner |
 | Confirm experience: the site says "4+ years", the old site says "5+ years" | Owner |
@@ -20,6 +21,11 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Submit the sitemap in Google Search Console and Bing Webmaster Tools | Site online |
 
 ## Log
+
+### Hostinger preparation
+
+- Added Hostinger's official connector to Claude Code. It still needs the owner to sign in.
+- Hostinger replaces the app folder on every deploy, so the database and picture folders can now be set outside it (`DATABASE_URL`, `UPLOADS_DIR`). Tested on the local computer only.
 
 ### Design update and two-step sign-in
 

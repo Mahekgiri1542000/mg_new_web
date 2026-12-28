@@ -10,8 +10,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "seed": "tsx --env-file=.env.local scripts/seed.ts",
-    "admin": "tsx --env-file=.env.local scripts/admin.ts"
+    "seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
+    "admin": "tsx --env-file-if-exists=.env.local scripts/admin.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",

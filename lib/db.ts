@@ -1,5 +1,6 @@
 import { createClient, type Client, type InValue } from "@libsql/client";
 import { mkdirSync } from "node:fs";
+import path from "node:path";
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS users(
@@ -35,7 +36,7 @@ const g = globalThis as unknown as { __db?: Promise<Client> };
 function open(): Promise<Client> {
   return (g.__db ??= (async () => {
     const url = process.env.DATABASE_URL || "file:./data/mg.db";
-    if (url.startsWith("file:")) mkdirSync("./data", { recursive: true });
+    if (url.startsWith("file:")) mkdirSync(path.dirname(url.slice(5)), { recursive: true });
     const c = createClient({ url, authToken: process.env.DATABASE_TOKEN || undefined });
     if (url.startsWith("file:")) await c.execute("PRAGMA busy_timeout=8000");
     for (const s of SCHEMA) await c.execute(s);
