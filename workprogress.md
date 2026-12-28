@@ -30,7 +30,7 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 - The large `mahekgiri` name in the footer matches the design's new size.
 - Checked: 65 pages and 91 links, 154 page and screen size combinations, accessibility, sign-in, admin and forms. No problems found.
 - Compared again with the design, text by text, on six pages (desktop, phone, dark and light). Fixed five small differences: common question headings and code in blog posts, the footer clock line, one contact page link and the related page links.
-- Not on the live site yet: waiting for "push in the both".
+- Live on the test site since 28 December 2026. Checked there: 65 pages, 91 links, fonts and footer on desktop and phone.
 
 ### Design control and form builder
 
@@ -39,7 +39,7 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 - New Forms page: add, remove, reorder and edit fields, and make new forms for any page.
 - Form entries: every answer is stored, with search, filters, status and spreadsheet export.
 - The server checks each submission against the form as it is saved, so changed or made-up answers are refused.
-- Not on the live site yet: waiting for "push in the both".
+- Live on the test site since 28 December 2026. Checked there: 65 pages, 91 links, fonts and footer on desktop and phone.
 
 ### Services everywhere, live clock and hidden admin
 
