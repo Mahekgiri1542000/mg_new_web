@@ -18,6 +18,7 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Set up regular backups of the `mg-data` folder on Hostinger | Owner |
 | Back up WordPress, then switch `mahekgiri.com` to the new site | Owner |
 | Submit the sitemap in Google Search Console and Bing Webmaster Tools | After the switch |
+| Check that `robots.txt` no longer blocks Googlebot. The test address serves its own version that does; ours does not | After the switch |
 | Optional: sign in to the Hostinger connector | Owner |
 
 ## Log
@@ -30,7 +31,7 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 - With a mouse, project cards tilt towards the pointer and the main buttons lean towards it.
 - Design, Animation, Off switches all of it off. Visitors who ask their device for less motion don't get it, and the page is complete without scripts.
 - Checked on a production build: 12 pages for motion, every country tab, 65 pages for broken links, 154 screen views, both forms, chat, admin and design. Home page load on a slow phone is unchanged at about 2 seconds.
-- Not on the live site yet: waiting for the owner to say push.
+- Live on the test address since 2026-12-29 and checked there.
 
 ### Chat helper and message alerts
 
@@ -42,7 +43,7 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 - Passwords and keys are stored encrypted and never sent back to the browser. The phone alert never contains personal details, because ntfy names are not protected by a password.
 - The privacy page explains the chat and the alerts.
 - Checked: 40 chat and alert checks, plus every earlier test. Telegram and email were tested with stand-in servers; the phone alert was tested for real.
-- Not on the live site yet: waiting for the owner to say push.
+- Live on the test address since 2026-12-29 and checked there.
 
 ### Required fields in the forms
 
@@ -51,13 +52,13 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 - Required fields show a star. Company, website, design link and NDA are still optional.
 - The privacy page now mentions the phone number.
 - Checked on desktop and phone: both forms, sign-in, admin, design page and accessibility.
-- Not on the live site yet: waiting for the owner to say push.
+- Live on the test address since 2026-12-29 and checked there.
 
 ### Contact form fix
 
 - Tested both forms on the live test site. Found and fixed a bug in the project brief: the click on "Next" also pressed "Send". Visitors saw errors before typing, and going Back and then Next sent the message by itself.
 - Test entries marked "TEST please delete" are in the live admin under Entries and can be removed.
-- Not on the live site yet: waiting for the owner to say push.
+- Live on the test address since 2026-12-29 and checked there.
 
 ### New fonts and footer from the updated design
 
