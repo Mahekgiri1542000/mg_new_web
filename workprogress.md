@@ -14,13 +14,25 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Replace the temporary York Chutes link (`tempurl.host`) | Owner |
 | Add street address and Google Business Profile link in Settings | Owner |
 | List other Indian cities really served, then add pages for them | Owner |
-| Add email (SMTP) details, then test that lead emails arrive | Owner |
+| Open Alerts in the live admin, connect Telegram, email or the phone alert, and send a test | Owner |
 | Set up regular backups of the `mg-data` folder on Hostinger | Owner |
 | Back up WordPress, then switch `mahekgiri.com` to the new site | Owner |
 | Submit the sitemap in Google Search Console and Bing Webmaster Tools | After the switch |
 | Optional: sign in to the Hostinger connector | Owner |
 
 ## Log
+
+### Chat helper and message alerts
+
+- New chat helper on every page, day and night. It answers only from the text on the site, so it is free and can't make things up. When it isn't sure it says so and takes a message.
+- Tried with about 60 questions, including prices, timing, services and questions it should not answer.
+- Chat messages are saved under Form entries with the questions the person asked.
+- Settings has a Chat helper tab: on or off, first message, suggested questions and your own answers.
+- New Alerts page for the super admin: Telegram, email and a free phone alert (ntfy) in place of SMS. Each has a test button and shows if the last alert failed.
+- Passwords and keys are stored encrypted and never sent back to the browser. The phone alert never contains personal details, because ntfy names are not protected by a password.
+- The privacy page explains the chat and the alerts.
+- Checked: 40 chat and alert checks, plus every earlier test. Telegram and email were tested with stand-in servers; the phone alert was tested for real.
+- Not on the live site yet: waiting for the owner to say push.
 
 ### Required fields in the forms
 

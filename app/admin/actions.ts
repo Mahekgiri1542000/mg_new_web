@@ -19,6 +19,7 @@ import { getSettings } from "@/lib/content";
 import { HAS_OPTIONS, cleanForms } from "@/lib/forms";
 import { cleanTheme, themeProblem } from "@/lib/theme";
 import { GATE_COOKIE, gateOpen } from "@/lib/gate";
+import { loadAlerts, saveAlertsRow, telegram, testAlert, type AlertKind, type Alerts } from "@/lib/notify";
 
 export type Result = { ok: boolean; note: string; id?: number; src?: string; at?: number; [k: string]: unknown };
 const no = (note: string): Result => ({ ok: false, note }), yes = (note: string, x: object = {}): Result => ({ ok: true, note, ...x });
@@ -268,6 +269,49 @@ export async function exportEntries(form: string): Promise<Result> {
 }
 export async function saveSettings(key: string, data: unknown): Promise<Result> {
   return guard("settings", async (u) => { const g = SETTING_GROUPS.find((x) => x.key === key); if (!g) return no("Unknown settings."); await setKey(key, cleanFields(g.fields, data)); await log(u, "Updated settings", g.name); refresh(); return yes("Settings saved."); });
+}
+/* ---------- alerts ---------- */
+const KINDS_OF_ALERT = ["email", "telegram", "push"];
+const isKind = (k: unknown): k is AlertKind => KINDS_OF_ALERT.includes(k as string);
+const MAIL = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/;
+/** Saves one channel. An empty password or key keeps the stored one, because stored ones are never sent to the browser. */
+export async function saveAlert(kind: string, raw: any): Promise<Result> {
+  return guard("users", async (u) => {
+    if (!isKind(kind)) return no("Unknown alert."); const a = structuredClone(await loadAlerts()), s = (v: unknown, n = 200) => String(v ?? "").trim().slice(0, n), on = raw?.on === true;
+    if (kind === "email") {
+      const host = s(raw.host).toLowerCase(), port = Number(raw.port), user = s(raw.user), to = s(raw.to), same = host === a.email.host && user === a.email.user, pass = s(raw.pass) || (same ? a.email.pass : "");
+      if (on || host || user) {
+        if (!/^(?=.{4,200}$)([a-z0-9-]+\.)+[a-z]{2,}$/.test(host)) return no("Add a mail server like smtp.gmail.com."); if (![465, 587, 2525].includes(port)) return no("The port is usually 465 or 587.");
+        if (!MAIL.test(user)) return no("Add the full email address that sends the alerts."); if (!MAIL.test(to)) return no("Add the email address that gets the alerts."); if (!pass) return no("Add the email password.");
+      }
+      a.email = { on, host, port, user, to, pass };
+    }
+    if (kind === "telegram") {
+      const token = s(raw.token) || a.telegram.token; if (token && !/^\d{5,20}:[\w-]{20,80}$/.test(token)) return no("That doesn't look like a bot key. It looks like 123456789:ABC… in the message from BotFather.");
+      if (token !== a.telegram.token) a.telegram = { on: false, token, chat: "", who: "" };
+      if (on && !a.telegram.chat) return no("Connect your Telegram first."); a.telegram.on = on;
+    }
+    if (kind === "push") a.push = { on, topic: a.push.topic || `mg-${randomBytes(18).toString("base64url").replace(/[^a-zA-Z0-9]/g, "x")}` };
+    await saveAlertsRow(a); await log(u, "Changed alerts", `${kind} ${on ? "on" : "off"}`); return yes(on ? "Saved. Send a test to check it." : "Saved. This alert is off.");
+  });
+}
+/** Finds the chat of the person who pressed Start in the new bot. */
+export async function connectTelegram(rawToken: string, code: string): Promise<Result> {
+  return guard("users", async (u) => {
+    const a: Alerts = structuredClone(await loadAlerts()), token = String(rawToken ?? "").trim() || a.telegram.token; if (!/^\d{5,20}:[\w-]{20,80}$/.test(token)) return no("Paste the bot key from BotFather first."); if (!/^\d{6}$/.test(String(code))) return no("Reload the page and try again.");
+    let list: any[]; try { list = await telegram(token, "getUpdates", { limit: 100, allowed_updates: ["message"] }); } catch (e) { return no((e as Error).message); }
+    // The code proves the message came from the owner and not from a stranger who found the bot.
+    const m = list.map((x) => x.message).filter((x) => x?.chat?.type === "private" && String(x.text ?? "").includes(code)).pop(); if (!m) return no(`Send ${code} to your bot in Telegram, then press Connect again.`);
+    a.telegram = { on: true, token, chat: String(m.chat.id), who: String(m.chat.first_name || m.chat.username || "you").slice(0, 60) };
+    await saveAlertsRow(a); await log(u, "Connected Telegram alerts", a.telegram.who); return yes(`Connected to ${a.telegram.who}. Alerts are on.`);
+  });
+}
+export async function tryAlert(kind: string): Promise<Result> {
+  return guard("users", async (u) => {
+    if (!isKind(kind)) return no("Unknown alert."); if (!(await allow(`alert-test:${u.id}`, 20, 36e5))) return no("Too many tests. Try again in an hour.");
+    const a = await loadAlerts(), ready = kind === "email" ? a.email.host && a.email.to : kind === "telegram" ? a.telegram.chat : a.push.topic; if (!ready) return no("Set this up and save it first.");
+    const r = (await testAlert(a, kind))[kind]!; return r.ok ? yes("Test sent. Check that it arrived.") : no(r.note);
+  });
 }
 export async function addRedirect(from: string, to: string): Promise<Result> {
   return guard("redirects", async (u) => {

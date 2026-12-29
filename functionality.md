@@ -14,6 +14,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Locations | Country, city and local service pages, each listing every service |
 | Every service, anywhere | Pick a country to see all services, local time and shared hours |
 | Required form fields | Name, email, phone or WhatsApp, type of work and message. The brief also needs a budget and launch time. Marked with a star. Can be changed in the admin under Forms |
+| Chat helper | Answers visitors day and night from the text on the site. Takes a message when it does not know the answer |
 | Footer clock | Live time in Rajkot, working status and the visitor's own time |
 | Footer animation | A moving line of website parts in the chosen colours. Pauses under the mouse, stays still for visitors who prefer less motion, and can be switched off in Settings |
 | Sitemap page | Every published page in one list, updated automatically |
@@ -43,7 +44,9 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Menus | Edit the main and footer menus |
 | Media | Upload pictures, which are resized and converted to WebP |
 | Redirects | Send old addresses to new ones. Added automatically when a published address changes |
+| Alerts | Tells you about new messages by Telegram, email or a free phone alert. Super admin only |
 | Settings | Business details, footer, search and AI access |
+| Chat helper settings | In Settings: switch it on or off, change the first message and suggested questions, and add your own answers |
 | People | Add people with an email and an optional username, change roles, reset sign-in and turn off access |
 | Activity | Record of sign-ins and changes |
 | My account | Username, password, two-step sign-in, backup codes and signed-in devices |
