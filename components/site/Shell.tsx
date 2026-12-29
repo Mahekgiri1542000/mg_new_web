@@ -6,6 +6,7 @@ import { Header } from "./Header";
 import { SKYLINE } from "./skyline";
 import { Clock } from "./Theme";
 import { Chat } from "./Chat";
+import { Motion } from "./Motion";
 
 export function Shell({ s, every, children }: { s: Settings; every: Item[]; children: React.ReactNode }) {
   const work = every.filter((x) => x.type === "work"), svcs = every.filter((x) => x.type === "service"), b = s.business, l = s.look;
@@ -25,6 +26,7 @@ export function Shell({ s, every, children }: { s: Settings; every: Item[]; chil
         <div className="end"><span>© {new Date().getFullYear()} {l.copyright}</span><A className="t" href="/privacy/">privacy</A><A className="t" href="/sitemap/">sitemap</A><a className="t" href="#top">↑ back to top</a></div>
         {l.skyline && <div className="sky" aria-hidden="true" dangerouslySetInnerHTML={{ __html: SKYLINE }} />}
         <div className="wm" aria-hidden="true">{[...l.wordmark].map((c, i) => <span key={i}>{c}</span>)}</div></footer>
+      {s.theme.motion !== "calm" && <Motion />}
       {s.chat.on && <Chat title={s.chat.title} hello={s.chat.hello} quick={s.chat.quick} person={b.person} opens={b.opens} closes={b.closes} />}
     </div>
   );

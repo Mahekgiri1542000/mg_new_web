@@ -67,3 +67,17 @@ html.dark{color-scheme:dark}html.light{color-scheme:light}
 .dots{display:flex;gap:6px;align-items:center;height:44px}.dots i{width:8px;height:8px;background:currentColor;animation:chd 1s infinite}.dots i:nth-child(3){animation-delay:.15s}.dots i:nth-child(4){animation-delay:.3s}@keyframes chd{50%{opacity:.2}}
 @media (max-width:600px){.chb{right:14px;bottom:14px;min-height:52px;padding:0 16px}.chp{right:0;left:0;bottom:0;width:100%;height:min(620px,calc(100dvh - 72px))}}
 @media print{.chb,.chp{display:none}}
+
+/* A menu word and its arrow light up together, as one button */
+.bar .sp:has(>[aria-current]):not([data-open=true])>.chv{box-shadow:inset 0 -6px 0 var(--fg)}
+.bar .sp[data-open=true]>.o{background:var(--fg);color:var(--bg);box-shadow:none}
+@media (hover:hover){.bar .sp:hover>.o,.bar .sp[data-open=true]:hover>.o,.mnu .sp:hover>.o{background:var(--ob);color:var(--ot);box-shadow:none}}
+
+/* Motion: see components/site/Motion.tsx. Only the script adds .rv, so nothing is hidden without it. */
+.rv{opacity:0}@media print,(prefers-reduced-motion:reduce){.rv{opacity:1}}
+.rip{position:fixed;z-index:90;overflow:hidden;pointer-events:none;display:block}.rip>i{position:absolute;border-radius:50%;background:currentColor;opacity:0}
+.mos,.gr2,.rel,.sgr,.tc{perspective:1100px}
+@media (prefers-reduced-motion:no-preference){.mg .mi,.mg .c,.mg .tile{animation:mgi .5s cubic-bezier(.3,1.35,.5,1) backwards}.mg :is(.mi,.c,.tile):nth-child(2){animation-delay:.03s}.mg :is(.mi,.c,.tile):nth-child(3){animation-delay:.06s}.mg :is(.mi,.c,.tile):nth-child(4){animation-delay:.09s}.mg :is(.mi,.c,.tile):nth-child(5){animation-delay:.12s}.mg :is(.mi,.c,.tile):nth-child(n+6){animation-delay:.15s}
+.chp:not([hidden]){animation:chin .42s cubic-bezier(.3,1.3,.5,1);transform-origin:100% 100%}.chr{animation:gbin .3s ease-out}}
+@keyframes mgi{from{opacity:0;translate:0 18px}}@keyframes chin{from{opacity:0;transform:translateY(24px) scale(.94)}}
+.pg :is(a,button,summary){-webkit-tap-highlight-color:transparent}.pg :is(a,button,summary,label){touch-action:manipulation}

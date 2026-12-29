@@ -22,6 +22,16 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### Menu fix and animations
+
+- Header menu: "./services" and "./work" now light up as one piece with their arrow. Before, the word and the arrow had different colours.
+- Sections and cards rise into place while scrolling, on every page.
+- Buttons and cards press in under a finger or the mouse, spring back, and a soft colour spreads from the exact point touched. Phones that support it give a tiny vibration.
+- With a mouse, project cards tilt towards the pointer and the main buttons lean towards it.
+- Design, Animation, Off switches all of it off. Visitors who ask their device for less motion don't get it, and the page is complete without scripts.
+- Checked on a production build: 12 pages for motion, every country tab, 65 pages for broken links, 154 screen views, both forms, chat, admin and design. Home page load on a slow phone is unchanged at about 2 seconds.
+- Not on the live site yet: waiting for the owner to say push.
+
 ### Chat helper and message alerts
 
 - New chat helper on every page, day and night. It answers only from the text on the site, so it is free and can't make things up. When it isn't sure it says so and takes a message.

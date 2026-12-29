@@ -17,6 +17,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Chat helper | Answers visitors day and night from the text on the site. Takes a message when it does not know the answer |
 | Footer clock | Live time in Rajkot, working status and the visitor's own time |
 | Footer animation | A moving line of website parts in the chosen colours. Pauses under the mouse, stays still for visitors who prefer less motion, and can be switched off in Settings |
+| Site animations | Sections rise while scrolling, buttons press in and spring back with colour spreading from the touch, cards tilt under the mouse, small vibration on phones that support it. Switch off in Design, Animation. Always off for visitors who prefer less motion |
 | Sitemap page | Every published page in one list, updated automatically |
 | Blog | Search, featured guide, topic filters and a "show more" button |
 | Blog topics | A page for each topic with a reading order and quick answers |
