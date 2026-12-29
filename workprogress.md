@@ -23,6 +23,15 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### Phone and tablet test
+
+- Opened all 65 pages plus the "not found" page at 7 sizes: small phone, iPhone, Android, phone sideways, iPad, small tablet and tablet sideways. 462 views, none with sideways scrolling, cut-off text, tiny buttons or broken pictures.
+- Used by touch: menus, light/dark, country tabs, work filter, questions, chat and both forms. Forms were also really sent at phone and tablet size on a test copy.
+- Fixed: on phones, "Next" in the project form left people partway down the new step. It now brings the top of the step into view.
+- Fixed: jumping straight to the bottom of a page left the skipped parts hidden until scrolling back. They now show at once.
+- Run on a local copy, because Hostinger's bot protection stops large tests on the live address.
+- The two fixes are not on the live site yet: waiting for the owner to say push.
+
 ### Menu fix and animations
 
 - Header menu: "./services" and "./work" now light up as one piece with their arrow. Before, the word and the arrow had different colours.

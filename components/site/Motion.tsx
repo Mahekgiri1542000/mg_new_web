@@ -20,7 +20,7 @@ export function Motion() {
     if (still() || !("IntersectionObserver" in window)) return;
     const all = [...document.querySelectorAll<HTMLElement>(RISE)].filter((e) => e.offsetWidth > 0 && e.getBoundingClientRect().top > window.innerHeight * 0.98 && !e.closest(".toy,.sky,form"));
     const list = all.filter((e) => !all.some((x) => x !== e && x.contains(e)));
-    const io = new IntersectionObserver((seen) => { let n = 0; for (const s of seen) if (s.isIntersecting || s.boundingClientRect.bottom < 0) show(s.target as HTMLElement, s.boundingClientRect.bottom < 0 ? -1 : n++); }, { rootMargin: "0px 0px -7% 0px", threshold: 0.01 });
+    const io = new IntersectionObserver((seen) => { let n = 0; for (const s of seen) if (s.isIntersecting || s.boundingClientRect.bottom < 0) show(s.target as HTMLElement, s.boundingClientRect.bottom < 0 ? -1 : n++); }, { rootMargin: "100000px 0px -7% 0px", threshold: 0.01 });
     const show = (e: HTMLElement, n: number) => {
       io.unobserve(e); if (!e.classList.contains("rv")) return; e.classList.remove("rv"); if (n < 0) return;
       e.animate([{ opacity: 0, translate: "0 44px" }, { opacity: 1, offset: 0.35 }, { opacity: 1, translate: "0 0" }], { duration: 900, delay: Math.min(n, 9) * 65, easing: ease(), fill: "backwards" });

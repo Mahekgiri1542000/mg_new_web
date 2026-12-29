@@ -93,7 +93,11 @@ export function Brief(p: { title: string; intro: string; status: string; def: Fo
   const [step, setStep] = useState(steps[0]), go = (n: number) => { moved.current = true; setStep(n); };
   const s = useForm(def, (id) => go(def.fields.find((q) => q.id === id)?.step ?? 3)), sent = s.state === "sent", next = steps[steps.indexOf(step) + 1], prev = steps[steps.indexOf(step) - 1];
   // Moves keyboard and screen reader users to the new step's heading.
-  useEffect(() => { if (moved.current) box.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true }); }, [step]);
+  useEffect(() => {
+    const h = moved.current && box.current?.querySelector<HTMLElement>("h2"); if (!h) return; h.focus({ preventScroll: true });
+    // On a phone the steps are tall, so the top of the new one can be above the screen: bring it back into view.
+    const top = h.getBoundingClientRect().top; if (top < 100 || top > window.innerHeight * 0.8) window.scrollBy({ top: top - 170 });
+  }, [step]);
   const has = (id: string) => def.fields.some((q) => q.id === id), pick = Array.isArray(s.f.kind) ? s.f.kind : [], art = [...new Set(pick.map(picOf).filter(Boolean))].slice(0, 6);
   const parts = def.fields.filter((q) => q.required || ["kind", "name", "email", "message"].includes(q.id)), have = parts.filter((q) => (q.kind === "multi" ? (s.f[q.id] as string[])?.length : q.kind === "check" ? s.f[q.id] === true : text(s.f[q.id])) && !fieldProblem(q, s.f[q.id])).length;
   const extra = def.fields.filter((q) => !KNOWN.includes(q.id) && (q.kind === "check" ? s.f[q.id] === true : q.kind === "multi" ? (s.f[q.id] as string[])?.length : text(s.f[q.id])));
