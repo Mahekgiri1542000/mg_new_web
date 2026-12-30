@@ -23,6 +23,12 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### 3D robot on the agent demo (30 December 2026)
+
+- Checked the design again. Only the home and AI solutions pages had changed: the still robot above the agent demo is now a live 3D robot.
+- It follows the mouse, blinks, thinks while the agent works, celebrates when the job is approved and waves when clicked. It follows the brand color from Design.
+- The still picture stays for visitors who prefer less motion or save data, and until the 3D part is ready.
+
 ### New design: AI-first agency (30 December 2026)
 
 - Rebuilt every page from the updated design: home, AI solutions, Shopify, services, work, GoHighLevel case study, about, contact, blog, blog topics and articles. Country, city, service, sitemap, privacy and "not found" pages use the same look.

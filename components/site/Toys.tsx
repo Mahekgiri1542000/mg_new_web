@@ -46,8 +46,9 @@ export function ToyHero({ before, after, intro, items, buttons }: { before: stri
 
 export type Job = { name: string; from: string; q: string; steps: string[]; label: string; draft: string; btn: string; ok: string };
 export function AgentDemo({ jobs, note }: { jobs: Job[]; note: string }) {
-  const [j, setJ] = useState(0), [k, play] = useSteps(9, 650), [ok, setOk] = useState(false), job = jobs[j]; if (!job) return null;
-  return <div><div className="agw"><Art k="bot" className="i3 ag-star" /><div className="ag inv"><div className="ag-t" role="group" aria-label="Choose an example job" style={{ gridTemplateColumns: `repeat(${jobs.length}, minmax(0, 1fr))` }}>{jobs.map((x, i) => <button key={i} type="button" aria-pressed={i === j} onClick={() => { setJ(i); setOk(false); play(); }}>{x.name}</button>)}</div>
+  const [j, setJ] = useState(0), [k, play] = useSteps(9, 650), [ok, setOk] = useState(false), hi = useRef(0), job = jobs[j];
+  const [root] = useScene("robot", { bot: () => ({ think: !!job && k <= job.steps.length, ok, hi: hi.current }) }); if (!job) return null;
+  return <div><div className="agw" ref={root as React.RefObject<HTMLDivElement>}><button type="button" className="gl bt0" aria-label="Say hello to the robot" onClick={() => { hi.current = performance.now(); }}><Art k="bot" /></button><div className="ag inv"><div className="ag-t" role="group" aria-label="Choose an example job" style={{ gridTemplateColumns: `repeat(${jobs.length}, minmax(0, 1fr))` }}>{jobs.map((x, i) => <button key={i} type="button" aria-pressed={i === j} onClick={() => { setJ(i); setOk(false); play(); }}>{x.name}</button>)}</div>
     <div className="ag-b"><div className="ag-q"><small>{job.from}</small>{job.q}</div><ul className="ag-s">{job.steps.slice(0, k).map((x) => <li key={x}><Tick /><span>{x}</span></li>)}</ul>
       {k > job.steps.length && <div className="ag-d"><small>{job.label}</small><p>{job.draft}</p>{ok ? <p className="ag-ok" role="status" style={{ margin: 0 }}><Tick />{job.ok}</p> : <button type="button" className="btn" onClick={() => setOk(true)}>{job.btn}</button>}</div>}</div></div></div>{note && <p className="mut" style={{ fontSize: 16, marginTop: 14 }}>{note}</p>}</div>;
 }

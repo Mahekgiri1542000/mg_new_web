@@ -250,9 +250,12 @@ h1~.lead,.vxh .lead,.in1,.phs>.lead{animation:h1i 1.15s cubic-bezier(.2,.8,.2,1)
 @media (prefers-reduced-motion:reduce){
 [data-rv]{opacity:1!important;animation:none!important}
 }
-.agw{position:relative;isolation:isolate;padding-top:118px}
+.agw{position:relative;isolation:isolate;padding-top:172px}
 .ag{position:relative;background:var(--bg);color:var(--fg)}
-.ag-star{position:absolute;right:22px;top:0;width:176px;height:176px;z-index:-1;pointer-events:none}
+.pg .bt0{position:absolute;right:6px;top:0;width:270px;height:172px;z-index:-1;padding:0;cursor:pointer}
+.bt0>img{object-position:50% 50%}
+.bt0>canvas{filter:hue-rotate(var(--turn,0deg))}
+.pg .bt0:focus-visible{outline:3px solid var(--hv);outline-offset:-3px}
 .ag-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .pg .ag-t button{min-height:64px;padding:10px 18px;font-weight:600;font-size:17px;line-height:1.25;transition:background-color .18s,color .18s}
 .ag-t button+button{border-left:1px solid var(--line)}
@@ -323,8 +326,8 @@ h1~.lead,.vxh .lead,.in1,.phs>.lead{animation:h1i 1.15s cubic-bezier(.2,.8,.2,1)
 .sg .bigc{grid-template-columns:minmax(0,1fr);min-height:0}
 .sg .bigc>img.i3{width:170px;grid-row:1}
 .wk,.st4{grid-template-columns:minmax(0,1fr)}
-.agw{padding-top:88px}
-.ag-star{width:132px;height:132px;right:12px}
+.agw{padding-top:130px}
+.pg .bt0{width:206px;height:130px;right:0}
 .ag-b{padding:20px 18px;min-height:560px}
 .ag-t button{padding:8px 10px;font-size:15px}
 .ag-d .btn{width:100%}

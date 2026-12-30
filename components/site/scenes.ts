@@ -179,6 +179,26 @@ this.offs.push(() => { stop(); io.disconnect(); clearInterval(tm); }); }
 /** One icon that changes when `at()` changes: the services finder and the topic pages. */
 follow(root, calm, urls, at, fade) { const box = root.querySelector('.vx'); if (!box) return; this.stage(root, calm, box, { make: (b, T) => this.voxel(b, T, urls, at), goal: () => { if (!fade) return 0; const r = box.getBoundingClientRect(); return Math.max(0, Math.min(1, (r.height * 0.1 - r.top) / (r.height * 1.2))); } }); }
 world(root, calm) { const gb = root.querySelector('.gb'); this.stage(root, calm, gb, { make: (b, T) => this.globe(b, T), goal: () => { const r = gb.getBoundingClientRect(); return Math.max(0, Math.min(1, (window.innerHeight * 0.72 - r.top) / (window.innerHeight * 0.62))); } }); }
+/** The robot on the agent demo: follows the pointer, thinks while the agent works, celebrates an approval and waves when clicked. */
+robot(root, calm) { const box = root.querySelector('.bt0'); if (box) this.stage(root, calm, box, { make: (b, T) => this.mkbot(b, T), goal: () => 0 }); }
+mkbot(box, T) { const K = this.kit(box, T, 24), V = (x, y, z) => new T.Vector3(x, y, z), mO = K.mat(0xee4e00), mW = K.mat(0xffffff), mP = K.mat(0xf08a2c), mE = K.mat(0xee4e00), mT = K.mat(0xf08a2c); mT.emissive = new T.Color(0xff6a00); mT.emissiveIntensity = 0;
+const rb = (w, h, d, r) => { const g = new T.BoxGeometry(w, h, d, 18, 18, 18), p = g.attributes.position, n = g.attributes.normal, v = V(0, 0, 0), c = V(0, 0, 0), I = V(w / 2 - r, h / 2 - r, d / 2 - r); const rs = (x, a, i) => { const s = Math.abs(x) / a, e = i / a; return Math.sign(x) * (s < 0.36 ? s / 0.36 * e : e + (s - 0.36) / 0.64 * (1 - e)) * a; }; for (let i = 0; i < p.count; i++) { v.set(rs(p.getX(i), w / 2, I.x), rs(p.getY(i), h / 2, I.y), rs(p.getZ(i), d / 2, I.z)); c.set(Math.max(-I.x, Math.min(I.x, v.x)), Math.max(-I.y, Math.min(I.y, v.y)), Math.max(-I.z, Math.min(I.z, v.z))); v.sub(c); if (v.lengthSq() < 1e-9) v.set(n.getX(i), n.getY(i), n.getZ(i)); v.normalize(); n.setXYZ(i, v.x, v.y, v.z); p.setXYZ(i, c.x + v.x * r, c.y + v.y * r, c.z + v.z * r); } return g; };
+const add = (o, g, m, x, y, z) => { const e = new T.Mesh(g, m); e.position.set(x, y, z); o.add(e); return e; }, grp = (o, x, y, z) => { const e = new T.Group(); e.position.set(x, y, z); o.add(e); return e; };
+const B = grp(K.G, 0, 0, 0); add(B, rb(1.56, 0.72, 0.9, 0.2), mO, 0, -0.98, 0); add(B, new T.SphereGeometry(0.095, 20, 14), mW, 0.42, -0.9, 0.46); add(B, new T.CylinderGeometry(0.2, 0.2, 0.5, 28), mW, 0, -0.55, 0);
+const arm = (s) => { const a = grp(B, s * 0.96, -0.76, 0); add(a, new T.CapsuleGeometry(0.165, 0.34, 10, 24), mP, s * 0.05, -0.17, 0.04); return a; }, aL = arm(-1), aR = arm(1);
+const N = grp(B, 0, -0.42, 0), H = grp(N, 0, 0.62, 0); add(H, rb(1.84, 1.36, 1.2, 0.3), mO, 0, 0, 0); add(H, rb(1.4, 0.88, 0.24, 0.1), mW, 0, 0, 0.56); [-1, 1].forEach((s) => add(H, rb(0.26, 0.6, 0.56, 0.11), mP, s, 0, 0));
+const A = grp(H, 0, 0.64, 0); add(A, new T.CylinderGeometry(0.07, 0.07, 0.36, 18), mW, 0, 0.16, 0); add(A, new T.SphereGeometry(0.18, 28, 20), mT, 0, 0.42, 0);
+const F = grp(H, 0, 0, 0.7), eg = new T.CapsuleGeometry(0.105, 0.18, 10, 22), hg = new T.TorusGeometry(0.13, 0.05, 12, 24, Math.PI), eyes = [-1, 1].map((s) => { const g = grp(F, s * 0.3, 0, 0); return { g, a: add(g, eg, mE, 0, 0, 0), h: add(g, hg, mE, 0, -0.05, 0.03) }; });
+const S = { gx: 0, gy: 0, tl: 0, nod: 0, jy: 0, wv: 0, hp: 0, th: 0 }, C = { lt: 0, bl: 1.2, bt: -9, dbl: false, mx: 9, my: 9, mv: -9, wx: 0, wy: 0, wn: 0, st: 9, ok: false, okAt: -9, hi: 0, hiAt: -9 };
+const me = this; const Z = { me, size() { K.fit(1.72, 1.1); }, end: K.end, low(n) { if (n > 1 && K.R.getPixelRatio() !== 1) { K.R.setPixelRatio(1); this.size(); } }, draw(p, t, dark, ss, mx, my, still) {
+const s = this.me.o.bot(), dt = Math.min(0.1, t - (C.lt || t)); C.lt = t; if (mx !== C.mx || my !== C.my) { if (C.mx !== 9) C.mv = t; C.mx = mx; C.my = my; } if (s.ok && !C.ok) C.okAt = t; C.ok = s.ok; if (s.hi && s.hi !== C.hi) { C.hi = s.hi; C.hiAt = t; }
+const think = s.think, joy = t - C.okAt < 2.8, hey = t - C.hiAt < 2.2, near = t - C.mv < 3.5; if (t > C.wn) { C.wn = t + 1.6 + Math.random() * 2.2; C.wx = Math.random() < 0.35 ? 0 : Math.random() * 1.7 - 1.15; C.wy = Math.random() * 0.8 - 0.2; }
+let gx = near ? mx / 1.6 : C.wx * 0.7, gy = near ? my / 1.6 : C.wy * 0.6; if (think) { gx = -0.45 + Math.sin(t * 4.2) * 0.3; gy = 0.75; } if (joy || hey) { gx = -0.1; gy = -0.1; } if (still) { gx = -0.35; gy = 0.05; }
+const k = still ? 1 : 1 - Math.exp(-dt * 7), q = still ? 1 : 1 - Math.exp(-dt * 11); S.gx += (gx - S.gx) * k; S.gy += (gy - S.gy) * k; S.wv += (((hey || joy) ? 1 : 0) - S.wv) * q; S.hp += ((joy || hey ? 1 : 0) - S.hp) * q; S.th += ((think ? 1 : 0) - S.th) * k; S.tl += ((think ? 0.13 : near ? -S.gx * 0.1 : Math.sin(t * 0.7) * 0.05) - S.tl) * k;
+const br = still ? 0 : Math.sin(t * 1.9), hop = joy ? Math.abs(Math.sin((t - C.okAt) * 6.2)) * 0.2 * Math.max(0, 1 - (t - C.okAt) / 2.8) : hey ? Math.max(0, Math.sin((t - C.hiAt) * 7)) * 0.13 * (t - C.hiAt < 0.45 ? 1 : 0) : 0;
+K.G.position.y = -0.42 + br * 0.018 + hop; B.rotation.y = S.gx * 0.24; H.rotation.set(S.gy * 0.24, S.gx * 0.55, S.tl + S.wv * Math.sin(t * 7) * 0.05); N.position.y = -0.42 + br * 0.012; A.rotation.z = -S.gx * 0.16 + (still ? 0 : Math.sin(t * 2.6) * 0.06) + S.wv * Math.sin(t * 15) * 0.16; mT.emissiveIntensity = S.th * (0.45 + 0.45 * Math.sin(t * 9));
+aR.rotation.z = S.wv * (2.5 + Math.sin(t * 13) * 0.32) + br * 0.05; aR.position.x = 0.96 + S.wv * 0.26; aR.position.y = -0.76 + S.wv * 0.34; aL.rotation.z = joy ? -S.wv * (2.5 + Math.sin(t * 13 + 1) * 0.32) : -br * 0.05 - S.wv * 0.12; aL.position.x = -0.96 - (joy ? S.wv * 0.26 : 0); aL.position.y = -0.76 + (joy ? S.wv * 0.34 : 0); aL.rotation.x = S.th * (-0.35 + Math.sin(t * 11) * 0.22); 
+if (!still && t > C.bl) { C.bt = t; C.dbl = !C.dbl && Math.random() < 0.3; C.bl = t + (C.dbl ? 0.3 : 1.9 + Math.random() * 2.6); } const b = (t - C.bt) / 0.2, cl = b >= 0 && b < 1 ? Math.sin(b * Math.PI) : 0, sq = Math.max(0.07, (1 - cl) * (1 - S.th * 0.22)); F.position.x = S.gx * 0.13; F.position.y = -S.gy * 0.13 + 0.01; const hp = S.hp > 0.5; eyes.forEach((e) => { e.a.visible = !hp; e.h.visible = hp; e.a.scale.set(1 + cl * 0.18, sq, 1); }); K.show(); } }; Z.size(); return Z; }
 }
 
 /** Starts a scene inside `root` and returns its remote control. */
@@ -190,6 +210,7 @@ export function start(kind, root, o = {}) {
     else if (kind === "follow") f.follow(root, q, o.icons, o.at, o.fade);
     else if (kind === "ring") f.ringUp(root, q);
     else if (kind === "globe") f.world(root, q);
+    else if (kind === "robot") f.robot(root, q);
     else f.scrub(root, q, (b, T) => (kind === "shop" ? f.shop3(b, T) : kind === "town" ? f.town(b, T) : kind === "board" ? f.board(b, T) : f.make(b, T)));
   }
   return { pick: (n) => { f.state.pc = n; }, end: () => f.offs.forEach((x) => x()) };

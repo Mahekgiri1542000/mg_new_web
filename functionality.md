@@ -10,7 +10,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Menu | Large Services panel (three columns with a live preview) and Work panel (case study and website pictures). Works with mouse, keyboard and touch. On phones they open as lists |
 | Light and dark mode | Remembers each visitor's choice |
 | Services | Moving service cards with example screens, a service finder, and a page for each service |
-| AI solutions | Agent demo that waits for approval, job picker and example flows |
+| AI solutions | Agent demo that waits for approval, with a live 3D robot that follows the mouse, thinks, celebrates and waves (also on the home page), job picker and example flows |
 | Shopify | Demo store where visitors switch parts on and off |
 | 3D scenes | Home, Shopify and about stories that change while scrolling. A still picture is shown to visitors who prefer less motion |
 | Work | 3D wall, industry filter, globe with clients, and a case study for each site |
