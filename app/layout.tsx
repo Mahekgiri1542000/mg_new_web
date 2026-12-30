@@ -25,7 +25,7 @@ const FONT_VARS = [jakarta, inter, archivo, jetbrains, manrope, grotesk, bricola
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getSettings();
-  return { metadataBase: new URL(SITE), title: "Mahek Giri", icons: { icon: "/icon.svg" }, verification: { google: seo.google || undefined, other: seo.bing ? { "msvalidate.01": seo.bing } : undefined } };
+  return { metadataBase: new URL(SITE), title: "Mahekgiri", icons: { icon: "/icon.svg" }, verification: { google: seo.google || undefined, other: seo.bing ? { "msvalidate.01": seo.bing } : undefined } };
 }
 export async function generateViewport(): Promise<Viewport> {
   const t = cleanTheme((await getSettings()).theme);
@@ -35,7 +35,7 @@ export async function generateViewport(): Promise<Viewport> {
 export default async function Root({ children }: { children: React.ReactNode }) {
   const t = cleanTheme((await getSettings()).theme);
   return (
-    <html lang="en" data-scroll-behavior="smooth" data-mode={t.mode} className={`${t.mode === "light" ? "light" : "dark"} ${FONT_VARS}`} suppressHydrationWarning>
+    <html lang="en" data-motion={t.motion} data-scroll-behavior="smooth" data-mode={t.mode} className={`${t.mode === "light" ? "light" : "dark"} ${FONT_VARS}`} suppressHydrationWarning>
       <head><style id="theme" dangerouslySetInnerHTML={{ __html: themeCss(t) }} /></head>
       <body>{children}</body>
     </html>

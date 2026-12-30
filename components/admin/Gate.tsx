@@ -1,7 +1,6 @@
-import { Logo } from "@/components/site/A";
+import { Mark } from "@/components/site/A";
 import { ThemeButton } from "@/components/site/Theme";
-/** Frame for sign-in pages: the site's own header, borders and large footer word. */
+/** Frame for sign-in pages: the website's own header, colours and type. */
 export const Gate = ({ children }: { children: React.ReactNode }) => (
-  <div className="pg gatep"><header className="top"><div className="bar"><a href="/" className="logo o m"><Logo />~/mahekgiri/admin</a><div><ThemeButton /><a href="/" className="nv f m dk">view site</a></div></div></header>
-    <main>{children}</main><div className="wm" aria-hidden="true">{[..."mahekgiri"].map((c, i) => <span key={i}>{c}</span>)}</div></div>
+  <div className="pg gatep"><header><a href="/" className="alogo"><Mark />Mahekgiri<small>admin</small></a><div><ThemeButton /><a href="/" className="ab1">View site</a></div></header><main>{children}</main></div>
 );

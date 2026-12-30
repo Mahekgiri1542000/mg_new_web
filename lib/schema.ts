@@ -20,50 +20,72 @@ const sel = (key: string, label: string, options: Field["options"], help?: strin
 const tog = (key: string, label: string, help?: string): Field => ({ key, label, kind: "toggle", help });
 const list = (key: string, label: string, itemLabel: string, fields: Field[], help?: string): Field => ({ key, label, kind: "list", itemLabel, fields, help });
 
-export const ART = [["blocks", "Blocks"], ["code", "Code window"], ["seo", "Magnifier"], ["plug", "Plug"], ["braces", "Braces"], ["ai", "AI star"], ["cursor", "Cursor"], ["mega", "Megaphone"], ["bolt", "Bolt"]] as const;
+export const ART = [["bot", "AI robot"], ["bag", "Shopping bag"], ["chat", "Chat bubble"], ["blocks", "Blocks"], ["braces", "Braces"], ["code", "Code window"], ["cursor", "Cursor"], ["seo", "Magnifier"], ["mega", "Megaphone"], ["plug", "Plug"], ["bolt", "Bolt"], ["ai", "AI star"]] as const;
 export const CATS = ["Business", "Cars and travel", "Home and property", "Health and care", "Education"] as const;
-export const KINDS: [string, string][] = [["Custom theme / plugin", "blocks"], ["Figma / PSD → WordPress", "bolt"], ["Elementor / Divi build", "cursor"], ["Custom CMS", "braces"], ["SaaS-based solution", "code"], ["AI-based solution", "ai"], ["SEO & site speed", "seo"], ["Google Ads / Meta Ads", "mega"], ["GHL automation / integrations", "plug"], ["Ongoing maintenance", "bolt"]];
-export const BRIEF_KINDS: [string, string][] = [["Custom theme", "blocks"], ["Plugin / integration", "plug"], ["Figma / PSD → WordPress", "bolt"], ["Elementor / Divi", "cursor"], ["Custom CMS", "braces"], ["SaaS-based solution", "code"], ["AI-based solution", "ai"], ["Performance", "bolt"], ["Technical SEO", "seo"], ["AEO / GEO", "seo"], ["GoHighLevel", "plug"], ["Google Ads", "mega"], ["Meta Ads", "mega"], ["Maintenance", "bolt"], ["Something else", ""]];
+/** Pictures for the choices on the project form. */
+export const FORM_ART: Record<string, string> = { "AI agent": "bot", "Chat or voice assistant": "chat", "n8n workflow": "plug", "Shopify store": "bag", "Shopify app": "code", "Custom CRM or CMS": "braces", "SaaS or web app": "cursor", "WordPress site": "blocks", SEO: "seo", "AEO / GEO": "ai", "Google Ads": "mega", "Meta Ads": "mega", GoHighLevel: "bolt", "Care and speed": "bolt", "Something else": "" };
 
 const art = sel("art", "Picture", ART);
 const invert = tog("inv", "Swap colours", "White section on the dark theme, black on the light theme.");
 const buttons = list("buttons", "Buttons", "Button", [t("label", "Text"), u("href", "Link")], "The first one is filled, the rest are outlined.");
-const faqItems = list("items", "Questions", "Question", [t("q", "Question"), a("a", "Answer", "Answer in the first sentence. 40 to 60 words works best for AI answers."), art]);
+const faqItems = list("items", "Questions", "Question", [t("q", "Question"), a("a", "Answer", "Answer in the first sentence. 40 to 60 words works best for AI answers.")]);
+const title = t("title", "Heading"), intro = a("intro", "Intro"), text = a("text", "Text"), points = lines("points", "Tick list");
+const icons = list("icons", "Pictures", "Picture", [art], "They change from one to the next while the visitor scrolls. One to six.");
 
 export const BLOCKS: Record<string, { name: string; group: string; note: string; fields: Field[] }> = {
-  pageHero: { name: "Page title", group: "Start of page", note: "Big heading, intro and buttons.", fields: [t("title", "Heading"), a("intro", "Intro"), buttons] },
-  homeHero: { name: "Home hero", group: "Start of page", note: "Rolling words and the pieces you can throw.", fields: [t("before", "First words"), lines("words", "Rolling words", "Exactly 7, one per line. They match WordPress, AI, SEO, GHL, CMS, SaaS and Ads."), t("line2", "Second line"), t("line3", "Third line"), a("intro", "Intro"), a("note", "Small note"), buttons] },
-  editorDemo: { name: "Editor demo", group: "Start of page", note: "Visitors edit a section and see the code.", fields: [lines("title", "Heading", "One line per row."), a("intro", "Intro"), buttons, t("left", "Left title"), t("right", "Right title"), t("codeTitle", "Code title"), a("codeText", "Code text"), t("h", "Example heading"), t("t", "Example text"), t("b", "Example button")] },
-  brief: { name: "Brief form", group: "Start of page", note: "Contact heading and the full enquiry form.", fields: [t("title", "Heading"), a("intro", "Intro"), t("status", "Status", "For example: Taking new projects")] },
-  siteStrip: { name: "Moving site names", group: "Work", note: "Pulled from Work.", fields: [] },
-  workTiles: { name: "Work tiles with filter", group: "Work", note: "Pulled from Work.", fields: [t("title", "Heading"), t("button", "Button text"), tog("showAll", "Show every site", "Off shows the first five, like the home page."), invert] },
-  clients: { name: "Client types", group: "Work", note: "Pulled from Work items that have a client type.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
-  servicesShelf: { name: "Services shelf", group: "Services", note: "Pulled from Services.", fields: [t("title", "Heading"), a("intro", "Intro")] },
-  serviceGrid: { name: "Services grid", group: "Services", note: "All services as cards.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
-  locationLinks: { name: "Places and services", group: "Services", note: "Every service in every country, with live local time.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
-  blogIndex: { name: "Blog with search", group: "Start of page", note: "Heading, search, featured guide and topic filters.", fields: [t("title", "Heading"), a("intro", "Intro"), t("hint", "Search hint")] },
-  topicList: { name: "Blog topics", group: "Blog", note: "Every topic with its number of guides.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
-  postList: { name: "Blog posts", group: "Blog", note: "Latest published posts.", fields: [t("title", "Heading"), a("intro", "Intro"), sel("limit", "How many", [["3", "3"], ["6", "6"], ["0", "All"]]), invert] },
-  richText: { name: "Text", group: "Content", note: "Headings, paragraphs, lists, links and pictures.", fields: [t("title", "Heading"), rich("html", "Text"), invert] },
-  mediaText: { name: "Text with picture", group: "Content", note: "Text on one side, picture on the other.", fields: [t("title", "Heading"), rich("html", "Text"), img("image", "Picture"), t("alt", "Picture description"), sel("side", "Picture side", [["right", "Right"], ["left", "Left"]]), buttons, invert] },
-  answer: { name: "Question and direct answer", group: "Content", note: "Made for AI answers and featured snippets.", fields: [t("title", "Question"), a("answer", "Direct answer", "40 to 60 words that stand on their own."), rich("html", "More detail"), list("facts", "Facts", "Fact", [t("k", "Label"), t("v", "Value"), u("href", "Link, optional")]), invert] },
-  bigText: { name: "Large statement", group: "Content", note: "Oversized heading and text.", fields: [t("title", "Heading"), rich("html", "Text"), invert] },
-  stats: { name: "Large statement with numbers", group: "Content", note: "Four numbers in a row.", fields: [t("title", "Heading"), a("intro", "Intro"), list("items", "Numbers", "Number", [t("n", "Number"), t("k", "Code label"), t("text", "Text")]), invert] },
-  steps: { name: "Steps", group: "Content", note: "Numbered process.", fields: [t("title", "Heading"), a("intro", "Intro"), list("items", "Steps", "Step", [t("h", "Title"), t("code", "Code line"), a("text", "Text")]), invert] },
-  features: { name: "Columns", group: "Content", note: "Up to four short text columns per row.", fields: [t("title", "Heading"), a("intro", "Intro"), list("items", "Columns", "Column", [t("h", "Title"), a("text", "Text")]), invert] },
-  stack: { name: "Tool list", group: "Content", note: "Grouped skills or tools.", fields: [t("title", "Heading"), list("groups", "Groups", "Group", [t("h", "Title"), lines("items", "Items")]), invert] },
-  faq: { name: "Questions and answers", group: "Content", note: "Adds FAQ data for search engines and AI.", fields: [t("title", "Heading"), a("intro", "Intro"), faqItems, tog("ask", "Show the ‘your own question’ box", "Needs the contact ticket on the same page."), invert] },
-  plugin: { name: "Plugin promo", group: "About you", note: "MG True Backup, with the backup picker.", fields: [t("title", "Heading"), a("text", "Text"), buttons, img("image", "Banner"), t("alt", "Banner description"), t("pickTitle", "Picker title"), list("items", "Features", "Feature", [t("h", "Title"), a("text", "Text")])] },
-  career: { name: "Career timeline", group: "About you", note: "Jobs and study on one timeline.", fields: [t("title", "Heading"), a("intro", "Intro"), list("jobs", "Entries", "Entry", [t("h", "Company or degree"), t("role", "Role or place"), t("from", "Start", "Like 2024-03"), t("to", "End", "Like 2024-03. Leave empty for now."), t("short", "Large date", "Like 2024–now"), t("when", "Dates in words"), lines("notes", "What you did"), tog("study", "This is study")]), invert] },
-  versions: { name: "Versions", group: "About you", note: "Career as software releases.", fields: [t("title", "Heading"), a("intro", "Intro"), list("items", "Versions", "Version", [t("v", "Version"), t("when", "When"), t("role", "Role"), t("org", "Place"), t("span", "Dates"), art, lines("notes", "Notes")]), t("next", "Last step text"), invert] },
-  habits: { name: "How I work", group: "About you", note: "Up to four habits with drawings.", fields: [t("title", "Heading"), a("intro", "Intro"), list("items", "Habits", "Habit", [t("h", "Title"), a("text", "Text"), sel("draw", "Drawing", [["spec", "Spacing"], ["review", "Code review"], ["motion", "Animation"], ["names", "Field names"]])]), invert] },
-  ticket: { name: "Contact ticket", group: "Contact", note: "Short form with the live ticket.", fields: [t("title", "Heading"), a("intro", "Intro")] },
-  form: { name: "Form", group: "Contact", note: "Any form you made under Forms.", fields: [t("title", "Heading"), a("intro", "Intro"), { key: "form", label: "Form", kind: "form", help: "Create and edit forms under ./forms." }, invert] },
-  ways: { name: "Ways to reach me", group: "Contact", note: "Answer plus WhatsApp, email, phone and LinkedIn.", fields: [t("title", "Heading"), a("answer", "Direct answer"), rich("html", "More detail")] },
-  zones: { name: "Time zones", group: "Contact", note: "Live working-hours chart.", fields: [t("title", "Heading"), a("intro", "Intro"), invert] },
-  thread: { name: "What happens next", group: "Contact", note: "Conversation from message to kickoff.", fields: [t("title", "Heading"), a("intro", "Intro"), list("items", "Messages", "Message", [t("k", "When"), t("h", "Title"), a("text", "Text"), sel("who", "Who", [["y", "You"], ["i", "Me"], ["bo", "Both"]])]), invert] },
-  cta: { name: "Call to action bar", group: "Contact", note: "One large link across the page.", fields: [t("text", "Text"), u("href", "Link")] },
+  toyHero: { name: "Home hero", group: "Start of page", note: "Rolling words and the pieces you can throw.", fields: [t("before", "First words"), t("after", "Last words"), intro, buttons, list("items", "Words and pictures", "Word", [t("word", "Rolling words", "Like AI agents"), t("label", "Name under the picture"), art, u("href", "Link")], "Eight fit best.")] },
+  iconHero: { name: "Page title with 3D picture", group: "Start of page", note: "Heading and intro beside a picture made of 3D blocks.", fields: [title, intro, buttons, sel("size", "Size", [["", "Normal"], ["large", "Large"]]), icons] },
+  pageHero: { name: "Page title", group: "Start of page", note: "Big heading with the intro beside it.", fields: [title, intro, buttons] },
+  storeHero: { name: "Shopify hero with demo store", group: "Start of page", note: "Visitors switch parts of an example store on and off.", fields: [title, intro, buttons, t("note", "Small note")] },
+  finder: { name: "Service finder", group: "Start of page", note: "‘I run… and I want to…’ picks three services.", fields: [title, list("who", "I run…", "Choice", [t("label", "Text", "Like an online shop"), t("add", "Always include", "Name of a service below, optional")]), list("want", "I want to…", "Choice", [t("label", "Text", "Like sell more online"), lines("picks", "Services to suggest", "Three names from the list below, one per line.")]), list("items", "Services", "Service", [t("name", "Name"), art, a("why", "Why it helps"), u("href", "Link", "Like #ai for a card on this page.")]), t("note", "Line below"), buttons] },
+  blogIndex: { name: "Blog with search", group: "Start of page", note: "Heading, featured guide, topic filters and search.", fields: [title, intro, t("hint", "Search hint"), icons] },
+
+  serviceCards: { name: "Service cards", group: "Services", note: "Picture cards. The first can be large and filled.", fields: [title, intro, list("items", "Cards", "Card", [t("h", "Title"), text, art, u("href", "Link"), t("link", "Link text"), sel("size", "Size", [["", "Normal"], ["wide", "Large, filled"], ["tall", "Large"]])]), invert] },
+  serviceStack: { name: "Service stack with demos", group: "Services", note: "Cards that stack while scrolling, each with a moving example.", fields: [title, intro, list("items", "Services", "Service", [t("h", "Title"), t("key", "Short name in the address", "Like ai, for links such as /services/#ai"), text, points, t("link", "Link text"), u("href", "Link"), sel("demo", "Example", [["chat", "Customer chat"], ["shop", "Shop"], ["flow", "Workflow"], ["crm", "CRM board"], ["saas", "Dashboard"], ["wordpress", "Page sections"], ["seo", "AI answer"], ["ads", "Ads funnel"], ["ghl", "Lead timeline"], ["care", "Speed and backups"]])]), invert] },
+  serviceGrid: { name: "All service pages", group: "Services", note: "Every service as a card, pulled from Services.", fields: [title, intro, invert] },
+  locationLinks: { name: "Places and services", group: "Services", note: "Every service in every country, with live local time.", fields: [title, intro, invert] },
+
+  agentDemo: { name: "Agent demo", group: "AI", note: "An example agent works through a job and waits for approval.", fields: [title, intro, points, t("link", "Link text"), u("href", "Link"), t("note", "Small note"), list("jobs", "Jobs", "Job", [t("name", "Name"), t("from", "Who asks"), a("q", "Request"), lines("steps", "Steps", "Four work best, one per line."), t("label", "Result label"), a("draft", "Result"), t("btn", "Button"), t("ok", "After approval")]), invert] },
+  jobPicker: { name: "Job picker", group: "AI", note: "Visitors pick a job and see what you would build.", fields: [title, intro, list("items", "Jobs", "Job", [t("n", "Job"), t("h", "What you build"), text, t("connects", "Connects to"), t("control", "You stay in control")]), buttons, invert] },
+  flowDemo: { name: "Flow demo", group: "AI", note: "Example flows that light up step by step.", fields: [title, intro, list("flows", "Flows", "Flow", [t("name", "Name"), text, list("steps", "Steps", "Step", [t("t", "Text"), art], "Five fit best."), t("ok", "Last line")]), rich("more", "Text below"), invert] },
+  story: { name: "3D scroll story", group: "3D", note: "A 3D scene that changes while the visitor scrolls through the steps.", fields: [title, intro, sel("scene", "Scene", [["flow", "Blocks become one system (3 steps)"], ["shop", "Phone store (4 steps)"], ["town", "City built block by block (5 steps)"], ["board", "Automation board (5 steps)"]]), list("steps", "Steps", "Step", [t("h", "Title"), text, t("year", "Year or label")]), buttons, t("label", "Description of the scene", "Read to people who cannot see it."), invert] },
+
+  workWall: { name: "3D work wall", group: "Work", note: "Heading and the turning wall of websites, pulled from Work.", fields: [title, intro] },
+  workIndex: { name: "Project list", group: "Work", note: "Every website with an industry filter, pulled from Work.", fields: [title, invert] },
+  workPicks: { name: "Selected work", group: "Work", note: "A few websites as large pictures.", fields: [title, intro, list("items", "Websites", "Website", [t("site", "Site name", "Exactly as written under Work."), t("line", "Line under the picture")]), buttons, invert] },
+  workMap: { name: "3D globe with clients", group: "Work", note: "Lines from Rajkot to each client.", fields: [title, intro, list("places", "Places", "Place", [t("n", "Place"), t("s", "Clients there"), t("la", "Latitude", "Like 43.65"), t("lo", "Longitude", "Like -79.38")]), invert] },
+  caseCard: { name: "Case study card", group: "Work", note: "One project with a large picture.", fields: [t("meta", "Small line"), title, text, buttons, img("image", "Picture"), t("alt", "Picture description"), invert] },
+  simulator: { name: "Follow-up simulator", group: "Work", note: "Visitors play a lead and see what the automation does.", fields: [title, intro, invert] },
+  progress: { name: "Project status", group: "Work", note: "Steps that are done or still open.", fields: [title, intro, list("items", "Steps", "Step", [t("h", "Text"), tog("done", "Done")]), buttons, invert] },
+
+  cards: { name: "Picture cards", group: "Content", note: "Short cards with or without pictures.", fields: [title, intro, sel("look", "Look", [["", "Three per row, picture on top"], ["side", "Two per row, picture on the left"], ["plain", "Three per row, no picture"]]), list("items", "Cards", "Card", [t("h", "Title"), text, art]), invert] },
+  rows: { name: "Picture rows", group: "Content", note: "Picture, title and text in long rows.", fields: [title, intro, list("items", "Rows", "Row", [t("h", "Title"), text, art]), invert] },
+  toolRows: { name: "Large names with text", group: "Content", note: "Huge words that light up while scrolling.", fields: [title, intro, list("items", "Rows", "Row", [t("h", "Name"), text]), t("note", "Small note"), buttons, invert] },
+  features: { name: "Two columns with lines", group: "Content", note: "Short titles and texts, two per row.", fields: [title, intro, list("items", "Points", "Point", [t("h", "Title"), text]), invert] },
+  columns: { name: "Three columns with links", group: "Content", note: "Title, text and a link in each column.", fields: [title, intro, list("items", "Columns", "Column", [t("h", "Title"), text, t("link", "Link text"), u("href", "Link")]), invert] },
+  pairs: { name: "Title and text rows", group: "Content", note: "Good for problems and how they were solved.", fields: [title, intro, list("items", "Rows", "Row", [t("h", "Title"), text]), invert] },
+  compare: { name: "Two lists side by side", group: "Content", note: "Like a good fit and not yet.", fields: [title, t("left", "Left title"), lines("leftList", "Left list"), t("right", "Right title"), lines("rightList", "Right list"), invert] },
+  split: { name: "Heading with text and ticks", group: "Content", note: "Heading on the left, details on the right.", fields: [title, intro, text, points, buttons, invert] },
+  steps: { name: "Steps", group: "Content", note: "Numbered process, four per row.", fields: [title, intro, list("items", "Steps", "Step", [t("h", "Title"), text]), invert] },
+  stats: { name: "Numbers", group: "Content", note: "Up to four large numbers in a row.", fields: [title, intro, list("items", "Numbers", "Number", [t("n", "Number"), text]), invert] },
+  faq: { name: "Questions and answers", group: "Content", note: "Adds FAQ data for search engines and AI.", fields: [title, intro, buttons, faqItems, invert] },
+  answer: { name: "Question and direct answer", group: "Content", note: "Made for AI answers and featured snippets.", fields: [t("title", "Question"), a("answer", "Direct answer", "40 to 60 words that stand on their own."), rich("html", "More detail"), buttons, list("facts", "Facts", "Fact", [t("k", "Label"), t("v", "Value"), u("href", "Link, optional")]), invert] },
+  richText: { name: "Text", group: "Content", note: "Headings, paragraphs, lists, links and pictures.", fields: [title, rich("html", "Text"), invert] },
+  mediaText: { name: "Text with picture", group: "Content", note: "Text on one side, picture on the other.", fields: [title, rich("html", "Text"), img("image", "Picture"), t("alt", "Picture description"), sel("side", "Picture side", [["right", "Right"], ["left", "Left"]]), buttons, invert] },
+  stack: { name: "Tool list", group: "Content", note: "Grouped skills or tools.", fields: [title, list("groups", "Groups", "Group", [t("h", "Title"), lines("items", "Items")]), invert] },
+  plugin: { name: "Product with banner", group: "Content", note: "Like MG True Backup.", fields: [title, text, buttons, img("image", "Banner"), t("alt", "Banner description"), invert] },
+  topicList: { name: "Blog topics", group: "Blog", note: "Every topic as a card, pulled from Blog topics.", fields: [title, intro, t("askTitle", "Last card title", "Links to the contact page. Leave empty to hide it."), t("askText", "Last card text"), invert] },
+  postList: { name: "Blog posts", group: "Blog", note: "Latest published posts.", fields: [title, intro, sel("limit", "How many", [["3", "3"], ["6", "6"], ["0", "All"]]), invert] },
+
+  brief: { name: "Project form with letter", group: "Contact", note: "The three-step form. Edit its fields under Forms.", fields: [t("greeting", "First line of the letter", "Like: Hi Mahekgiri team,")] },
+  form: { name: "Form", group: "Contact", note: "Any form you made under Forms.", fields: [title, intro, { key: "form", label: "Form", kind: "form", help: "Create and edit forms under Forms." }, invert] },
+  ways: { name: "Ways to reach you", group: "Contact", note: "WhatsApp, email, phone and LinkedIn from Settings.", fields: [title, intro, invert] },
+  zones: { name: "Working hours and time zones", group: "Contact", note: "Live hours in other cities, with a day you can play.", fields: [title, intro, invert] },
+  cta: { name: "Call to action", group: "Contact", note: "One line with a button.", fields: [t("text", "Text"), t("label", "Button text"), u("href", "Link"), invert] },
 };
+/** These bring their own page heading. */
+export const HEROES = ["toyHero", "iconHero", "pageHero", "storeHero", "finder", "blogIndex", "workWall"];
+export const hasHero = (blocks?: Block[]) => { const b = blocks?.find((x) => !x.hidden); return !!b && HEROES.includes(b.type); };
 
 const LANGS = [["", "Not a country page"], ["en-US", "United States (en-US)"], ["en-GB", "United Kingdom (en-GB)"], ["en-IN", "India (en-IN)"], ["en-CA", "Canada (en-CA)"], ["en-AU", "Australia (en-AU)"], ["en-AE", "UAE (en-AE)"], ["x-default", "Everyone else (x-default)"]] as const;
 const geo = [sel("lang", "Country version", LANGS), t("group", "Version group", "Pages in the same group are linked as country versions of each other (hreflang). Example: wordpress")];
@@ -80,16 +102,16 @@ export const TYPES: Record<TypeKey, { name: string; one: string; prefix: string;
     fields: [t("name", "Name"), a("tip", "One-line description"), a("answer", "Intro", "Shown under the heading."), art, t("helpTitle", "Services heading"), a("helpText", "Services text"), { ...faqItems, key: "faq", label: "Quick answers" }],
   },
   service: {
-    name: "Services", one: "service", prefix: "services/", note: "Each has its own page and shows in the menu and the shelf.", blocks: true,
-    fields: [t("name", "Short name", "Used in the menu and shelf."), t("tip", "Menu line"), t("code", "Code line"), a("text", "Shelf text"), art, sel("kind", "Form option", KINDS.map((k) => k[0])), a("answer", "Quick answer", "40 to 60 words, shown under the heading."), tog("slider", "Show the Figma slider on the shelf"), ...geo],
+    name: "Services", one: "service", prefix: "services/", note: "Each has its own page and shows in the places list.", blocks: true,
+    fields: [t("name", "Short name", "Used in menus and lists."), t("tip", "One-line description"), art, a("answer", "Quick answer", "40 to 60 words, shown under the heading. Not shown when the first section below is a page title."), ...geo],
   },
   location: {
     name: "Locations", one: "location", prefix: "", note: "Country, city and local service pages.", blocks: true,
     fields: [t("place", "Place name", "Like Rajkot or the UK"), sel("level", "Kind", [["country", "Country"], ["city", "City"], ["service", "Service in a country or city"]]), t("country", "Country code", "Two letters, like IN"), t("service", "Service address", "For service pages, like wordpress-development"), a("answer", "Quick answer", "40 to 60 words, shown under the heading."), art, ...geo],
   },
   work: {
-    name: "Work", one: "site", prefix: "work/", note: "Client sites and case studies.", blocks: false,
-    fields: [t("host", "Site name"), u("url", "Live address"), a("what", "Description"), sel("cat", "Industry", CATS), t("client", "Client type", "Like Exotic car rental. Shows in the client list."), t("place", "Place"), img("image", "Screenshot"), t("alt", "Screenshot description"), t("clientName", "Client name"), t("role", "Role"), t("stack", "Stack"), lines("problem", "The problem", "One paragraph per line."), lines("steps", "The approach", "One step per line.")],
+    name: "Work", one: "site", prefix: "work/", note: "Client sites and case studies.", blocks: true,
+    fields: [tog("story", "Longer case study", "Built from the sections below. It stays out of the website list and the count."), t("host", "Site name"), u("url", "Live address"), a("what", "Description"), sel("cat", "Industry", CATS), t("client", "Client type", "Like Exotic car rental. Shows in the client list."), t("place", "Place"), img("image", "Screenshot"), t("alt", "Screenshot description"), t("clientName", "Client name"), t("role", "Role"), t("stack", "Stack"), lines("problem", "The problem", "One paragraph per line."), lines("steps", "The approach", "One step per line.")],
   },
 };
 export const isType = (x: string): x is TypeKey => x in TYPES;

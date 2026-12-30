@@ -1,4 +1,4 @@
 import { requireUser } from "@/lib/auth";
 import { allLive, getSettings } from "@/lib/content";
 import { MenusForm } from "@/components/admin/Forms";
-export default async function Page() { await requireUser("menus"); const s = await getSettings(); return <><h1>Menus</h1><MenusForm header={s.header} footerPages={s.footerPages} paths={(await allLive()).filter((i) => i.type !== "work" && i.type !== "post").map((i) => ({ path: i.path, title: i.title }))} /></>; }
+export default async function Page() { await requireUser("menus"); const s = await getSettings(); return <><h1>Menus</h1><p>Choose what people see in the header and the footer.</p><MenusForm menus={{ header: s.header, footerPages: s.footerPages, footerServices: s.footerServices, menuServices: s.menuServices, menuWork: s.menuWork, menuText: s.menuText }} paths={(await allLive()).filter((i) => i.type !== "post" && (i.type !== "work" || i.data.story || i.data.image)).map((i) => ({ path: i.path, title: i.title, name: i.data.name || i.title, art: i.data.art || "blocks", note: String(i.data.tip || i.data.client || ""), image: String(i.data.image || "") }))} /></>; }

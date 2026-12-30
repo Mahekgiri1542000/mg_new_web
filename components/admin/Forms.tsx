@@ -4,25 +4,25 @@ import { useRouter } from "next/navigation";
 import * as A from "@/app/admin/actions";
 import { ROLES, type Role } from "@/lib/roles";
 import { Art } from "@/components/site/A";
-import { LINK_FIELDS, SETTING_GROUPS, type Settings } from "@/lib/settings";
+import { LINK_FIELDS, MENU_FIELDS, MENU_TEXT, SETTING_GROUPS, SITE_FIELDS, type Settings } from "@/lib/settings";
 import { Fields } from "./Fields";
 import { Note, Secret, Sure, useAct, when } from "./ui";
 
-/** Sign-in in the style of the contact ticket: the pass fills in as you type. */
+/** Sign-in: a short welcome on the left, the form on the right. */
 export function LoginForm() {
   const [f, set] = useState({ email: "", password: "", code: "" }), [need, setNeed] = useState(false), [backup, setBackup] = useState(false), [done, setDone] = useState(false), { busy, msg, setMsg, act } = useAct(), router = useRouter();
   const change = (k: string) => (e: { target: { value: string } }) => { set({ ...f, [k]: e.target.value }); setMsg(null); };
-  return <Pass title="Back to work." text="Sign in to write, edit and publish. Your pass fills in as you type." type={done ? "Welcome back" : need ? "Step 2: your code" : "Step 1: password"} line={need ? "Open your authenticator app and enter the newest code." : "Your email or username, then your password."} from={f.email || "you@company.com"} stub={done ? "come in" : need ? "1 of 2 done" : "admit one"} art={need ? "plug" : "blocks"}>
-    <form method="post" className="inv w" onSubmit={(e) => { e.preventDefault(); act(() => A.login(f), (r) => { if (r.needCode) setNeed(true); else { setDone(true); router.replace("/admin/"); } }); }}>
+  return <Pass title={done ? "Welcome back" : need ? "Now your code" : "Sign in"} text={need ? "Open your authenticator app and enter the newest code." : "Write, edit and publish everything on your website from here."} art={need ? "plug" : "bot"}>
+    <form method="post" className="inv" onSubmit={(e) => { e.preventDefault(); act(() => A.login(f), (r) => { if (r.needCode) setNeed(true); else { setDone(true); router.replace("/admin/"); } }); }}>
       {!need ? <><label>Email or username<input className="in" type="text" autoCapitalize="none" spellCheck={false} autoComplete="username" required value={f.email} onChange={change("email")} /></label><label>Password<input className="in" type="password" autoComplete="current-password" required value={f.password} onChange={change("password")} /></label></>
         : backup ? <label key="b">Backup code<small>One of the ten codes you saved. Each works once.</small><input className="in code" autoComplete="off" autoFocus maxLength={12} placeholder="ABCDE-12345" value={f.code} onChange={change("code")} /></label>
         : <label key="c">6-digit code<small>From your authenticator app.</small><input className="in code" inputMode="numeric" autoComplete="one-time-code" autoFocus maxLength={7} placeholder="000000" value={f.code} onChange={change("code")} /></label>}
-      <button className="f b m" style={{ minHeight: 72 }} disabled={busy || done}>{busy || done ? "checking…" : need ? "$ verify --code" : "$ sign in"}</button><Note m={msg} />
+      <button className="btn" disabled={busy || done}>{busy || done ? "Checking…" : need ? "Check the code" : "Sign in"}</button><Note m={msg} />
       {need && <div className="acts"><button type="button" className="bk2" onClick={() => { setBackup(!backup); set({ ...f, code: "" }); setMsg(null); }}>{backup ? "Use my app instead" : "Lost your phone? Use a backup code"}</button><button type="button" className="bk2" onClick={() => { setNeed(false); setBackup(false); set({ ...f, password: "", code: "" }); setMsg(null); }}>Start again</button></div>}
     </form></Pass>;
 }
-export function Pass(p: { title: string; text: string; type: string; line: string; from: string; stub: string; art: string; children: React.ReactNode }) {
-  return <section className="ct gate2"><div className="w ctl"><h1>{p.title}</h1><p style={{ fontSize: 21, maxWidth: "28em" }}>{p.text}</p><div className="tc" aria-hidden="true"><div className="tcr"><div className="tcc inv"><div className="tcb"><span className="m">your pass</span><b>{p.type}</b><p className="tcm">{p.line}</p><div className="tcf m"><span>for: {p.from}</span><span>to: ~/mahekgiri/admin</span></div></div><div className="tcs"><span>{p.stub}</span></div></div><Art key={p.art} k={p.art} eager className="tca n0" /></div></div></div>{p.children}</section>;
+export function Pass(p: { title: string; text: string; art: string; children: React.ReactNode }) {
+  return <section className="gate2"><div><Art key={p.art} k={p.art} eager /><h1 className="h1">{p.title}</h1><p className="lead">{p.text}</p></div>{p.children}</section>;
 }
 export function Codes({ codes, onDone, label }: { codes: string[]; onDone: () => void; label: string }) {
   const [c, set] = useState(false), [ok, setOk] = useState(false);
@@ -36,7 +36,7 @@ export function TwoStepSetup({ onDone, label }: { onDone: () => void; label: str
 }
 export function FirstTwoStep({ email }: { email: string }) {
   const router = useRouter();
-  return <Pass title="One more lock." text="Your role can change the whole site, so signing in needs your phone as well as your password." type="Two-step sign-in" line="Scan the code, enter six digits, save your backup codes." from={email} stub="almost in" art="plug"><div className="inv w setup"><TwoStepSetup label="Open the admin" onDone={() => { router.replace("/admin/"); router.refresh(); }} /></div></Pass>;
+  return <Pass title="One more lock" text="Your role can change the whole site, so signing in needs your phone as well as your password." art="plug"><div className="inv setup"><TwoStepSetup label="Open the admin" onDone={() => { router.replace("/admin/"); router.refresh(); }} /></div></Pass>;
 }
 export function PasswordForm({ first }: { first?: boolean }) {
   const blank = { current: "", next: "", again: "" }, [f, set] = useState(blank), { busy, msg, setMsg, act } = useAct(), router = useRouter();
@@ -57,10 +57,17 @@ export function UsernameForm({ value }: { value: string }) {
 }
 export function SignOutOthers() { const { busy, msg, act } = useAct(); return <><button type="button" className="ab1" disabled={busy} onClick={() => act(A.signOutOthers)}>Sign out other devices</button><Note m={msg} /></>; }
 
-export function MenusForm({ header, footerPages, paths }: Pick<Settings, "header" | "footerPages"> & { paths: { path: string; title: string }[] }) {
-  const [v, set] = useState<Record<string, any>>({ header, footerPages }), { busy, msg, act } = useAct(), item = LINK_FIELDS;
-  const quick = (key: string) => <select className="in" aria-label="Add a page to this menu" value="" onChange={(e) => { const p = paths.find((x) => x.path === e.target.value); if (p) set({ ...v, [key]: [...v[key], { label: `./${p.path.split("/").filter(Boolean).pop() ?? "home"}`, href: p.path, menu: "" }] }); }}><option value="">+ Add one of your pages…</option>{paths.map((p) => <option key={p.path} value={p.path}>{p.title} ({p.path})</option>)}</select>;
-  return <><div className="two"><div className="card"><Fields fields={[{ key: "header", label: "Main menu", kind: "list", itemLabel: "Link", fields: item }]} value={v} onChange={set} />{quick("header")}</div><div className="card"><Fields fields={[{ key: "footerPages", label: "Footer menu", kind: "list", itemLabel: "Link", fields: item.slice(0, 2) }]} value={v} onChange={set} />{quick("footerPages")}</div></div><p className="hint">The Services and Work panels fill themselves from your published services and work.</p><div className="acts"><button type="button" className="ab1 on" disabled={busy} onClick={() => act(() => A.saveMenus(v as any))}>{busy ? "Saving…" : "Save menus"}</button><Note m={msg} /></div></>;
+type Menus = Pick<Settings, "header" | "footerPages" | "footerServices" | "menuServices" | "menuWork" | "menuText">;
+export function MenusForm({ menus, paths }: { menus: Menus; paths: { path: string; title: string; name: string; art: string; note: string; image: string }[] }) {
+  const [v, set] = useState<Record<string, any>>(menus), { busy, msg, act } = useAct();
+  const make = (key: string, p: (typeof paths)[number]) => key === "menuServices" ? { group: v.menuServices.at(-1)?.group ?? "", label: p.name, note: p.note, href: p.path, art: p.art, points: [] } : key === "menuWork" ? { label: p.name, note: p.note, href: p.path, image: p.image } : { label: p.name, href: p.path, menu: "" };
+  const quick = (key: string) => <select className="in" aria-label="Add a page to this menu" value="" onChange={(e) => { const p = paths.find((x) => x.path === e.target.value); if (p) set({ ...v, [key]: [...v[key], make(key, p)] }); }}><option value="">+ Add one of your pages…</option>{paths.filter((p) => key !== "menuWork" || p.path.startsWith("/work/")).map((p) => <option key={p.path} value={p.path}>{p.title} ({p.path})</option>)}</select>;
+  const card = (key: string, title: string, hint: string, itemLabel: string, fields: typeof LINK_FIELDS) => <div className="card big"><Fields fields={[{ key, label: title, help: hint, kind: "list", itemLabel, fields }]} value={v} onChange={set} />{quick(key)}</div>;
+  return <>{card("header", "Main menu", "The links at the top. Set “Opens” to show a large panel under a link.", "Link", LINK_FIELDS)}
+    <div className="two">{card("menuServices", "Services panel", "Opens under a link set to “Services panel”.", "Service", MENU_FIELDS)}{card("menuWork", "Work panel", "Websites with pictures. Opens under a link set to “Work panel”. Four fit best.", "Website", SITE_FIELDS)}</div>
+    <div className="card"><h2 className="h3">Text in the panels</h2><p className="hint">The case study is the large picture in the Work panel.</p><Fields fields={MENU_TEXT} value={v.menuText} onChange={(n) => set({ ...v, menuText: n })} /></div>
+    <div className="two">{card("footerServices", "Footer: Services", "First list in the footer.", "Link", LINK_FIELDS.slice(0, 2))}{card("footerPages", "Footer: Agency", "Second list in the footer.", "Link", LINK_FIELDS.slice(0, 2))}</div>
+    <div className="acts"><button type="button" className="ab1 on" disabled={busy} onClick={() => act(() => A.saveMenus(v))}>{busy ? "Saving…" : "Save menus"}</button><Note m={msg} /></div></>;
 }
 export function SettingsForm({ s }: { s: Settings }) {
   const [k, setK] = useState(0), [v, set] = useState<any>(s), { busy, msg, setMsg, act } = useAct(), g = SETTING_GROUPS[k];

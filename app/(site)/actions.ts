@@ -27,7 +27,7 @@ export async function sendLead(raw: unknown): Promise<{ ok: boolean; note: strin
 export async function askHelper(raw: unknown): Promise<Answer | { error: string }> {
   const q = z.string().trim().min(1).max(500).safeParse(raw); if (!q.success) return { error: "Please write a shorter question." };
   if (!(await getSettings()).chat.on) return { error: "The chat is closed right now. Please use the contact page." };
-  if (!(await allow(`chat:${await visitorKey()}`, 80, 36e5))) return { error: "That's a lot of questions. Please try again in an hour, or email me." };
+  if (!(await allow(`chat:${await visitorKey()}`, 80, 36e5))) return { error: "That's a lot of questions. Please try again in an hour, or email us." };
   return answerFor(q.data);
 }
 const ChatMsg = z.object({ name: z.string().trim().max(120), reach: z.string().trim().max(200), message: z.string().trim().max(3000), asked: z.array(z.string().max(500)).max(20), page: z.string().max(300), trap: z.string().max(500), ms: z.number() });

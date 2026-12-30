@@ -2,14 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Art } from "./A";
-import { hear } from "./bus";
-import { BRIEF_KINDS, KINDS } from "@/lib/schema";
+import { FORM_ART } from "@/lib/schema";
 import { KNOWN, blank, fieldProblem, type Answers, type FormDef, type FormField } from "@/lib/forms";
 import { sendLead } from "@/app/(site)/actions";
 
-/** Pictures for the options the design knows. New options get the bolt. */
-const PIC = new Map([...KINDS, ...BRIEF_KINDS]);
-const picOf = (o: string) => (PIC.has(o) ? PIC.get(o)! : "bolt");
+/** Pictures for the choices the design knows. New options get the bolt. */
+const picOf = (o: string) => FORM_ART[o] ?? "bolt";
 const cap = (v: string) => v.charAt(0).toUpperCase() + v.slice(1);
 /** Hidden from people. Bots that fill it in are ignored. */
 const Trap = ({ r }: { r: React.RefObject<HTMLInputElement | null> }) => <div className="vh" aria-hidden="true"><label>Leave this empty<input ref={r} type="text" name="website2" tabIndex={-1} autoComplete="off" /></label></div>;
@@ -62,33 +60,18 @@ function Field({ q, s, form, look }: { q: FormField; s: S; form: string; look?: 
 const Status = ({ s }: { s: S }) => <>{s.state === "sent" && <p role="status" style={{ fontWeight: 600 }}>{s.note}</p>}{s.state === "fail" && <p role="alert" className="er">{s.note}</p>}</>;
 const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
-export function Ticket({ title, intro, def, children }: { title: string; intro: string; def: FormDef; children: React.ReactNode }) {
-  const s = useForm(def), [tn, setTn] = useState(0), kinds = def.fields.find((q) => q.id === "kind"), has = (id: string) => def.fields.some((q) => q.id === id);
-  useEffect(() => hear((m) => { if (m.ticket?.type && kinds?.options.includes(m.ticket.type)) s.put("kind", m.ticket.type); if (m.ticket?.message !== undefined && has("message")) s.put("message", m.ticket.message); }), [def]); // eslint-disable-line react-hooks/exhaustive-deps
-  const kind = text(s.f.kind); useEffect(() => setTn((n) => n + 1), [kind]);
-  const left = def.fields.filter((q) => q.required && fieldProblem(q, s.f[q.id])).length;
-  return (
-    <section id="contact" className="ct"><div className="w ctl"><h2 className="ttl">{title}</h2><p style={{ fontSize: 21, maxWidth: "28em" }}>{intro}</p>
-      <div className="tc" aria-hidden="true"><div className="tcr"><div className="tcc inv"><div className="tcb"><span className="m">your ticket</span><b>{kind || def.name}</b><p className="tcm">{text(s.f.message) || "Your message appears here as you type."}</p><div className="tcf m"><span>from: {text(s.f.name) || "your name"}</span><span>reply to: {text(s.f.email) || "you@company.com"}</span></div></div><div className="tcs"><span>{s.state === "sent" ? "sent" : left ? `${left} to fill in` : "ready to send"}</span></div></div><Art k={picOf(kind) || "bolt"} className={`tca n${tn % 2}`} /></div></div></div>
-      <form method="post" className="inv w" noValidate onSubmit={(e) => { e.preventDefault(); s.send(); }}><Must list={def.fields} />
-        {def.fields.map((q) => <Field key={q.id} q={q} s={s} form={def.id} />)}<Trap r={s.trap} />
-        {s.state === "sent" ? <><Status s={s} /><button type="button" className="o b ln" onClick={s.reset}>Send another</button></> : <><button type="submit" className="f b m" style={{ minHeight: 72 }} disabled={s.state === "busy"}>{s.state === "busy" ? "sending…" : def.button}</button><Status s={s} /></>}
-      </form>{children}</section>
-  );
-}
-
 /** Any form made in the admin. */
 export function PlainForm({ title, intro, def, inv, id }: { title: string; intro: string; def: FormDef; inv?: boolean; id?: string }) {
   const s = useForm(def);
-  return <section id={id || "form"} className={`${inv ? "inv " : ""}w pform`}><div>{title && <h2 className="h2 ttl">{title}</h2>}{intro && <p className="ans">{intro}</p>}</div>
-    <form method="post" noValidate onSubmit={(e) => { e.preventDefault(); s.send(); }}>{s.state === "sent" ? <><p role="status" className="ans">{s.note}</p><button type="button" className="o b ln" onClick={s.reset}>Send another</button></> : <><Must list={def.fields} /><div className="mr">{def.fields.map((q) => <Field key={q.id} q={q} s={s} form={def.id} />)}</div><Trap r={s.trap} /><button type="submit" className="f b" disabled={s.state === "busy"}>{s.state === "busy" ? "Sending…" : def.button}</button>{Object.values(s.err).some(Boolean) && <p className="ers" role="alert">Please check the marked fields.</p>}<Status s={s} /></>}</form></section>;
+  return <section id={id || "form"} className={`${inv ? "inv " : ""}s pform`}><div>{title && <h2 className="h2">{title}</h2>}{intro && <p className="lead">{intro}</p>}</div>
+    <form method="post" noValidate onSubmit={(e) => { e.preventDefault(); s.send(); }}>{s.state === "sent" ? <><p role="status" className="h3">{s.note}</p><button type="button" className="btn ln" onClick={s.reset}>Send another</button></> : <><Must list={def.fields} /><div className="mr">{def.fields.map((q) => <Field key={q.id} q={q} s={s} form={def.id} />)}</div><Trap r={s.trap} /><button type="submit" className="btn" disabled={s.state === "busy"}>{s.state === "busy" ? "Sending…" : def.button}</button>{Object.values(s.err).some(Boolean) && <p className="ers" role="alert">Please check the marked fields.</p>}<Status s={s} /></>}</form></section>;
 }
 
 const STEPS = ["What you need", "Budget and time", "About you"];
-const HEAD = [["What do you need?", "Pick as many as you like. Each one puts a stamp on your envelope.", "Next: budget and time"], ["Budget and time", "A rough idea is fine. It helps me suggest the right plan.", "Next: about you"], ["Tell me about it", "Two or three lines are enough. I'll ask the rest when I reply.", ""]];
+const HEAD = [["What do you need?", "Pick as many as you like. Each one puts a stamp on your envelope.", "Next: budget and time"], ["Budget and time", "A rough idea is fine. It helps us suggest the right plan.", "Next: about you"], ["Tell us about it", "Two or three lines are enough. We'll ask the rest when we reply.", ""]];
 const B = ({ v, or }: { v: string; or: string }) => <b data-off={!v}>{v || or}</b>;
 /** Three short steps. The letter on the right writes itself and drops into the envelope when it is sent. */
-export function Brief(p: { title: string; intro: string; status: string; def: FormDef; name: string; email: string; place: string }) {
+export function Brief(p: { def: FormDef; greeting: string; name: string; email: string; place: string }) {
   const { def } = p, by = (n: number) => def.fields.filter((q) => q.step === n), steps = [1, 2, 3].filter((n) => n === 3 || by(n).length), box = useRef<HTMLDivElement>(null), moved = useRef(false);
   const [step, setStep] = useState(steps[0]), go = (n: number) => { moved.current = true; setStep(n); };
   const s = useForm(def, (id) => go(def.fields.find((q) => q.id === id)?.step ?? 3)), sent = s.state === "sent", next = steps[steps.indexOf(step) + 1], prev = steps[steps.indexOf(step) - 1];
@@ -105,22 +88,21 @@ export function Brief(p: { title: string; intro: string; status: string; def: Fo
   const on = () => { if (next && s.check(by(step))) go(next); };
   const lookOf = (q: FormField) => (q.id === "kind" ? "tiles" : q.id === "budget" ? "bars" : q.kind === "choice" || q.kind === "multi" ? "tabs" : "plain") as "tiles" | "bars" | "tabs" | "plain";
   return (
-    <section><div className="hero"><h1 className="hc" style={{ whiteSpace: "normal" }}>{p.title}</h1></div>
-      <div className="lh"><p>{p.intro}</p>{p.status && <p className="st8"><i />{p.status}</p>}</div>
+    <section className="f0">
       <form method="post" className="bf" id="contact" noValidate onSubmit={(e) => { e.preventDefault(); if (sent) return; if (next) on(); else s.send(); }}><div className="bfl inv">
         <div className="stp" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>{steps.map((n, i) => <button key={n} type="button" aria-current={step === n ? "step" : undefined} onClick={() => go(n)}><b>{i + 1}</b>{STEPS[n - 1]}</button>)}</div>
         <div className="sbd" ref={box}><h2 tabIndex={-1}>{HEAD[step - 1][0]}</h2><p className="hp">{step === 1 && def.fields.some((q) => q.id === "kind" && q.required) ? "Pick at least one, or as many as you like. Each one puts a stamp on your envelope." : HEAD[step - 1][1]}</p>{step > 1 && <Must list={by(step)} />}
           <div className="mr">{by(step).map((q) => <Field key={q.id} q={q} s={s} form={def.id} look={lookOf(q)} />)}</div><Trap r={s.trap} />
           {(errs || s.state === "fail") && <p className="ers" role="alert" style={{ marginTop: 14 }}>{errs ? "Please check the marked fields." : s.note}</p>}
-          <div className="nx2">{/* Keys keep these as separate buttons. Without them the click on Next also lands on the send button that replaces it. */}{sent ? <button key="again" type="button" className="f b" onClick={() => { s.reset(); go(steps[0]); }}>Write another</button> : next ? <button key={`next${step}`} type="button" className="f b" onClick={on}>{next === 3 && step === 1 ? "Next: about you" : HEAD[step - 1][2]}</button> : <button key="send" type="submit" className="f b" disabled={s.state === "busy"}>{s.state === "busy" ? "Sending…" : def.button}</button>}{!sent && prev && <button key="back" type="button" className="bk2" onClick={() => go(prev)}>Back</button>}</div>
+          <div className="nx2">{/* Keys keep these as separate buttons. Without them the click on Next also lands on the send button that replaces it. */}{sent ? <button key="again" type="button" className="btn" onClick={() => { s.reset(); go(steps[0]); }}>Write another</button> : next ? <button key={`next${step}`} type="button" className="btn" onClick={on}>{next === 3 && step === 1 ? "Next: about you" : HEAD[step - 1][2]}</button> : <button key="send" type="submit" className="btn" disabled={s.state === "busy"}>{s.state === "busy" ? "Sending…" : def.button}</button>}{!sent && prev && <button key="back" type="button" className="bk2" onClick={() => go(prev)}>Back</button>}</div>
         </div></div>
         <div className="bfr"><div className="stg"><p style={{ fontSize: 20, fontWeight: 600, marginBottom: 22 }} role="status">{sent ? s.note : have === parts.length ? "All set. Seal the envelope to send it." : `Your letter writes itself: ${have} of ${parts.length} parts done`}</p>
-          <div style={{ position: "relative", overflow: "clip" }}><div className="pap inv" style={{ "--dn": sent ? "42%" : `${(parts.length - have) * 9}px` } as React.CSSProperties}><p className="hi2">Hi Mahek,</p>
+          <div style={{ position: "relative", overflow: "clip" }}><div className="pap inv" style={{ "--dn": sent ? "42%" : `${(parts.length - have) * 9}px` } as React.CSSProperties}><p className="hi2">{p.greeting}</p>
             <p>{has("name") && <>I&apos;m <B v={text(s.f.name)} or="your name" />{text(s.f.company) && ` from ${text(s.f.company)}`}. </>}{has("kind") && <>I need help with <B v={pick.join(", ")} or="pick a service" />.</>}</p>
             {(has("budget") || has("launch")) && <p>{has("budget") && <>My budget is <b>{text(s.f.budget)}</b></>}{has("budget") && has("launch") && " and "}{has("launch") && <>I&apos;d like to launch <b>{text(s.f.launch)}</b></>}.</p>}
             {has("message") && <p className="msg"><b data-off={!text(s.f.message)} style={{ fontWeight: 500 }}>{text(s.f.message) || "A few lines about your project will show here."}</b></p>}
             {extra.map((q) => <p key={q.id} className="msg">{q.label.replace(/, optional$/i, "").replace(/[:?]$/, "")}: <b>{Array.isArray(s.f[q.id]) ? (s.f[q.id] as string[]).join(", ") : q.kind === "check" ? "yes" : text(s.f[q.id])}</b></p>)}
-            <p>Reply to me at <B v={text(s.f.email)} or="your email" />.</p></div>
+            <p>Reply to <B v={text(s.f.email)} or="your email" />.</p></div>
             {sent && <span className="stm">Sent</span>}
             <div className="evf"><div><address><b>{p.name}</b>{p.email}<br />{p.place}</address><div className="sts" aria-hidden="true">{art.map((k) => <span key={k}><Art k={k} eager /></span>)}</div></div></div></div>
           <div style={{ height: "clamp(28px, 3vw, 44px)" }} /></div></div>

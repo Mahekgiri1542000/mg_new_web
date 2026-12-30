@@ -4,21 +4,16 @@ export type FieldKind = (typeof FIELD_KINDS)[number][0];
 export type FormField = { id: string; label: string; kind: FieldKind; required: boolean; placeholder: string; options: string[]; step: 1 | 2 | 3 };
 export type FormDef = { id: string; name: string; button: string; done: string; fields: FormField[] };
 export const HAS_OPTIONS = ["select", "choice", "multi"];
-/** These two have their own place in the design, so they can be edited but not deleted. */
-export const FIXED: Record<string, string> = { ticket: "Contact ticket on the home page", brief: "Three-step brief on the contact page" };
+/** This one has its own place in the design, so it can be edited but not deleted. */
+export const FIXED: Record<string, string> = { brief: "The three-step form with the letter, on the contact page" };
 /** Fields the design knows by name, such as in the letter. They keep their kind; everything else about them can change. */
 export const KNOWN = ["name", "email", "company", "kind", "message", "budget", "launch", "website", "design", "nda"];
 
 const f = (id: string, label: string, kind: FieldKind, x: Partial<FormField> = {}): FormField => ({ id, label, kind, required: false, placeholder: "", options: [], step: 1, ...x });
 export const newField = (): FormField => f(`c_${Math.random().toString(36).slice(2, 9)}`, "New field", "text", { step: 3 });
 export const DEFAULT_FORMS: FormDef[] = [
-  { id: "ticket", name: "Contact ticket", button: "$ send --now", done: "Sent. I'll reply within 1 working day.", fields: [
-    f("name", "Name", "text", { required: true, placeholder: "Your name" }), f("email", "Email", "email", { required: true, placeholder: "you@company.com" }),
-    f("phone", "Phone or WhatsApp", "phone", { required: true, placeholder: "+91 98765 43210" }),
-    f("kind", "Type", "choice", { required: true, options: ["Custom theme / plugin", "Figma / PSD → WordPress", "Elementor / Divi build", "Custom CMS", "SaaS-based solution", "AI-based solution", "SEO & site speed", "Google Ads / Meta Ads", "GHL automation / integrations", "Ongoing maintenance"] }),
-    f("message", "Message", "area", { required: true, placeholder: "Tell me about the project…" })] },
-  { id: "brief", name: "Project brief", button: "Seal the envelope", done: "Sent. I'll reply within 1 working day.", fields: [
-    f("kind", "What do you need?", "multi", { step: 1, required: true, options: ["Custom theme", "Plugin / integration", "Figma / PSD → WordPress", "Elementor / Divi", "Custom CMS", "SaaS-based solution", "AI-based solution", "Performance", "Technical SEO", "AEO / GEO", "GoHighLevel", "Google Ads", "Meta Ads", "Maintenance", "Something else"] }),
+  { id: "brief", name: "Project brief", button: "Seal the envelope", done: "Sent. We'll reply within 1 working day.", fields: [
+    f("kind", "What do you need?", "multi", { step: 1, required: true, options: ["AI agent", "Chat or voice assistant", "n8n workflow", "Shopify store", "Shopify app", "Custom CRM or CMS", "SaaS or web app", "WordPress site", "SEO", "AEO / GEO", "Google Ads", "Meta Ads", "GoHighLevel", "Care and speed", "Something else"] }),
     f("budget", "Budget", "choice", { step: 2, required: true, options: ["not sure yet", "under $1k", "$1k to $3k", "$3k to $8k", "$8k or more"] }), f("launch", "When do you want to launch?", "choice", { step: 2, required: true, options: ["as soon as possible", "within a month", "in 1 to 3 months", "later, just exploring"] }),
     f("website", "Current website, optional", "url", { step: 2, placeholder: "https://" }), f("design", "Design link, optional", "url", { step: 2, placeholder: "Figma, Drive or Dropbox link" }),
     f("message", "What are you building?", "area", { step: 3, required: true, placeholder: "For example: a new site for my clinic, with online booking" }), f("name", "Your name", "text", { step: 3, required: true }), f("email", "Your email", "email", { step: 3, required: true, placeholder: "you@company.com" }),

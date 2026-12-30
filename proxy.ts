@@ -47,4 +47,4 @@ function publicUrl(req: NextRequest) {
   return host ? `${(req.headers.get("x-forwarded-proto") || req.nextUrl.protocol).replace(/:$/, "").split(",")[0]}://${host}` : req.url;
 }
 
-export const config = { matcher: ["/((?!_next/static|_next/image|art/|media/|favicon).*)"] };
+export const config = { matcher: ["/((?!_next/static|_next/image|art/|scene/|media/|favicon).*)"] };

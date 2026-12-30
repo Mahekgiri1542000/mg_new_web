@@ -6,7 +6,7 @@ import { sha } from "./crypto";
 import { notifyLead, type Lead } from "./notify";
 
 export const visitorKey = async () => sha((await clientIp()) + (process.env.AUTH_SECRET ?? ""));
-export const TOO_MANY = "Too many messages in a short time. Please try again in an hour, or email me.";
+export const TOO_MANY = "Too many messages in a short time. Please try again in an hour, or email us.";
 /** Saves a message, then sends the alerts after the visitor has their answer. Returns false when someone sends too many. */
 export async function saveLead(d: Lead, page: string) {
   if (!(await allow(`lead:${await visitorKey()}`, 5, 36e5))) return false;

@@ -7,32 +7,34 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Feature | What it does |
 |---|---|
 | Home hero | Rolling words and pieces visitors can drag and throw |
-| Menu | Services and work panels that fill themselves, plus a phone menu |
+| Menu | Large Services panel (three columns with a live preview) and Work panel (case study and website pictures). Works with mouse, keyboard and touch. On phones they open as lists |
 | Light and dark mode | Remembers each visitor's choice |
-| Services | Interactive shelf on the home page and a page for each service |
-| Work | Filter by industry and a case study for each site |
+| Services | Moving service cards with example screens, a service finder, and a page for each service |
+| AI solutions | Agent demo that waits for approval, job picker and example flows |
+| Shopify | Demo store where visitors switch parts on and off |
+| 3D scenes | Home, Shopify and about stories that change while scrolling. A still picture is shown to visitors who prefer less motion |
+| Work | 3D wall, industry filter, globe with clients, and a case study for each site |
+| Follow-up simulator | On the GoHighLevel case study: visitors play a lead and see what the automation does |
 | Locations | Country, city and local service pages, each listing every service |
 | Every service, anywhere | Pick a country to see all services, local time and shared hours |
 | Required form fields | Name, email, phone or WhatsApp, type of work and message. The brief also needs a budget and launch time. Marked with a star. Can be changed in the admin under Forms |
 | Chat helper | Answers visitors day and night from the text on the site. Takes a message when it does not know the answer |
-| Footer clock | Live time in Rajkot, working status and the visitor's own time |
+| Footer clock | Live time in Rajkot |
 | Footer animation | A moving line of website parts in the chosen colours. Pauses under the mouse, stays still for visitors who prefer less motion, and can be switched off in Settings |
 | Site animations | Sections rise while scrolling, buttons press in and spring back with colour spreading from the touch, cards tilt under the mouse, small vibration on phones that support it. Switch off in Design, Animation. Always off for visitors who prefer less motion |
 | Sitemap page | Every published page in one list, updated automatically |
 | Blog | Search, featured guide, topic filters and a "show more" button |
 | Blog topics | A page for each topic with a reading order and quick answers |
 | Blog guides | Cover, reading bar, contents list, steps, checklists, code to copy, notes, share buttons and related guides |
-| Editor demo | Visitors edit a sample section and see the code change |
-| Backup picker | Interactive demo of the MG True Backup plugin |
 | Time zones | Live chart of shared working hours, using the hours in Settings |
-| Contact forms | Short ticket on the home page. Three-step brief on the contact page, with a letter that writes itself |
+| Contact form | Three-step brief on the contact page, with a letter that writes itself. More forms can be made in the admin |
 
 ## Admin (`/admin/`)
 
 | Feature | What it does |
 |---|---|
-| Dashboard | New leads and recent edits |
-| Pages | Build pages from 32 ready sections: add, move, copy, hide, remove |
+| Dashboard | New messages, live pages, blog posts and drafts, a 30-day message chart, shortcuts, latest messages, recent edits and pages that could rank better |
+| Pages | Build pages from 44 ready sections: add, move, copy, hide, remove |
 | Blog | Write, preview, publish, unpublish and schedule posts. The editor has tables, checklists, notes and code |
 | Blog topics | Add topics, choose their picture, and set the reading order |
 | Services, locations, work | Add, edit and reorder |
@@ -42,7 +44,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Design | Change the colours of the whole site in one click, pick your own colours, save combinations, choose fonts, corners, animation and the starting mode. Undo goes back up to 20 changes |
 | Forms | Add, remove, reorder and edit fields, set required answers, and make new forms to place on any page |
 | Form entries | Every submission is stored with all its answers. Search, filter by form, set a status, reply, delete, and export to a spreadsheet |
-| Menus | Edit the main and footer menus |
+| Menus | Edit the main menu, the Services and Work panels with their pictures and text, and both footer lists |
 | Media | Upload pictures, which are resized and converted to WebP |
 | Redirects | Send old addresses to new ones. Added automatically when a published address changes |
 | Alerts | Tells you about new messages by Telegram, email or a free phone alert. Super admin only |
@@ -89,7 +91,6 @@ Everything the website and its admin can do. Update this file whenever a feature
 
 ## Not included yet
 
-- Emails for new leads (needs SMTP details)
 - "Forgot password" by email. A super admin resets it, or run `npm run admin`
 - Analytics
 - Pages in other languages

@@ -20,7 +20,7 @@ export function Toc({ items }: { items: { id: string; title: string }[] }) {
     const f = () => { let c = items[0]?.id; for (const x of items) { const e = document.getElementById(x.id); if (e && e.getBoundingClientRect().top < 240) c = x.id; } set(c); };
     f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f);
   }, [items]);
-  return <nav className="rl toc" aria-label="On this page"><h2>On this page</h2>{items.map((x) => <a key={x.id} className="t" href={`#${x.id}`} data-on={on === x.id} aria-current={on === x.id ? "location" : undefined}>{x.title}</a>)}</nav>;
+  return <nav className="rl toc" aria-label="On this page"><h2>On this page</h2>{items.map((x) => <a key={x.id} href={`#${x.id}`} data-on={on === x.id} aria-current={on === x.id ? "location" : undefined}>{x.title}</a>)}</nav>;
 }
 export function Checklist({ items }: { items: string[] }) {
   const [on, set] = useState<number[]>([]);

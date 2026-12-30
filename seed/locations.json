@@ -1,0 +1,899 @@
+[
+ {
+  "slug": "us",
+  "title": "AI and web agency for US businesses",
+  "seo": {
+   "title": "AI and web agency for US businesses | Mahekgiri",
+   "description": "AI agents, Shopify and WordPress for US businesses from an agency in India. Our founder has live client sites in Miami, Houston, Tampa Bay, Colorado and New York.",
+   "keyword": "AI and web agency for US businesses"
+  },
+  "data": {
+   "level": "country",
+   "place": "the United States",
+   "country": "US",
+   "lang": "en-US",
+   "group": "country",
+   "art": "bot",
+   "answer": "We're an AI-first web agency in Rajkot, India, working with businesses and agencies in the United States. Live US sites built by our founder include an exotic car rental in Miami, an HVAC company in Houston, senior care in Tampa Bay and a chauffeur service in New York.",
+   "blocks": [
+    {
+     "type": "richText",
+     "inv": true,
+     "title": "US sites you can visit",
+     "html": "<p>These are live today, and each has its own case study:</p><ul><li><a href=\"/work/seraphimsupercars-com/\">Seraphim Supercars</a>, exotic car rental in Miami, Florida</li><li><a href=\"/work/springbranchac-com/\">Spring Branch AC</a>, HVAC and plumbing in Houston, Texas</li><li><a href=\"/work/suncoastseniorcare-com/\">Suncoast Senior Care</a>, in-home care in Tampa Bay, Florida</li><li><a href=\"/work/americanadventure-com/\">American Adventure</a>, whitewater rafting in Colorado</li><li><a href=\"/work/gothamride-com/\">Gotham Ride</a>, chauffeur and black car service in New York</li><li><a href=\"/work/colombohurdlaw-com/\">Colombo & Hurd</a>, a US immigration law firm with pages in three languages</li></ul>"
+    },
+    {
+     "type": "features",
+     "title": "What US projects need",
+     "items": [
+      {
+       "h": "Accessibility",
+       "text": "Websites are a common target of ADA complaints. We build to WCAG 2.1 AA practices: keyboard use, contrast, labels and clear focus."
+      },
+      {
+       "h": "Local search",
+       "text": "City and service pages, business schema and a matching Google Business Profile for each area you serve."
+      },
+      {
+       "h": "Working hours",
+       "text": "Our day ends as the US East Coast starts, so messages sent in your afternoon are usually answered by your morning."
+      },
+      {
+       "h": "Paperwork",
+       "text": "A written scope, timeline and price first. NDA and white-label terms are fine."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "inv": true,
+     "title": "Questions from US clients",
+     "items": [
+      {
+       "q": "How do we work together across time zones?",
+       "a": "Mostly in writing, with calls in your early morning. We work 10:00 to 19:00 India time, which overlaps with early mornings on the US East Coast."
+      },
+      {
+       "q": "Can you be our agency's white-label partner?",
+       "a": "Yes. Much of our work is for agencies. We can work inside your Git and staging workflow and stay invisible to your client."
+      },
+      {
+       "q": "How do payments work?",
+       "a": "Fixed-scope projects are usually split into milestones. Ongoing work is billed hourly or as a monthly retainer. Upwork contracts are fine too."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "uk",
+  "title": "AI and web agency for UK businesses",
+  "seo": {
+   "title": "AI and web agency for UK businesses | Mahekgiri",
+   "description": "AI agents, Shopify and WordPress for UK businesses and agencies. Working hours that cover your morning, with UK GDPR and accessibility built in.",
+   "keyword": "AI and web agency for UK businesses"
+  },
+  "data": {
+   "level": "country",
+   "place": "the United Kingdom",
+   "country": "GB",
+   "lang": "en-GB",
+   "group": "country",
+   "art": "cursor",
+   "answer": "We're an AI-first web agency in Rajkot, India, available to UK businesses and agencies. Our working day covers the whole UK morning and early afternoon, so we can talk, review and fix things on the same day, on WordPress, SEO, ads or automation.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "What UK projects need",
+     "items": [
+      {
+       "h": "Shared hours",
+       "text": "10:00 to 19:00 in India is 04:30 to 13:30 GMT, or 05:30 to 14:30 in British Summer Time."
+      },
+      {
+       "h": "Cookies and privacy",
+       "text": "Consent before non-essential cookies, as PECR and UK GDPR require, plus forms that collect only what you need."
+      },
+      {
+       "h": "Accessibility",
+       "text": "The Equality Act 2010 covers websites too. We build to WCAG 2.1 AA practices."
+      },
+      {
+       "h": "British English",
+       "text": "Spelling, dates, postcodes and phone formats set for UK visitors."
+      }
+     ]
+    },
+    {
+     "type": "richText",
+     "title": "Honest about experience",
+     "html": "<p>Most of our founder's live client sites are for businesses in the USA and Canada, and the way of working is the same: a written scope, a private staging site and a tidy handover. <a href=\"/work/\">See all 15 live sites</a> and judge the quality for yourself.</p>"
+    },
+    {
+     "type": "faq",
+     "inv": true,
+     "title": "Questions from UK clients",
+     "items": [
+      {
+       "q": "Can we have calls during UK office hours?",
+       "a": "Yes. UK mornings and early afternoons fall inside our normal working day, so there is no need for late or very early calls."
+      },
+      {
+       "q": "Can you support our UK agency?",
+       "a": "Yes. White-label work is welcome, and we can sign an NDA before you share client details."
+      },
+      {
+       "q": "Will you handle cookie consent?",
+       "a": "We can set up a consent tool so non-essential cookies wait for permission. Your own legal adviser should confirm the policy wording."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "in",
+  "title": "AI and web agency in India",
+  "seo": {
+   "title": "AI and web agency in India | Mahekgiri",
+   "description": "AI and web agency in India, based in Rajkot, Gujarat: AI agents, Shopify, WordPress, local SEO, Google Ads and automation for Indian businesses.",
+   "keyword": "AI and web agency in India"
+  },
+  "data": {
+   "level": "country",
+   "place": "India",
+   "country": "IN",
+   "lang": "en-IN",
+   "group": "country",
+   "art": "bag",
+   "answer": "Mahekgiri is a web and AI agency in India, based in Rajkot, Gujarat. We build AI agents, online stores and custom WordPress sites for Indian businesses and agencies, and bring in customers with local SEO, Google Ads, Meta Ads and WhatsApp-ready lead follow-up.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "Built for Indian customers",
+     "items": [
+      {
+       "h": "Mobile first",
+       "text": "Most visitors arrive on a phone, often on mobile data. Pages stay light and quick to load."
+      },
+      {
+       "h": "WhatsApp and calls",
+       "text": "Tap-to-chat and tap-to-call placed where customers expect them."
+      },
+      {
+       "h": "UPI and cards",
+       "text": "Online stores can take UPI, cards and net banking through an Indian payment gateway."
+      },
+      {
+       "h": "Privacy",
+       "text": "Clear consent on forms, in line with the Digital Personal Data Protection Act, 2023."
+      }
+     ]
+    },
+    {
+     "type": "answer",
+     "title": "How does local SEO work in India?",
+     "answer": "Local SEO helps you appear when people nearby search, such as ‘dentist in Rajkot’ or ‘near me’. It depends on a complete Google Business Profile, the same name, address and phone number everywhere, real customer reviews, and a page on your site for each city you truly serve.",
+     "html": "<p>We set up the profile and local pages, add business schema, and fix the details that do not match across directories.</p>",
+     "facts": [
+      {
+       "k": "profile",
+       "v": "Google Business Profile setup"
+      },
+      {
+       "k": "details",
+       "v": "Matching name, address and phone"
+      },
+      {
+       "k": "pages",
+       "v": "One useful page per real service area"
+      },
+      {
+       "k": "schema",
+       "v": "LocalBusiness structured data"
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "inv": true,
+     "title": "Questions from Indian clients",
+     "items": [
+      {
+       "q": "Do you work with businesses outside Gujarat?",
+       "a": "Yes. We work remotely with clients across India, and in person in Rajkot, Ahmedabad and across Gujarat when a project needs it."
+      },
+      {
+       "q": "Can the site be in Hindi or Gujarati?",
+       "a": "Yes. WordPress supports both. You provide or approve the translation, and each language gets its own address so Google can index it."
+      },
+      {
+       "q": "Can you help us show up on Google Maps?",
+       "a": "Yes. We set up or improve your Google Business Profile and connect it to matching pages on your site. Google decides the final position."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ca",
+  "title": "AI and web agency for Canadian businesses",
+  "seo": {
+   "title": "AI and web agency for Canadian businesses | Mahekgiri",
+   "description": "AI, Shopify and web agency for Canadian businesses. Our founder has live client sites in Toronto, Burlington, Woodbridge and Québec, including bilingual EN / FR.",
+   "keyword": "AI and web agency for Canadian businesses"
+  },
+  "data": {
+   "level": "country",
+   "place": "Canada",
+   "country": "CA",
+   "lang": "en-CA",
+   "group": "country",
+   "art": "code",
+   "answer": "We're an AI-first web agency in Rajkot, India, and our founder has built live client sites across Ontario and Québec. They include a Toronto tutoring academy, a Burlington physiotherapy clinic and two bilingual English and French sites for Québec companies.",
+   "blocks": [
+    {
+     "type": "richText",
+     "inv": true,
+     "title": "Canadian sites you can visit",
+     "html": "<ul><li><a href=\"/work/focusnorthacademy-com/\">Focus North Academy</a>, private tutoring in Toronto and the GTA</li><li><a href=\"/work/physiomaxwellness-ca/\">Physiomax Wellness</a>, physiotherapy in Burlington, Ontario</li><li><a href=\"/work/stylebitestaging-com/\">Style Bite Staging</a>, home staging in Toronto and the GTA</li><li><a href=\"/work/metaledgepro-com/\">Metaledge Pro</a>, bilingual sheet-metal fabrication in Québec</li><li><a href=\"/work/futurimmobilier-ca/\">Futur Immobilier</a>, bilingual real estate in Québec</li></ul>"
+    },
+    {
+     "type": "features",
+     "title": "What Canadian projects need",
+     "items": [
+      {
+       "h": "English and French",
+       "text": "Separate addresses for each language, so both versions can rank."
+      },
+      {
+       "h": "Québec privacy",
+       "text": "Law 25 asks for clear consent before tracking. We set the site up to wait for it."
+      },
+      {
+       "h": "Email rules",
+       "text": "Sign-up forms with proper consent records for CASL."
+      },
+      {
+       "h": "Accessibility",
+       "text": "WCAG practices that also support AODA duties in Ontario."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "inv": true,
+     "title": "Questions from Canadian clients",
+     "items": [
+      {
+       "q": "Have you built bilingual sites?",
+       "a": "Yes. metaledgepro.com and futurimmobilier.ca both run in English and French, and both are live."
+      },
+      {
+       "q": "When can we talk?",
+       "a": "Early mornings Eastern Time work best, as they overlap with the end of our day in India."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "au",
+  "title": "AI and web agency for Australian businesses",
+  "seo": {
+   "title": "AI and web agency for Australian businesses | Mahekgiri",
+   "description": "AI agents, Shopify and WordPress for Australian businesses and agencies, from a team in India that shares your afternoon every working day.",
+   "keyword": "AI and web agency for Australian businesses"
+  },
+  "data": {
+   "level": "country",
+   "place": "Australia",
+   "country": "AU",
+   "lang": "en-AU",
+   "group": "country",
+   "art": "bolt",
+   "answer": "We're an AI-first web agency in Rajkot, India, working with Australian clients on custom WordPress, SEO, ads and automation. Our morning is your afternoon, so we share live hours every working day.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "What works well for Australia",
+     "items": [
+      {
+       "h": "Afternoon overlap",
+       "text": "10:00 in India is 14:30 in Sydney, or 15:30 during daylight saving."
+      },
+      {
+       "h": "Overnight progress",
+       "text": "Feedback sent at the end of your day is often done by your next morning."
+      },
+      {
+       "h": "Local hosting",
+       "text": "Servers or a CDN close to your visitors keep pages quick."
+      },
+      {
+       "h": "Local search",
+       "text": "Suburb and city pages for places you actually serve."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "title": "Questions from Australian clients",
+     "items": [
+      {
+       "q": "Do we get any live working hours together?",
+       "a": "Yes, every weekday afternoon. Our day starts at 14:30 Sydney time, or 15:30 during daylight saving."
+      },
+      {
+       "q": "Do you work with Australian agencies?",
+       "a": "Yes. White-label work is welcome, inside your own tools and process."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ae",
+  "title": "AI and web agency for UAE businesses",
+  "seo": {
+   "title": "AI and web agency for UAE businesses | Mahekgiri",
+   "description": "AI agents, Shopify and WordPress for businesses in Dubai and across the UAE, from a team in India that shares almost your full working day.",
+   "keyword": "AI and web agency for UAE businesses"
+  },
+  "data": {
+   "level": "country",
+   "place": "the UAE",
+   "country": "AE",
+   "lang": "en-AE",
+   "group": "country",
+   "art": "plug",
+   "answer": "We're an AI-first web agency in Rajkot, India, available to businesses in Dubai and across the UAE. India is only 90 minutes ahead, so we share almost the full working day for calls, reviews and fixes.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "What UAE projects need",
+     "items": [
+      {
+       "h": "Shared day",
+       "text": "Our 10:00 to 19:00 is 08:30 to 17:30 in Dubai."
+      },
+      {
+       "h": "Arabic and English",
+       "text": "Right-to-left layouts are planned from the start, not added at the end."
+      },
+      {
+       "h": "WhatsApp leads",
+       "text": "Tap-to-chat, with follow-up through GoHighLevel."
+      },
+      {
+       "h": "Local search",
+       "text": "Business profile and pages for the emirates you serve."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "title": "Questions from UAE clients",
+     "items": [
+      {
+       "q": "Can the site work in Arabic?",
+       "a": "Yes, if we plan it from the start. The layout mirrors for right-to-left reading, and you provide or approve the Arabic text."
+      },
+      {
+       "q": "Can we talk during Dubai office hours?",
+       "a": "Yes. 08:30 to 17:30 Dubai time falls inside our normal working day."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "in/rajkot",
+  "title": "AI and web agency in Rajkot",
+  "seo": {
+   "title": "AI and web agency in Rajkot | Mahekgiri",
+   "description": "AI and web agency in Rajkot, Gujarat: AI agents, Shopify, WordPress sites, local SEO and Google Ads, with in-person meetings when you need them.",
+   "keyword": "AI and web agency in Rajkot"
+  },
+  "data": {
+   "level": "city",
+   "place": "Rajkot",
+   "country": "IN",
+   "art": "bot",
+   "answer": "Mahekgiri is a web and AI agency in Rajkot, Gujarat. Our founder studied here and has built WordPress sites since 2021. We build AI agents, online stores and WordPress sites, run local SEO and manage ads for businesses in Rajkot, with in-person meetings when a project needs one.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "What we do for Rajkot businesses",
+     "items": [
+      {
+       "h": "Business websites",
+       "text": "Custom WordPress sites your own staff can update."
+      },
+      {
+       "h": "Google Maps presence",
+       "text": "Business Profile setup and matching local pages."
+      },
+      {
+       "h": "Leads on WhatsApp",
+       "text": "Forms, tap-to-chat and automatic follow-up."
+      },
+      {
+       "h": "Export-ready sites",
+       "text": "Clear product pages for manufacturers who sell abroad."
+      }
+     ]
+    },
+    {
+     "type": "answer",
+     "title": "Who is behind this?",
+     "answer": "Mahekgiri is based in Rajkot. Our founder, Mahekgiri Gosai, is a senior web developer who holds an MCA from Atmiya Institute of Technology & Science and a BCA from Saurashtra University, both in Rajkot.",
+     "html": "",
+     "facts": [
+      {
+       "k": "based in",
+       "v": "Rajkot, Gujarat"
+      },
+      {
+       "k": "hours",
+       "v": "Monday to Friday, 10:00 to 19:00"
+      },
+      {
+       "k": "phone",
+       "v": "+91 87809 02689",
+       "href": "tel:+918780902689"
+      },
+      {
+       "k": "profile",
+       "v": "Full career history",
+       "href": "/about/"
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "inv": true,
+     "title": "Questions from Rajkot",
+     "items": [
+      {
+       "q": "Can we meet in person in Rajkot?",
+       "a": "Yes. We're based in Rajkot and can meet when a project needs it. Send a message first so we can set a time."
+      },
+      {
+       "q": "Do you only work with large companies?",
+       "a": "No. The scope is set to fit the job, from a small business site to a larger custom build."
+      },
+      {
+       "q": "Can you improve our Google ranking in Rajkot?",
+       "a": "We can improve what ranking depends on: your Business Profile, local pages, speed and structured data. Google decides the final position."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "in/ahmedabad",
+  "title": "AI and web agency for Ahmedabad",
+  "seo": {
+   "title": "AI and web agency for Ahmedabad | Mahekgiri",
+   "description": "AI and web agency for businesses in Ahmedabad: AI agents, Shopify, WordPress, SEO and automation from Rajkot, with visits when a project needs it.",
+   "keyword": "AI and web agency for Ahmedabad"
+  },
+  "data": {
+   "level": "city",
+   "place": "Ahmedabad",
+   "country": "IN",
+   "art": "blocks",
+   "answer": "We're an AI-first web agency based in Rajkot that works with businesses and agencies in Ahmedabad. Most of the work happens online with a private staging site you can check any time, and we can meet in person when a project needs it.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "How it works from Rajkot",
+     "items": [
+      {
+       "h": "Same working day",
+       "text": "Calls any weekday, 10:00 to 19:00."
+      },
+      {
+       "h": "Visits when useful",
+       "text": "In person for kickoffs or training, agreed in advance."
+      },
+      {
+       "h": "Agency support",
+       "text": "White-label WordPress work for Ahmedabad agencies."
+      },
+      {
+       "h": "One contact",
+       "text": "You talk to the people who build it."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "title": "Questions from Ahmedabad",
+     "items": [
+      {
+       "q": "Do you have an office in Ahmedabad?",
+       "a": "No. We're based in Rajkot and say so plainly. We work with Ahmedabad clients online and visit when a project needs it."
+      },
+      {
+       "q": "Can you support our in-house team?",
+       "a": "Yes. We can take overflow work, build new sections or review code alongside your own developers."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "us/wordpress-development",
+  "title": "WordPress development services for the US",
+  "seo": {
+   "title": "WordPress development services for the US | Mahekgiri",
+   "description": "Custom WordPress development for US businesses: accessible, fast and easy to edit, by an agency whose founder has live sites in Florida, Texas and New York.",
+   "keyword": "WordPress development services for the US"
+  },
+  "data": {
+   "level": "service",
+   "place": "the United States",
+   "country": "US",
+   "service": "wordpress-development",
+   "lang": "en-US",
+   "group": "wordpress",
+   "art": "blocks",
+   "answer": "We build custom WordPress sites for US businesses: hand-coded themes, ACF sections your team can edit, and accessibility and local search handled during the build. Live examples run in Miami, Houston, Tampa Bay, Colorado and New York.",
+   "blocks": [
+    {
+     "type": "richText",
+     "inv": true,
+     "title": "Three US builds, three different needs",
+     "html": "<p><a href=\"/work/seraphimsupercars-com/\">Seraphim Supercars</a> needed a fleet that is easy to compare and book. <a href=\"/work/suncoastseniorcare-com/\">Suncoast Senior Care</a> needed a calm site with a clear lead form. <a href=\"/work/gothamride-com/\">Gotham Ride</a> needed live trip booking. Each got its own structure instead of one template stretched three ways.</p>"
+    },
+    {
+     "type": "features",
+     "title": "Included in a US build",
+     "items": [
+      {
+       "h": "WCAG 2.1 AA practices",
+       "text": "Keyboard use, contrast, labels and focus checked before launch."
+      },
+      {
+       "h": "Service-area pages",
+       "text": "A structure for each city or service you truly cover."
+      },
+      {
+       "h": "Call and form tracking",
+       "text": "Know which page brought in each lead."
+      },
+      {
+       "h": "Editable sections",
+       "text": "Your team adds pages without a developer."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "inv": true,
+     "title": "US WordPress questions",
+     "items": [
+      {
+       "q": "Can you guarantee ADA compliance?",
+       "a": "No developer can guarantee that, because it is a legal judgement. We build to WCAG 2.1 AA practices, fix issues found in testing, and can work with your accessibility auditor."
+      },
+      {
+       "q": "Can you rebuild our site without losing Google rankings?",
+       "a": "We keep existing addresses where possible, redirect the ones that change, and carry over titles and content that already perform. Some movement after a rebuild is normal."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "uk/wordpress-development",
+  "title": "WordPress development services for the UK",
+  "seo": {
+   "title": "WordPress development services for the UK | Mahekgiri",
+   "description": "Custom WordPress development for UK businesses and agencies, with same-day replies in your morning and privacy handled from the start.",
+   "keyword": "WordPress development services for the UK"
+  },
+  "data": {
+   "level": "service",
+   "place": "the United Kingdom",
+   "country": "GB",
+   "service": "wordpress-development",
+   "lang": "en-GB",
+   "group": "wordpress",
+   "art": "blocks",
+   "answer": "We build custom WordPress sites for UK businesses and agencies: hand-coded themes, sections your team can edit, and consent-friendly tracking. Our hours cover the UK morning, so feedback given at 9am can be live on staging by lunch.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "Included in a UK build",
+     "items": [
+      {
+       "h": "Consent first",
+       "text": "Analytics and ad tags wait for permission, in line with PECR."
+      },
+      {
+       "h": "Accessible by design",
+       "text": "WCAG 2.1 AA practices from the first template."
+      },
+      {
+       "h": "UK formats",
+       "text": "Postcodes, phone numbers, dates and VAT-ready shop settings."
+      },
+      {
+       "h": "Agency-friendly",
+       "text": "Your Git, your staging, your name on it."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "title": "UK WordPress questions",
+     "items": [
+      {
+       "q": "Where will our website be hosted?",
+       "a": "On hosting you choose and own. For UK visitors we suggest a UK or nearby European data centre, plus a CDN."
+      },
+      {
+       "q": "Can you work to our agency's coding standards?",
+       "a": "Yes. We follow WordPress coding standards by default and can adopt your linting, branching and review rules."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "in/wordpress-development",
+  "title": "WordPress website development in India",
+  "seo": {
+   "title": "WordPress website development in India | Mahekgiri",
+   "description": "Custom WordPress website development in India: mobile-first, UPI-ready and easy to edit, by a web agency in Rajkot, Gujarat.",
+   "keyword": "WordPress website development in India"
+  },
+  "data": {
+   "level": "service",
+   "place": "India",
+   "country": "IN",
+   "service": "wordpress-development",
+   "lang": "en-IN",
+   "group": "wordpress",
+   "art": "blocks",
+   "answer": "We build custom WordPress websites for Indian businesses: light pages for mobile data, WhatsApp and call buttons in the right places, UPI-ready stores, and a simple editor so your team can update prices, offers and photos on its own.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "Included in an Indian build",
+     "items": [
+      {
+       "h": "Mobile speed",
+       "text": "Small images and little code for phones on mobile data."
+      },
+      {
+       "h": "UPI-ready stores",
+       "text": "WooCommerce connected to an Indian payment gateway."
+      },
+      {
+       "h": "Local languages",
+       "text": "Hindi, Gujarati and English pages with their own addresses."
+      },
+      {
+       "h": "Local business data",
+       "text": "Name, address, hours and map details Google can read."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "title": "Indian WordPress questions",
+     "items": [
+      {
+       "q": "How much does a WordPress website cost in India?",
+       "a": "It depends on the number of page types, the design and features such as payments or booking. Send us the brief and we reply with a written scope and fixed price before any work starts."
+      },
+      {
+       "q": "Who owns the domain and hosting?",
+       "a": "You do. We ask for both to be registered in your name and email, so you are never locked in to us."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "us/seo",
+  "title": "SEO services for US businesses",
+  "seo": {
+   "title": "SEO services for US businesses | Mahekgiri",
+   "description": "Technical SEO, local SEO and AI search optimization for US businesses, with Core Web Vitals work on live US client sites.",
+   "keyword": "SEO services for US businesses"
+  },
+  "data": {
+   "level": "service",
+   "place": "the United States",
+   "country": "US",
+   "service": "seo",
+   "lang": "en-US",
+   "group": "seo",
+   "art": "seo",
+   "answer": "We provide technical and local SEO for US businesses: service-area pages, structured data, Core Web Vitals and content that AI search can quote. It suits companies that serve specific cities, such as home services, clinics, law firms and rentals.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "Where US sites usually lose",
+     "items": [
+      {
+       "h": "Copied city pages",
+       "text": "Fifty near-identical pages help nobody. A few useful ones do better."
+      },
+      {
+       "h": "Slow landing pages",
+       "text": "Heavy scripts hurt both rankings and ad costs."
+      },
+      {
+       "h": "Mismatched details",
+       "text": "Different phone numbers across directories confuse Google."
+      },
+      {
+       "h": "No direct answers",
+       "text": "AI search quotes pages that answer first and explain after."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "title": "US SEO questions",
+     "items": [
+      {
+       "q": "Can you help us appear in ChatGPT and Google AI answers?",
+       "a": "We can improve the odds with clear answers, consistent facts, structured data and open access for AI crawlers. No one can guarantee a mention."
+      },
+      {
+       "q": "Do you do local SEO for several cities?",
+       "a": "Yes, for cities you truly serve. Each page needs its own proof, such as jobs, photos, reviews or staff in that area."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "uk/seo",
+  "title": "SEO services for UK businesses",
+  "seo": {
+   "title": "SEO services for UK businesses | Mahekgiri",
+   "description": "Technical SEO, local SEO and AI search optimisation for UK businesses, with clear monthly reporting from Search Console.",
+   "keyword": "SEO services for UK businesses"
+  },
+  "data": {
+   "level": "service",
+   "place": "the United Kingdom",
+   "country": "GB",
+   "service": "seo",
+   "lang": "en-GB",
+   "group": "seo",
+   "art": "seo",
+   "answer": "We provide technical SEO, local SEO and AI search optimisation for UK businesses. That means fixing what stops Google crawling your site, writing pages around real UK searches, and reporting plainly on what changed each month.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "What we look at first",
+     "items": [
+      {
+       "h": "UK search terms",
+       "text": "British spelling and phrasing, checked against real searches."
+      },
+      {
+       "h": "Town and county pages",
+       "text": "Only for places you serve, each with something useful to say."
+      },
+      {
+       "h": "US content on UK sites",
+       "text": "Prices, spelling and hreflang set so the right version shows."
+      },
+      {
+       "h": "Consent and data",
+       "text": "Measurement that still works when visitors decline cookies."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "title": "UK SEO questions",
+     "items": [
+      {
+       "q": "We have a .com and a .co.uk. Is that a problem?",
+       "a": "Not if each has a clear purpose. We use hreflang to tell Google which one is for UK visitors, or merge them if one is enough."
+      },
+      {
+       "q": "What will we see in reports?",
+       "a": "Clicks, impressions and positions from your own Search Console, what we changed, and what comes next. You keep access to everything."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "in/seo",
+  "title": "Local SEO services in India",
+  "seo": {
+   "title": "Local SEO services in India | Mahekgiri",
+   "description": "Local SEO in India: Google Business Profile, city pages, business schema and AI search, from a web agency in Rajkot, Gujarat.",
+   "keyword": "Local SEO services in India"
+  },
+  "data": {
+   "level": "service",
+   "place": "India",
+   "country": "IN",
+   "service": "seo",
+   "lang": "en-IN",
+   "group": "seo",
+   "art": "seo",
+   "answer": "We provide local SEO in India for businesses that want calls, visits and WhatsApp enquiries from nearby customers. The work covers your Google Business Profile, city and service pages, matching business details across directories, and structured data search engines can read.",
+   "blocks": [
+    {
+     "type": "steps",
+     "inv": true,
+     "title": "Local SEO, in order",
+     "intro": "Each step supports the next, so the order matters.",
+     "items": [
+      {
+       "h": "Profile",
+       "text": "Claim and complete your Google Business Profile with the right category, hours and photos."
+      },
+      {
+       "h": "Details",
+       "text": "Make your name, address and phone match on your site, Maps, Justdial and other listings."
+      },
+      {
+       "h": "Pages",
+       "text": "Write one useful page for each service and city you truly serve."
+      },
+      {
+       "h": "Reviews",
+       "text": "Ask real customers for reviews and reply to them. Never buy reviews."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "title": "Local SEO questions in India",
+     "items": [
+      {
+       "q": "What is the most important part of local SEO in India?",
+       "a": "Your Google Business Profile. Choose the correct main category, keep hours and phone correct, add real photos, and collect genuine reviews. Then support it with matching pages on your website."
+      },
+      {
+       "q": "Do I need a separate page for every city?",
+       "a": "Only for cities you truly serve, and only if the page says something specific to that city. Copied pages with the name swapped can be ignored or penalised by Google."
+      },
+      {
+       "q": "Is Justdial or IndiaMART enough without a website?",
+       "a": "They can bring leads, but you share the page with competitors and do not control it. A website of your own supports your Maps ranking and keeps the enquiry with you."
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

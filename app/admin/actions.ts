@@ -12,7 +12,7 @@ import { authorize, clientIp, endOtherSessions, endSession, getUser, startSessio
 import { checkPassword, hashPassword, passwordProblem, seal, sha, unseal } from "@/lib/crypto";
 import { cleanBlocks, cleanFields, safeUrl, slugify } from "@/lib/clean";
 import { SEO_FIELDS, TYPES, isType, pathOf, type TypeKey } from "@/lib/schema";
-import { LINK_FIELDS, SETTING_GROUPS } from "@/lib/settings";
+import { LINK_FIELDS, MENU_FIELDS, MENU_TEXT, SETTING_GROUPS, SITE_FIELDS } from "@/lib/settings";
 import { ROLES, can, cleanUsername, needsTwoStep, usernameOk, type Permission, type Role } from "@/lib/roles";
 import { UPLOADS } from "@/lib/uploads";
 import { getSettings } from "@/lib/content";
@@ -223,9 +223,11 @@ export async function getRevision(id: number): Promise<Result> {
 
 /* ---------- menus, settings, redirects ---------- */
 const setKey = (k: string, v: unknown) => run("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", [k, JSON.stringify(v)]);
-export async function saveMenus(x: { header: unknown[]; footerPages: unknown[] }): Promise<Result> {
+const MENUS = { header: LINK_FIELDS, footerPages: LINK_FIELDS, footerServices: LINK_FIELDS, menuServices: MENU_FIELDS, menuWork: SITE_FIELDS };
+export async function saveMenus(x: Record<string, unknown>): Promise<Result> {
   return guard("menus", async (u) => {
-    for (const k of ["header", "footerPages"] as const) await setKey(k, (Array.isArray(x[k]) ? x[k] : []).slice(0, 20).map((l) => cleanFields(LINK_FIELDS, l)).filter((l) => l.label && l.href));
+    for (const [k, fields] of Object.entries(MENUS)) if (k in x) await setKey(k, (Array.isArray(x[k]) ? x[k] as any[] : []).slice(0, 24).map((l) => cleanFields(fields, l)).filter((l: any) => l.label && l.href));
+    if (x.menuText) await setKey("menuText", cleanFields(MENU_TEXT, x.menuText as any));
     await log(u, "Updated menus"); refresh(); return yes("Menus saved.");
   });
 }

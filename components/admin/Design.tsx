@@ -7,11 +7,11 @@ import { Note, Sure, useAct } from "./ui";
 
 const same = (a: Palette | Theme, b: Palette | Theme) => a.ink === b.ink && a.paper === b.paper && a.accent === b.accent;
 function Swatch({ p, on, busy, onPick, onRemove }: { p: Palette; on: boolean; busy: boolean; onPick: () => void; onRemove?: () => void }) {
-  return <div className="sw"><button type="button" aria-pressed={on} disabled={busy} onClick={onPick}><span aria-hidden="true"><i style={{ background: p.ink }} /><i style={{ background: p.paper }} /><i style={{ background: p.accent }} /></span><b>{p.name}</b>{on && <em>in use</em>}</button>{onRemove && <button type="button" className="ic" aria-label={`Remove ${p.name}`} onClick={onRemove}>×</button>}</div>;
+  return <div className="swc"><button type="button" aria-pressed={on} disabled={busy} onClick={onPick}><span aria-hidden="true"><i style={{ background: p.ink }} /><i style={{ background: p.paper }} /><i style={{ background: p.accent }} /></span><b>{p.name}</b>{on && <em>in use</em>}</button>{onRemove && <button type="button" className="ic" aria-label={`Remove ${p.name}`} onClick={onRemove}>×</button>}</div>;
 }
 function Sample({ t, mode }: { t: Theme; mode: "dark" | "light" }) {
   const v = themeVars(t), a = { ...v.shared, ...v[mode] } as React.CSSProperties, b = v[mode === "dark" ? "light" : "dark"] as React.CSSProperties;
-  return <div className="smp" style={a}><div><h3>I build <mark>WordPress</mark> that behaves.</h3><p>Text people read, with <a>a link</a> and quieter <small>small print</small>.</p><p><span className="sb1">Start a project</span><span className="sb2">Accent</span></p></div><div style={b}><code>git commit</code><h4>Section heading</h4><p>The other half of the page swaps the colours.</p><Art k="blocks" eager /></div></div>;
+  return <div className="smp" style={a}><div><h3>We build <mark>AI agents</mark> that do the work.</h3><p>Text people read, with <a>a link</a> and quieter <small>small print</small>.</p><p><span className="sb1">Start a project</span><span className="sb2">Accent</span></p></div><div style={b}><code>code sample</code><h4>Section heading</h4><p>The other half of the page swaps the colours.</p><Art k="blocks" eager /></div></div>;
 }
 const Pick = ({ label, value, list, set, sample }: { label: string; value: string; list: { id: string; name: string; note?: string; css: string }[]; set: (v: string) => void; sample: string }) => <fieldset className="fp"><legend className="lb">{label}</legend><div>{list.map((f) => <button key={f.id} type="button" aria-pressed={value === f.id} onClick={() => set(f.id)}><span style={{ fontFamily: f.css || "var(--f-sans)" }}>{sample}</span><b>{f.name}</b>{f.note && <small>{f.note}</small>}</button>)}</div></fieldset>;
 

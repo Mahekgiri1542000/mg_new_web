@@ -9,8 +9,8 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Task | Waiting on |
 |---|---|
 | Upload one picture in the live admin and check that it shows | Owner |
-| Read and approve the service, country, city and privacy text, and 12 of the 13 blog guides | Owner |
-| Confirm experience: the site says "4+ years", the old site says "5+ years" | Owner |
+| Read and approve the text the design did not include: service, country, city and privacy pages, and the blog guides | Owner |
+| Confirm experience: the new design says "4+ years", the old WordPress site says "5+ years" | Owner |
 | Replace the temporary York Chutes link (`tempurl.host`) | Owner |
 | Add street address and Google Business Profile link in Settings | Owner |
 | List other Indian cities really served, then add pages for them | Owner |
@@ -22,6 +22,21 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Optional: sign in to the Hostinger connector | Owner |
 
 ## Log
+
+### New design: AI-first agency (30 December 2026)
+
+- Rebuilt every page from the updated design: home, AI solutions, Shopify, services, work, GoHighLevel case study, about, contact, blog, blog topics and articles. Country, city, service, sitemap, privacy and "not found" pages use the same look.
+- The site now speaks as the agency Mahekgiri ("we").
+- 3D scenes: the scattered tools that become one system (home), a store that builds itself (Shopify), a city of the founder's path (about), the work wall, the globe and the case study board.
+- Things to try: AI agent demo, job picker, flow demo, service finder, demo store and follow-up simulator.
+- Large Services and Work menus from the latest version of the design, with a preview that follows the mouse. On phones they open as lists.
+- New pages: AI solutions, Shopify and the GoHighLevel case study. New blog topic Shopify and four new guides.
+- Admin: new dashboard with new messages, live pages, a 30-day message chart, shortcuts, recent edits and pages that could rank better. New look with pictures and plain names in the menu. The Services and Work menus, their text and both footer lists can be edited under Menus.
+- Removed with the old design: the short ticket form, the editor demo, the backup picker and the version list.
+- The first build with this version moves the live content to the new design once. Old versions of the pages stay under History, old settings are kept, and messages, people, alerts and pictures are not touched. Tested on copies of two old databases; a second build changes nothing.
+- The first text on the home page now shows after about 1.3 seconds on a slow phone, down from about 3.2 during this rebuild.
+- Checked: 72 pages and 105 links, accessibility on 17 page types in both modes, desktop, tablet and phone sizes, form, chat and menu in Chrome and in the iPhone browser engine, sign-in, roles and the editor.
+- Not on the live site yet: waiting for the owner to say push.
 
 ### Phone and tablet test
 

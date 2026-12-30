@@ -3,22 +3,22 @@ import type { ComponentProps } from "react";
 
 /** Internal links load instantly; outside links stay normal links. */
 export function A({ href = "", ...p }: ComponentProps<"a">) {
-  return href.startsWith("/") ? <Link href={href} {...(p as any)} /> : <a href={href} {...p} />;
+  return href.startsWith("/") && !href.startsWith("//") ? <Link href={href} {...(p as any)} /> : <a href={href} {...p} />;
 }
-export const Chevron = ({ s = 14 }) => (
-  <svg className="cv" width={s} height={s} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="square" aria-hidden="true"><path d="M3 7l7 7 7-7" /></svg>
-);
-export const Arrow = ({ s = 26 }: { s?: number }) => (
-  <svg width={s} height={s} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" aria-hidden="true"><path d="M4 16L16 4M6 4h10v10" /></svg>
-);
-export const Down = () => (
-  <span className="pm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square"><path d="M10 3v13M4 10.5l6 6 6-6" /></svg></span>
-);
-export const Logo = () => (
-  <span className="mk" aria-hidden="true"><svg width="54" height="36" viewBox="0 0 300 200"><path fill="currentColor" d="M0 200V0L100 120L200 0V144H244V88H300V200H144V124L100 176L56 124V200Z" /><path fill="var(--hv)" d="M200 0H300V56H200Z" /></svg></span>
-);
-const SIZE: Record<string, [number, number]> = { ai: [441, 424], blocks: [471, 393], bolt: [251, 422], braces: [392, 412], code: [451, 323], cursor: [263, 399], mega: [359, 317], plug: [274, 430], seo: [386, 426] };
+const I = ({ s, w, d, c }: { s: number; w: number; d: string; c?: string }) => <svg className={c} width={s} height={s} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="square" aria-hidden="true"><path d={d} /></svg>;
+export const Arr = () => <I c="arr" s={20} w={2.2} d="M3 10h13M11 5l5 5-5 5" />;
+export const Tick = () => <I c="tk" s={22} w={2.6} d="M3 10.5l4.5 4.5L17 5.500" />;
+export const Plus = () => <I s={26} w={2.2} d="M10 3v14M3 10h14" />;
+export const Chev = () => <I c="hx-cv" s={14} w={2.6} d="M4 7l6 6 6-6" />;
+export const Mark = () => <svg viewBox="0 0 300 200" aria-hidden="true"><path fill="currentColor" d="M0 200V0L100 120L200 0V144H244V88H300V200H144V124L100 176L56 124V200Z" /><path fill="var(--hv)" d="M200 0H300V56H200Z" /></svg>;
+export const Ticks = ({ list }: { list?: string[] }) => list?.length ? <ul className="ls">{list.map((x) => <li key={x}><Tick /><span>{x}</span></li>)}</ul> : null;
+/** Filled first button with an arrow, outlined ones after it. */
+export const Buttons = ({ list, style, from = 0 }: { list?: { label: string; href: string }[]; style?: React.CSSProperties; from?: number }) => list?.length ? <div className="cta" style={style}>{list.map((x, i) => <A key={x.label + i} href={x.href} className={i + from ? "btn ln" : "btn"}>{x.label}{i + from === 0 && <> <Arr /></>}</A>)}</div> : null;
+export const Go = ({ label, href }: { label?: string; href?: string }) => label && href ? <A className="go" href={href}>{label} <Arr /></A> : null;
+
+const SIZE: Record<string, [number, number]> = { ai: [441, 424], bag: [643, 643], blocks: [471, 393], bolt: [251, 422], bot: [720, 720], braces: [392, 412], chat: [605, 605], code: [451, 323], cursor: [263, 399], mega: [359, 317], plug: [274, 430], seo: [386, 426] };
+export const artKey = (k?: string) => (k && SIZE[k] ? k : "bolt");
 export function Art({ k, eager, ...p }: { k?: string; eager?: boolean } & ComponentProps<"img">) {
-  const key = k && SIZE[k] ? k : "bolt";
+  const key = artKey(k);
   return <img src={`/art/${key}.webp`} width={SIZE[key][0]} height={SIZE[key][1]} alt="" loading={eager ? undefined : "lazy"} decoding="async" {...p} />;
 }

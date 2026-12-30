@@ -71,8 +71,8 @@ export function themeVars(t: Theme): { shared: Vars; dark: Vars; light: Vars } {
   const f = (id: string) => FONTS.find((x) => x.id === id)!.css, sans = f(t.body);
   return {
     shared: { "--ink": ink, "--paper": paper, "--hv": accent, "--hk": hk, "--hw": hw, "--on": on, "--on2": on2, "--turn": `${h === null ? 0 : Math.round(h - 24)}deg`, "--rad": { square: "0px", soft: "10px", round: "999px" }[t.corners], "--rad2": { square: "0px", soft: "10px", round: "20px" }[t.corners], "--f-sans": sans, "--f-head": f(t.head), "--f-mono": MONOS.find((x) => x.id === t.mono)!.css, "--f-label": LABELS.find((x) => x.id === t.label)!.css || sans, "--str": t.head === "archivo" ? "108%" : "100%", "--hs": String(HERO[t.head] ?? 1) },
-    dark: { "--bg": ink, "--fg": paper, "--mut": mix(paper, ink, 0.741), "--line": mix(paper, ink, 0.29), "--ht": hk, "--ob": accent, "--ot": on, "--fb": accent, "--ft": contrast(accent, paper) >= 3 ? paper : on, "--sb": ink, "--st": hk },
-    light: { "--bg": paper, "--fg": ink, "--mut": mix(ink, paper, 0.73), "--line": mix(ink, paper, 0.267), "--ht": hw, "--ob": ink, "--ot": hk, "--fb": accent, "--ft": contrast(accent, ink) >= 3 ? ink : on, "--sb": accent, "--st": on },
+    dark: { "--bg": ink, "--fg": paper, "--mut": mix(paper, ink, 0.741), "--line": mix(paper, ink, 0.2), "--ht": hk, "--hh": hw, "--soft": mix(paper, ink, 0.078), "--ob": accent, "--ot": on, "--fb": accent, "--ft": contrast(accent, paper) >= 3 ? paper : on, "--sb": ink, "--st": hk },
+    light: { "--bg": paper, "--fg": ink, "--mut": mix(ink, paper, 0.71), "--line": mix(ink, paper, 0.149), "--ht": hw, "--hh": hk, "--soft": mix(ink, paper, 0.047), "--ob": ink, "--ot": hk, "--fb": accent, "--ft": contrast(accent, ink) >= 3 ? ink : on, "--sb": accent, "--st": on },
   };
 }
 const css = (v: Vars) => Object.entries(v).map(([k, x]) => `${k}:${x}`).join(";");
@@ -80,6 +80,6 @@ const css = (v: Vars) => Object.entries(v).map(([k, x]) => `${k}:${x}`).join(";"
 export function themeCss(t: Theme) {
   const v = themeVars(t);
   return `html{${css(v.shared)}}.dark,.light .inv{${css(v.dark)}}.light,.dark .inv{${css(v.light)}}`
-    + (t.corners === "square" ? "" : ".pg .b,.pg .ab1,.pg .rlk{border-radius:var(--rad)}.pg .cta{gap:10px}.pg .in:not(.big2),.pg .tps button,.pg .tys button,.pg .tg button,.pg .lc2 button,.pg .flt button,.pg .card,.pg .cdb,.pg .nte,.pg .ck2,.pg .sa,.pg .fig img{border-radius:var(--rad2)}.pg .tps,.pg .flt,.pg .tg,.pg .lc2{gap:6px}.pg .in:not(.big2){padding-left:12px}")
+    + (t.corners === "square" ? "" : ".pg .btn,.pg .b,.pg .ab1,.pg .rlk,.pg .hx-cta,.pg .tabs button,.pg .tps button{border-radius:var(--rad)}.pg :is(.card,.tg button,.lc2 button,.cdb,.nte,.ck2,.sa,.fig img,.im,.cv2,.ag,.pk,.fl,.sb0,.sim,.sc,.dm,.bf,.cw a,.rs a,.ntx>div,.hx-p,.chp,.shc){border-radius:var(--rad2)}.pg :is(.ag,.pk,.sb0,.sim,.bf,.shc){overflow:clip}.pg .tg,.pg .lc2{gap:6px}")
     + (t.motion === "calm" ? ".pg *{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}" : "");
 }

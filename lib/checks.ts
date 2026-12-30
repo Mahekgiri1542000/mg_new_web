@@ -1,12 +1,13 @@
 import { plain } from "./clean-text";
+import { HEROES } from "./schema";
 export type Check = { ok: boolean; text: string };
 /** Quick checks shown beside the editor. They are guidance, not a ranking score. */
 export function seoChecks(x: { type: string; title: string; data: any; seo: any; titleEnd: string }): Check[] {
   const { data: d, seo } = x, blocks = (d.blocks ?? []).filter((b: any) => !b.hidden), title = seo.title || x.title + x.titleEnd, desc = seo.description || d.excerpt || d.answer || "";
-  const hero = blocks.find((b: any) => ["pageHero", "homeHero", "editorDemo", "brief"].includes(b.type)), h1 = x.type === "page" ? (hero ? [hero.title, hero.before, hero.words, hero.line2, hero.line3].flat().filter(Boolean).join(" ") : "") : x.title;
-  const raw = JSON.stringify([d, blocks]), text = plain([d.html, d.answer, d.what, ...(d.problem ?? []), ...(d.steps ?? []), ...blocks.flatMap((b: any) => [b.title, b.intro, b.answer, b.html, b.text, ...(b.items ?? []).flatMap((i: any) => [i.q, i.a, i.h, i.text])])].flat().filter(Boolean).join(" "));
+  const hero = blocks.find((b: any) => HEROES.includes(b.type)), h1 = x.type === "page" ? (hero ? [hero.title, hero.before, ...(hero.type === "toyHero" ? hero.items.map((i: any) => i.word) : []), hero.after].filter(Boolean).join(" ") : "") : x.title;
+  const raw = JSON.stringify([d, blocks]), text = plain([d.html, d.answer, d.what, ...(d.problem ?? []), ...(d.steps ?? []), ...blocks.flatMap((b: any) => [b.title, b.intro, b.answer, b.html, b.text, ...(b.points ?? []), ...(b.leftList ?? []), ...(b.rightList ?? []), ...[...(b.items ?? []), ...(b.type === "story" ? b.steps : []), ...(b.flows ?? []), ...(b.jobs ?? [])].flatMap((i: any) => [i.q, i.a, i.h, i.text, i.why, i.connects, i.control, i.draft, ...(i.points ?? [])])])].flat().filter(Boolean).join(" "));
   const words = text.split(" ").filter(Boolean).length, key = (seo.keyword || "").toLowerCase().trim(), has = (s: string) => key && key.split(/\s+/).filter((w: string) => w.length > 2).every((w: string) => s.toLowerCase().includes(w));
-  const faq = (d.faq?.length ?? 0) > 0 || blocks.some((b: any) => b.type === "faq" && b.items?.length), answer = d.answer || blocks.find((b: any) => ["answer", "ways"].includes(b.type))?.answer || "", aw = answer ? answer.split(/\s+/).length : 0;
+  const faq = (d.faq?.length ?? 0) > 0 || blocks.some((b: any) => b.type === "faq" && b.items?.length), answer = d.answer || blocks.find((b: any) => b.type === "answer")?.answer || hero?.intro || "", aw = answer ? answer.split(/\s+/).length : 0;
   const pics = [d.image && !d.alt, ...blocks.map((b: any) => b.image && !b.alt)].filter(Boolean).length + (raw.match(/<img(?![^>]*alt=\\"[^\\"])/g) ?? []).length;
   return [
     { ok: title.length >= 30 && title.length <= 62, text: `Search title is ${title.length} characters (aim for 30 to 60)` },

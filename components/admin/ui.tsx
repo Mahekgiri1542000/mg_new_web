@@ -12,7 +12,7 @@ export function useAct() {
   });
   return { busy, msg, setMsg, act };
 }
-export const Note = ({ m }: { m: { ok: boolean; note: string } | null }) => m ? <p className={`nt ${m.ok ? "ok" : "bad"}`} role={m.ok ? "status" : "alert"}>{m.note}</p> : <span role="status" />;
+export const Note = ({ m }: { m: { ok: boolean; note: string } | null }) => m ? <p className={`ntc ${m.ok ? "ok" : "bad"}`} role={m.ok ? "status" : "alert"}>{m.note}</p> : <span role="status" />;
 
 /** Two-click delete, so nothing disappears by accident. */
 export function Sure({ label, ask, onYes, busy }: { label: string; ask: string; onYes: () => void; busy?: boolean }) {

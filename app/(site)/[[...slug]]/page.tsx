@@ -14,7 +14,7 @@ const pathFrom = async (p: P["params"]) => { try { return ((await p).slug ?? [])
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const i = await findLive(await pathFrom(params));
-  if (!i) return { title: "Page not found | Mahek Giri", robots: { index: false } };
+  if (!i) return { title: "Page not found | Mahekgiri", robots: { index: false } };
   return metaFor(i, await allLive(), await getSettings());
 }
 export default async function Page({ params }: P) {
