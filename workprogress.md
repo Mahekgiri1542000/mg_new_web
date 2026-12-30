@@ -36,7 +36,8 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 - The first build with this version moves the live content to the new design once. Old versions of the pages stay under History, old settings are kept, and messages, people, alerts and pictures are not touched. Tested on copies of two old databases; a second build changes nothing.
 - The first text on the home page now shows after about 1.3 seconds on a slow phone, down from about 3.2 during this rebuild.
 - Checked: 72 pages and 105 links, accessibility on 17 page types in both modes, desktop, tablet and phone sizes, form, chat and menu in Chrome and in the iPhone browser engine, sign-in, roles and the editor.
-- Not on the live site yet: waiting for the owner to say push.
+- Final test before going live: all 40 admin checks, forms, chat and menus on three devices, and 27 test posts published while pages were being loaded. No open bugs found.
+- Sent to GitHub and the Hostinger test site on 30 December 2026.
 
 ### Phone and tablet test
 
