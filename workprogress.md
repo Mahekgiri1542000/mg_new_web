@@ -14,9 +14,8 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Replace the temporary York Chutes link (`tempurl.host`) | Owner |
 | Add street address and Google Business Profile link in Settings | Owner |
 | List other Indian cities really served, then add pages for them | Owner |
-| Open Alerts in the live admin, connect Telegram, email or the phone alert, and send a test | Owner |
 | Keep a safe copy of `AUTH_SECRET` from the Hostinger settings. Without it, saved messages can't be read | Owner |
-| Strengthen `mahekgiri.com` against fake email: change the DMARC record from `p=none` to `p=quarantine`, later `p=reject` | Owner |
+| Strengthen `mahekgiri.com` against fake email: change the DMARC record from `p=none` to `p=quarantine`, later `p=reject`. The WordPress site also sends as this domain, so check first that its emails pass | After the switch |
 | Set up regular backups of the `mg-data` folder on Hostinger | Owner |
 | Back up WordPress, then switch `mahekgiri.com` to the new site | Owner |
 | Submit the sitemap in Google Search Console and Bing Webmaster Tools | After the switch |
@@ -24,6 +23,12 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Optional: sign in to the Hostinger connector | Owner |
 
 ## Log
+
+### Email alerts work on live (31 December 2026)
+
+- The security update is live. Checked: 72 pages, 108 links, forms, and refusal of repeated, foreign and oversized requests.
+- Email alerts are on. A contact form and a chat message on the live site both sent the team email and the thank-you email. The first security alert also arrived.
+- Checked in Chrome: dashboard, form entries, my account and activity.
 
 ### Stronger security (31 December 2026)
 
