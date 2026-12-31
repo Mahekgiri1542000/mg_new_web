@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { A, Arr, Art, Chev, Mark } from "./A";
+import { A, Arr, Art, Chev, Mark, Word } from "./A";
 import { ThemeButton } from "./Theme";
 import type { Link, MenuItem, MenuSite, MenuText } from "@/lib/settings";
 
@@ -35,7 +35,7 @@ export function Header({ links, services, work, text, word, cta }: { links: Link
     <header className="hx" ref={root} onClick={(e) => { if ((e.target as HTMLElement).closest("a")) close(); }}
       onKeyDown={(e) => { if (e.key === "Escape" && (dd >= 0 || open)) { root.current?.querySelector<HTMLElement>('[aria-expanded="true"]')?.focus(); close(); } }}
       onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) close(); }}>
-      <div className="hx-in"><A className="hx-logo" href="/" aria-label={`${word}, home`}><Mark /><span>{word}</span></A>
+      <div className="hx-in"><A className="hx-logo" href="/" aria-label={`${word}, home`}><Mark /><Word>{word}</Word></A>
         <nav className="hx-nav" aria-label="Main">{links.map((l, i) => has(l) ? (
           <div className="hx-dd" key={l.label} onPointerEnter={(e) => { if (e.pointerType === "mouse") enter(i); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") leave(); }}>
             <button type="button" className={`hx-a ${here(l.href) ? "on" : ""}`} aria-expanded={dd === i} aria-controls={dd === i ? `mg-${i}` : undefined} onClick={(e) => flip(i, e.detail === 0)}>{l.label} <Chev /></button>

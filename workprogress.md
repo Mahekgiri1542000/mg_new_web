@@ -23,14 +23,16 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
-### 3D block story and sand colors (31 December 2026)
+### New logo, block story and raised buttons (31 December 2026)
 
-- The owner liked the animations and colors of another agency's website. The same feeling was made with our own scenes, shapes and text. Nothing was copied, because that company offers the same services and is a former employer.
-- Home page opens with 3D blocks that fall in, then build a robot, a store, connected tools and the MG logo while scrolling. Blocks move away from the mouse.
-- New colors: warm sand, dark brown and the brand orange. First visit opens in light mode. "Sand and amber" is also ready under Design.
-- Raised cards and buttons, softer section colors, and small block builds above the steps. All can be switched under Design.
-- The old home opening and the old scroll story are hidden, not deleted. They can be shown again under Pages, Home. The old colors come back with Undo under Design.
-- Existing sites change once, on the next build. The old home page is saved under History.
+- Applied the owner's updated design to the website and the admin.
+- New logo (M with an orange sun) in the header, footer, city skyline, About 3D sign, browser icon, share pictures and admin. On the website it builds itself, moves every 6 seconds and jumps when pointed at.
+- Home page opens with one set of 3D blocks that becomes a mountain, a robot, an automation, a shop, a dashboard and the logo while scrolling. A row of buttons jumps between the parts.
+- Buttons are raised and press down when clicked. Cards lift when pointed at. The main admin buttons look the same.
+- The colors stay black, white and orange. "Sand and orange" and "Sand and amber" are ready under Design.
+- Changed from the design: the row of parts stops before the chat button, and the blocks fill the screen on tall tablets.
+- The old home opening and the old scroll story are hidden, not deleted. The old home page is saved under History.
+- Fixed: with an extra menu item the header no longer breaks onto two lines on small laptops.
 - Not on the live site yet: waiting for the owner to say push.
 
 ### 3D robot on the agent demo (30 December 2026)

@@ -13,7 +13,7 @@ export function useScene(kind: string, o: SceneOpts = {}) {
   }, [kind]);
   return [root, ctl] as const;
 }
-export function Scene({ kind, as: Tag = "div", children, className, id, ...o }: SceneOpts & { kind: string; as?: "div" | "section"; children: React.ReactNode; className?: string; id?: string }) {
+export function Scene({ kind, as: Tag = "div", children, className, id, label, n, ...o }: SceneOpts & { kind: string; label?: string; n?: number; as?: "div" | "section"; children: React.ReactNode; className?: string; id?: string }) {
   const [root] = useScene(kind, o);
-  return <Tag ref={root as any} className={className} id={id}>{children}</Tag>;
+  return <Tag ref={root as any} className={className} id={id} aria-label={label} style={n ? ({ "--n": n } as React.CSSProperties) : undefined}>{children}</Tag>;
 }

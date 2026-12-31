@@ -67,8 +67,15 @@ a.card:hover img.i3{transform:rotate(-8deg) scale(1.08)}
 .hx{position:sticky;top:0;z-index:60;border-bottom:1px solid var(--line)}
 .hx-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:80px;padding:0 var(--gx)}
 .hx-logo{display:inline-flex;align-items:center;gap:13px}
-.hx-logo svg{width:45px;height:30px}
-.hx-logo span{font-family:var(--f-head),sans-serif;font-weight:700;font-size:23px;letter-spacing:-.02em}
+.hx-logo svg{width:50px;height:42.5px}
+.mk{overflow:visible}.mk :is(.su,path){transform-box:fill-box;transform-origin:50% 100%}.hx-logo i{display:inline-block;font-style:normal}
+@media (prefers-reduced-motion:no-preference){.mk path{animation:mkp .7s cubic-bezier(.2,1.300,.35,1) backwards,mkq 6s 2s infinite}.mk .su{animation:mkr .8s .45s cubic-bezier(.25,1.500,.4,1) backwards,mks 6s 2s infinite}.hx-logo i{animation:mkl .55s calc(.55s + var(--i)*.05s) cubic-bezier(.2,1.300,.35,1) backwards,mkw 6s calc(2s + var(--i)*.06s) infinite}.hx-logo:hover .mk .su{animation:mkj .7s}.hx-logo:hover i{animation:mkh .5s calc(var(--i)*.035s)}}
+@keyframes mkp{from{transform:scaleY(0)}}@keyframes mkr{from{transform:translateY(118px) scale(.75)}}@keyframes mkl{from{transform:translateY(24px);opacity:0}}
+@keyframes mks{0%{transform:none;animation-timing-function:cubic-bezier(.6,0,.7,.4)}8%,13%{transform:translateY(118px) scale(.75);animation-timing-function:cubic-bezier(.25,1.700,.4,1)}26%,100%{transform:none}}
+@keyframes mkq{0%,13%,24%,100%{transform:none}8%{transform:scaleY(.86)}17%{transform:scaleY(1.090)}}
+@keyframes mkw{0%,15%{transform:none;color:var(--fg);animation-timing-function:cubic-bezier(.3,0,.4,1)}20%{transform:translateY(-8px);color:var(--ht);animation-timing-function:cubic-bezier(.4,0,.6,1)}26%,100%{transform:none;color:var(--fg)}}
+@keyframes mkj{0%,100%{transform:none}35%{transform:translateY(-46px);animation-timing-function:cubic-bezier(.5,0,.8,.5)}70%{transform:translateY(9px) scale(1.080,.9)}}@keyframes mkh{0%,100%{transform:none}40%{transform:translateY(-7px);color:var(--ht)}}
+.hx-logo span{font-family:var(--f-head),sans-serif;font-weight:800;font-size:27px;letter-spacing:-.04em}
 .hx-nav{display:flex;align-items:stretch;gap:4px;height:80px}
 .pg .hx-a{display:flex;align-items:center;gap:8px;height:80px;padding:0 14px;font-weight:500;font-size:17px;transition:color .18s}
 .hx-a:hover,.hx-a[aria-current],.hx-a.on,.hx-a[aria-expanded=true]{color:var(--ht)!important}

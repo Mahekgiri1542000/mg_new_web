@@ -66,37 +66,48 @@ html.dark{color-scheme:dark}html.light{color-scheme:light}
 @media (prefers-reduced-motion:no-preference){.pg h1~.lead.quick,.pg .in1{animation-name:h1q}}@keyframes h1q{from{transform:translateY(46px)}}
 .mg-w1{grid-template-columns:minmax(0,1fr)}.mg-w1 .mg-s ul{grid-template-columns:repeat(4,minmax(0,1fr))}
 
-/* 3D block story at the top of the home page. The text scrolls by itself; the blocks stay behind it. */
-.bks{position:relative}
-.bks-w{position:absolute;inset:0}
-.bks-c{position:sticky;top:80px;height:calc(100svh - 80px)}
-.bks-c>img{object-fit:contain;object-position:100% 50%;animation:bki .5s 2.5s both}
-@keyframes bki{from{opacity:0}}
-.bks-t{position:relative;z-index:1;padding:0 var(--gx);pointer-events:none}
-.bks-t>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:calc(100svh - 80px);max-width:min(44%,640px);padding:40px 0}
-.bks-t>div+div{min-height:115svh}
-.bks-t :is(a,button,nav){pointer-events:auto}
-.bks-t .lead{margin-top:22px;max-width:29em}
-.bks-t .go{margin-top:26px;padding:6px 0;border-bottom:2px solid var(--hv)}
-.bks-t .h1{font-size:clamp(42px,5vw,76px)}
-.bks-t .cta{margin-top:30px}
-@media (max-width:960px){
-.bks-w{display:contents}
-.bks-c{top:68px;height:38svh;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
-.bks-c>img{object-position:50% 50%}
-.bks-t>div{max-width:none;min-height:calc(62svh - 68px);justify-content:flex-start;padding:24px 0 36px}
-.bks-t>div+div{min-height:58svh;justify-content:center}
-.bks-t .h1{font-size:clamp(34px,9vw,60px)}
-.bks-t .cta{width:100%}
-}
-/* Small builds above the steps */
-.cbs{display:block;width:150px;height:auto;margin:0 0 18px;overflow:visible}
-.cb{--k:color-mix(in srgb,var(--paper) 45%,#fff)}
-.cb.t1{--k:color-mix(in srgb,var(--paper) 88%,var(--ink))}
-.cb.t2{--k:color-mix(in srgb,color-mix(in srgb,var(--paper) 78%,var(--ink)) 82%,var(--hv))}
-.cb.on{--k:var(--hv)}
-.cb path{stroke:color-mix(in srgb,var(--k) 62%,#000);stroke-width:.6;stroke-linejoin:round}
-.c1{fill:var(--k)}.c2{fill:color-mix(in srgb,var(--k) 80%,#000)}.c3{fill:color-mix(in srgb,var(--k) 60%,#000)}
-@media (prefers-reduced-motion:no-preference){[data-rv="1"] .cb{animation:cbd .7s cubic-bezier(.3,1.35,.5,1) both}}
-@keyframes cbd{from{opacity:0;transform:translateY(-54px)}}
-@media (prefers-reduced-motion:reduce){.bks-c>img{animation:none}}
+/* Home story, from the design. The page is as tall as the parts need, so nothing jumps when the script starts. */
+.sty{position:relative}
+.sty-s{position:sticky;top:0;height:clamp(600px,calc(100vh - 81px),900px);overflow:hidden}
+.sty[data-pin] .sty-s{top:81px}
+.pg .sty-c{position:absolute;inset:0}
+.sty-f{position:absolute;right:9%;top:50%;width:34%;transform:translateY(-54%)}
+.sty-f svg{display:block;width:100%}
+.sty-c[data-live] .sty-f{visibility:hidden}
+.sty-t{position:absolute;left:var(--gx);top:46%;width:min(44%,640px);transform:translateY(-50%);transition:opacity .4s,translate .6s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.sty-t[data-on=false],.sty:not([data-run]) .sty-t~.sty-t{opacity:0;visibility:hidden;translate:0 36px;transition:opacity .25s,translate 0s .3s,visibility 0s .3s}
+.pg .sty-t :is(h1,h2){font-family:var(--f-head),sans-serif;font-weight:700;font-size:clamp(42px,5.300vw,84px);line-height:1.02;letter-spacing:-.042em;margin:0 0 0 -.04em;text-wrap:balance}
+.sty-t .lead{margin:24px 0 0;max-width:27em}
+.sty-t .go{margin-top:26px;min-height:44px}
+.sty-n{position:absolute;left:var(--gx);right:var(--gx);bottom:22px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.sty-n button{text-align:left;font-weight:600;font-size:16px;min-height:52px;color:var(--mut);transition:color .2s}
+.sty-n i{display:block;height:4px;margin-bottom:11px;background:linear-gradient(var(--hv),var(--hv)) 0/calc(var(--f,0)*100%) 100% no-repeat var(--line)}
+.sty-n button:hover,.sty-n button[aria-current=true]{color:var(--fg)}
+@media (max-width:960px){.sty-s{height:clamp(600px,calc(100svh - 69px),1150px)}
+.sty[data-pin] .sty-s{top:69px}
+.sty-t{top:28px;width:auto;right:var(--gx);transform:none}
+.pg .sty-t :is(h1,h2){font-size:clamp(35px,9.600vw,64px)}
+.sty-t .lead{margin-top:14px;font-size:18px}
+.sty-t .cta{margin-top:20px}
+.sty-t .btn{width:auto;min-height:52px;padding:0 20px;font-size:17px}
+.sty-t .go{margin-top:12px}
+.pg .sty-c{top:42%}
+.sty-f{right:24%;width:52%}
+.sty-n{gap:8px;bottom:8px}
+.sty-n button{font-size:0;min-height:44px;padding-top:18px}}
+@media (prefers-reduced-motion:reduce){.sty-t{transition:none}}
+.sty{height:calc(clamp(600px,100vh - 81px,900px) + (var(--n) - 1)*clamp(520px,90vh,820px))}
+.pg .sty .sty-s{top:81px}
+@media (max-width:960px){.sty{height:calc(clamp(600px,100svh - 69px,1150px) + (var(--n) - 1)*clamp(520px,90svh,820px))}.pg .sty .sty-s{top:69px}}
+.pg .sty-n{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.sty[data-flat],[data-motion=calm] .sty{height:auto}
+@media (prefers-reduced-motion:reduce){.sty{height:auto}}
+.sty-f .mk :is(path,.su){animation:none}
+/* The chat button sits in the same corner, so the chapter row stops before it. */
+body:has(.chb) .pg .sty-n{right:max(var(--gx),214px)}
+@media (max-width:960px){body:has(.chb) .pg .sty-n{right:206px;gap:0}.sty-n i{margin-right:5px}}
+.pg .sty h1{animation-name:h1q}@media (prefers-reduced-motion:reduce){.pg .sty h1{animation:none}}
+/* Extra menu items never break the logo, the links or the button onto two lines. */
+.hx-logo span,.hx-a,.pg .hx-cta{white-space:nowrap}.hx-logo svg{flex:none}
+@media (max-width:1360px){.hx-nav:has(>:nth-child(7)){gap:0}.pg .hx-nav:has(>:nth-child(7)) .hx-a{padding-left:9px;padding-right:9px;font-size:16px}.hx-in:has(.hx-nav>:nth-child(7)){gap:12px}}
+@media (max-width:1200px){.pg .hx-a{padding-left:10px;padding-right:10px}}

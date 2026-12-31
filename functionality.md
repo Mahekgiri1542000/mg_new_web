@@ -12,7 +12,8 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Services | Moving service cards with example screens, a service finder, and a page for each service |
 | AI solutions | Agent demo that waits for approval, with a live 3D robot that follows the mouse, thinks, celebrates and waves (also on the home page), job picker and example flows |
 | Shopify | Demo store where visitors switch parts on and off |
-| 3D block story | Home page opening: blocks fall in, then build a robot, a store, connected tools and the MG logo while the visitor scrolls. Text, links and shapes are edited under Pages, Home |
+| 3D block story | Home page opening: one set of blocks becomes a mountain, a robot, an automation, a shop, a dashboard and the logo while the visitor scrolls. Buttons jump between the parts. Text, links, shapes and order are edited under Pages, Home |
+| Moving logo | The logo builds itself when a page opens, moves every 6 seconds and jumps when pointed at. It stays still for visitors who prefer less motion |
 | Step builds | Each step of "How a project runs" has a small build that grows |
 | 3D scenes | Home, Shopify and about stories that change while scrolling. A still picture is shown to visitors who prefer less motion |
 | Work | 3D wall, industry filter, globe with clients, and a case study for each site |
