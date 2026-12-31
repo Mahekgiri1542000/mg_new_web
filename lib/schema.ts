@@ -32,7 +32,10 @@ const faqItems = list("items", "Questions", "Question", [t("q", "Question"), a("
 const title = t("title", "Heading"), intro = a("intro", "Intro"), text = a("text", "Text"), points = lines("points", "Tick list");
 const icons = list("icons", "Pictures", "Picture", [art], "They change from one to the next while the visitor scrolls. One to six.");
 
+const SHAPES: [string, string][] = [["pile", "Loose pile"], ["robot", "Robot"], ["store", "Store"], ["system", "Connected tools"], ["logo", "MG logo"]];
+
 export const BLOCKS: Record<string, { name: string; group: string; note: string; fields: Field[] }> = {
+  blockHero: { name: "3D block story", group: "Start of page", note: "Blocks fall in and build something new for each part while the visitor scrolls.", fields: [title, intro, buttons, sel("shape", "First shape", SHAPES), list("steps", "Parts after the first", "Part", [t("h", "Title"), text, sel("shape", "Blocks build", SHAPES), t("link", "Link text"), u("href", "Link")], "Three to five fit best.")] },
   toyHero: { name: "Home hero", group: "Start of page", note: "Rolling words and the pieces you can throw.", fields: [t("before", "First words"), t("after", "Last words"), intro, buttons, list("items", "Words and pictures", "Word", [t("word", "Rolling words", "Like AI agents"), t("label", "Name under the picture"), art, u("href", "Link")], "Eight fit best.")] },
   iconHero: { name: "Page title with 3D picture", group: "Start of page", note: "Heading and intro beside a picture made of 3D blocks.", fields: [title, intro, buttons, sel("size", "Size", [["", "Normal"], ["large", "Large"]]), icons] },
   pageHero: { name: "Page title", group: "Start of page", note: "Big heading with the intro beside it.", fields: [title, intro, buttons] },
@@ -84,7 +87,7 @@ export const BLOCKS: Record<string, { name: string; group: string; note: string;
   cta: { name: "Call to action", group: "Contact", note: "One line with a button.", fields: [t("text", "Text"), t("label", "Button text"), u("href", "Link"), invert] },
 };
 /** These bring their own page heading. */
-export const HEROES = ["toyHero", "iconHero", "pageHero", "storeHero", "finder", "blogIndex", "workWall"];
+export const HEROES = ["blockHero", "toyHero", "iconHero", "pageHero", "storeHero", "finder", "blogIndex", "workWall"];
 export const hasHero = (blocks?: Block[]) => { const b = blocks?.find((x) => !x.hidden); return !!b && HEROES.includes(b.type); };
 
 const LANGS = [["", "Not a country page"], ["en-US", "United States (en-US)"], ["en-GB", "United Kingdom (en-GB)"], ["en-IN", "India (en-IN)"], ["en-CA", "Canada (en-CA)"], ["en-AU", "Australia (en-AU)"], ["en-AE", "UAE (en-AE)"], ["x-default", "Everyone else (x-default)"]] as const;

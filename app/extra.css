@@ -65,3 +65,38 @@ html.dark{color-scheme:dark}html.light{color-scheme:light}
 /* The first text slides in without fading, so slow phones show it straight away. */
 @media (prefers-reduced-motion:no-preference){.pg h1~.lead.quick,.pg .in1{animation-name:h1q}}@keyframes h1q{from{transform:translateY(46px)}}
 .mg-w1{grid-template-columns:minmax(0,1fr)}.mg-w1 .mg-s ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* 3D block story at the top of the home page. The text scrolls by itself; the blocks stay behind it. */
+.bks{position:relative}
+.bks-w{position:absolute;inset:0}
+.bks-c{position:sticky;top:80px;height:calc(100svh - 80px)}
+.bks-c>img{object-fit:contain;object-position:100% 50%;animation:bki .5s 2.5s both}
+@keyframes bki{from{opacity:0}}
+.bks-t{position:relative;z-index:1;padding:0 var(--gx);pointer-events:none}
+.bks-t>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:calc(100svh - 80px);max-width:min(44%,640px);padding:40px 0}
+.bks-t>div+div{min-height:115svh}
+.bks-t :is(a,button,nav){pointer-events:auto}
+.bks-t .lead{margin-top:22px;max-width:29em}
+.bks-t .go{margin-top:26px;padding:6px 0;border-bottom:2px solid var(--hv)}
+.bks-t .h1{font-size:clamp(42px,5vw,76px)}
+.bks-t .cta{margin-top:30px}
+@media (max-width:960px){
+.bks-w{display:contents}
+.bks-c{top:68px;height:38svh;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+.bks-c>img{object-position:50% 50%}
+.bks-t>div{max-width:none;min-height:calc(62svh - 68px);justify-content:flex-start;padding:24px 0 36px}
+.bks-t>div+div{min-height:58svh;justify-content:center}
+.bks-t .h1{font-size:clamp(34px,9vw,60px)}
+.bks-t .cta{width:100%}
+}
+/* Small builds above the steps */
+.cbs{display:block;width:150px;height:auto;margin:0 0 18px;overflow:visible}
+.cb{--k:color-mix(in srgb,var(--paper) 45%,#fff)}
+.cb.t1{--k:color-mix(in srgb,var(--paper) 88%,var(--ink))}
+.cb.t2{--k:color-mix(in srgb,color-mix(in srgb,var(--paper) 78%,var(--ink)) 82%,var(--hv))}
+.cb.on{--k:var(--hv)}
+.cb path{stroke:color-mix(in srgb,var(--k) 62%,#000);stroke-width:.6;stroke-linejoin:round}
+.c1{fill:var(--k)}.c2{fill:color-mix(in srgb,var(--k) 80%,#000)}.c3{fill:color-mix(in srgb,var(--k) 60%,#000)}
+@media (prefers-reduced-motion:no-preference){[data-rv="1"] .cb{animation:cbd .7s cubic-bezier(.3,1.35,.5,1) both}}
+@keyframes cbd{from{opacity:0;transform:translateY(-54px)}}
+@media (prefers-reduced-motion:reduce){.bks-c>img{animation:none}}

@@ -4,7 +4,7 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{margin:0;background:var(--bg)}
 /* The service cards alternate between a light and a dark card in both modes. */
 .dark .stk .gy,.light .stk .bk{--bg:color-mix(in srgb,var(--ink) 5.5%,var(--paper));--fg:var(--ink);--mut:color-mix(in srgb,var(--ink) 72%,var(--paper));--line:color-mix(in srgb,var(--ink) 19%,var(--paper));--soft:var(--paper);--ht:var(--hw);--dm:var(--paper);--pc:color-mix(in srgb,var(--ink) 7%,var(--paper))}
-.dark .stk .bk,.light .stk .gy{--bg:var(--ink);--fg:var(--paper);--mut:color-mix(in srgb,var(--paper) 74%,var(--ink));--line:color-mix(in srgb,var(--paper) 23%,var(--ink));--soft:color-mix(in srgb,var(--paper) 10%,var(--ink));--ht:var(--hk);--dm:color-mix(in srgb,var(--paper) 9%,var(--ink));--pc:color-mix(in srgb,var(--paper) 16.5%,var(--ink))}
+.dark .stk .bk,.light .stk .gy{--bg:var(--ink);--fg:var(--paper);--mut:color-mix(in srgb,var(--paper) 80%,var(--ink));--line:color-mix(in srgb,var(--paper) 23%,var(--ink));--soft:color-mix(in srgb,var(--paper) 10%,var(--ink));--ht:var(--hk);--dm:color-mix(in srgb,var(--paper) 9%,var(--ink));--pc:color-mix(in srgb,var(--paper) 16.5%,var(--ink))}
 
 /* Home */
 .pg{--gx:clamp(20px,5vw,80px);--gy:clamp(68px,8vw,120px);font-family:var(--f-sans),sans-serif;font-size:18px;line-height:1.6;overflow:clip}

@@ -23,6 +23,16 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### 3D block story and sand colors (31 December 2026)
+
+- The owner liked the animations and colors of another agency's website. The same feeling was made with our own scenes, shapes and text. Nothing was copied, because that company offers the same services and is a former employer.
+- Home page opens with 3D blocks that fall in, then build a robot, a store, connected tools and the MG logo while scrolling. Blocks move away from the mouse.
+- New colors: warm sand, dark brown and the brand orange. First visit opens in light mode. "Sand and amber" is also ready under Design.
+- Raised cards and buttons, softer section colors, and small block builds above the steps. All can be switched under Design.
+- The old home opening and the old scroll story are hidden, not deleted. They can be shown again under Pages, Home. The old colors come back with Undo under Design.
+- Existing sites change once, on the next build. The old home page is saved under History.
+- Not on the live site yet: waiting for the owner to say push.
+
 ### 3D robot on the agent demo (30 December 2026)
 
 - Checked the design again. Only the home and AI solutions pages had changed: the still robot above the agent demo is now a live 3D robot.

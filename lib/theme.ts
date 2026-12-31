@@ -1,9 +1,11 @@
 /** The whole look of the site comes from three colours, three fonts and a few switches. */
-export type Theme = { ink: string; paper: string; accent: string; body: string; head: string; label: string; mono: string; corners: "square" | "soft" | "round"; motion: "full" | "calm"; mode: "dark" | "light" | "auto" };
+export type Theme = { ink: string; paper: string; accent: string; body: string; head: string; label: string; mono: string; corners: "square" | "soft" | "round"; edges: "flat" | "raised"; bands: "strong" | "soft"; motion: "full" | "calm"; mode: "dark" | "light" | "auto" };
 export type Palette = { name: string; ink: string; paper: string; accent: string };
-export const DEFAULT_THEME: Theme = { ink: "#000000", paper: "#FFFFFF", accent: "#F96300", body: "inter", head: "jakarta", label: "same", mono: "jetbrains", corners: "square", motion: "full", mode: "dark" };
+export const DEFAULT_THEME: Theme = { ink: "#2A241F", paper: "#E6DED1", accent: "#F96300", body: "inter", head: "jakarta", label: "same", mono: "jetbrains", corners: "square", edges: "raised", bands: "soft", motion: "full", mode: "light" };
 
 export const PALETTES: Palette[] = [
+  { name: "Sand and orange", ink: "#2A241F", paper: "#E6DED1", accent: "#F96300" },
+  { name: "Sand and amber", ink: "#2B2520", paper: "#E3DCD0", accent: "#EDA800" },
   { name: "Black and orange", ink: "#000000", paper: "#FFFFFF", accent: "#F96300" },
   { name: "Midnight and blue", ink: "#060B1F", paper: "#F5F7FF", accent: "#3D7BFF" },
   { name: "Forest and lime", ink: "#07160F", paper: "#F3F8EF", accent: "#7BD13B" },
@@ -53,7 +55,7 @@ const hue = (h: string) => { const [r, g, b] = rgb(h).map((v) => v / 255), mx = 
 
 export function cleanTheme(v: any): Theme {
   const pick = <T extends string>(x: unknown, ok: readonly string[], or: T) => (ok.includes(x as string) ? (x as T) : or), D = DEFAULT_THEME, col = (x: unknown, or: string) => (HEX.test(String(x)) ? String(x).toUpperCase() : or), F = FONTS.map((f) => f.id);
-  return { ink: col(v?.ink, D.ink), paper: col(v?.paper, D.paper), accent: col(v?.accent, D.accent), body: pick(v?.body, F, D.body), head: pick(v?.head, F, D.head), label: pick(v?.label, LABELS.map((m) => m.id), D.label), mono: pick(v?.mono, MONOS.map((m) => m.id), D.mono), corners: pick(v?.corners, ["square", "soft", "round"], D.corners), motion: pick(v?.motion, ["full", "calm"], D.motion), mode: pick(v?.mode, ["dark", "light", "auto"], D.mode) };
+  return { ink: col(v?.ink, D.ink), paper: col(v?.paper, D.paper), accent: col(v?.accent, D.accent), body: pick(v?.body, F, D.body), head: pick(v?.head, F, D.head), label: pick(v?.label, LABELS.map((m) => m.id), D.label), mono: pick(v?.mono, MONOS.map((m) => m.id), D.mono), corners: pick(v?.corners, ["square", "soft", "round"], D.corners), edges: pick(v?.edges, ["flat", "raised"], v?.ink ? "flat" : D.edges), bands: pick(v?.bands, ["strong", "soft"], v?.ink ? "strong" : D.bands), motion: pick(v?.motion, ["full", "calm"], D.motion), mode: pick(v?.mode, ["dark", "light", "auto"], D.mode) };
 }
 /** Returns a problem to show, or an empty string. */
 export function themeProblem(t: Theme) {
@@ -72,7 +74,7 @@ export function themeVars(t: Theme): { shared: Vars; dark: Vars; light: Vars } {
   return {
     shared: { "--ink": ink, "--paper": paper, "--hv": accent, "--hk": hk, "--hw": hw, "--on": on, "--on2": on2, "--turn": `${h === null ? 0 : Math.round(h - 24)}deg`, "--rad": { square: "0px", soft: "10px", round: "999px" }[t.corners], "--rad2": { square: "0px", soft: "10px", round: "20px" }[t.corners], "--f-sans": sans, "--f-head": f(t.head), "--f-mono": MONOS.find((x) => x.id === t.mono)!.css, "--f-label": LABELS.find((x) => x.id === t.label)!.css || sans, "--str": t.head === "archivo" ? "108%" : "100%", "--hs": String(HERO[t.head] ?? 1) },
     dark: { "--bg": ink, "--fg": paper, "--mut": mix(paper, ink, 0.741), "--line": mix(paper, ink, 0.2), "--ht": hk, "--hh": hw, "--soft": mix(paper, ink, 0.078), "--ob": accent, "--ot": on, "--fb": accent, "--ft": contrast(accent, paper) >= 3 ? paper : on, "--sb": ink, "--st": hk },
-    light: { "--bg": paper, "--fg": ink, "--mut": mix(ink, paper, 0.71), "--line": mix(ink, paper, 0.149), "--ht": hw, "--hh": hk, "--soft": mix(ink, paper, 0.047), "--ob": ink, "--ot": hk, "--fb": accent, "--ft": contrast(accent, ink) >= 3 ? ink : on, "--sb": accent, "--st": on },
+    light: { "--bg": paper, "--fg": ink, "--mut": mix(ink, paper, 0.71), "--line": mix(ink, paper, 0.149), "--ht": hw, "--hh": hk, "--soft": t.edges === "raised" ? mix("#FFFFFF", paper, 0.5) : mix(ink, paper, 0.047), "--ob": ink, "--ot": hk, "--fb": accent, "--ft": contrast(accent, ink) >= 3 ? ink : on, "--sb": accent, "--st": on },
   };
 }
 const css = (v: Vars) => Object.entries(v).map(([k, x]) => `${k}:${x}`).join(";");
@@ -81,5 +83,8 @@ export function themeCss(t: Theme) {
   const v = themeVars(t);
   return `html{${css(v.shared)}}.dark,.light .inv{${css(v.dark)}}.light,.dark .inv{${css(v.light)}}`
     + (t.corners === "square" ? "" : ".pg .btn,.pg .b,.pg .ab1,.pg .rlk,.pg .hx-cta,.pg .tabs button,.pg .tps button{border-radius:var(--rad)}.pg :is(.card,.tg button,.lc2 button,.cdb,.nte,.ck2,.sa,.fig img,.im,.cv2,.ag,.pk,.fl,.sb0,.sim,.sc,.dm,.bf,.cw a,.rs a,.ntx>div,.hx-p,.chp,.shc){border-radius:var(--rad2)}.pg :is(.ag,.pk,.sb0,.sim,.bf,.shc){overflow:clip}.pg .tg,.pg .lc2{gap:6px}")
+    // Soft: every second section is a gentle shade of the page instead of the opposite colour. Panels inside keep their contrast.
+    + (t.bands === "strong" ? "" : `.light section.inv{${css({ ...v.light, "--bg": mix("#FFFFFF", t.paper, 0.32), "--soft": mix("#FFFFFF", t.paper, 0.72) })}}.dark section.inv{${css({ ...v.dark, "--bg": mix(t.paper, t.ink, 0.05), "--soft": mix(t.paper, t.ink, 0.12) })}}.light section.inv .inv{${css(v.dark)}}.dark section.inv .inv{${css(v.light)}}`)
+    + (t.edges === "flat" ? "" : ".pg,.hx,.fx{--edge:color-mix(in srgb,var(--fg) 46%,var(--bg))}.pg .inv{--edge:color-mix(in srgb,var(--fg) 34%,var(--bg))}.pg .btn:not(.ln),.hx .hx-cta{background:var(--hv);color:var(--on);--edge:color-mix(in srgb,var(--hv) 62%,#000);box-shadow:0 4px 0 var(--edge),0 12px 20px -10px rgb(0 0 0/.35);transition:transform .14s,box-shadow .14s,background-color .18s}.pg .btn:not(.ln):hover,.hx .hx-cta:hover{background:var(--hv);color:var(--on);transform:translateY(2px);box-shadow:0 2px 0 var(--edge),0 6px 12px -8px rgb(0 0 0/.35)}.pg .btn:not(.ln):active,.hx .hx-cta:active{transform:translateY(4px);box-shadow:0 0 0 var(--edge)}.pg :is(.card,.cw a,.agw .ag,.sim,.pk,.sb0,.wk .im,.cv2,.bf){box-shadow:0 6px 0 var(--edge),0 22px 34px -20px rgb(0 0 0/.45)}")
     + (t.motion === "calm" ? ".pg *{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}" : "");
 }

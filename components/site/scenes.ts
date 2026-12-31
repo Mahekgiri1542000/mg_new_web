@@ -179,6 +179,64 @@ this.offs.push(() => { stop(); io.disconnect(); clearInterval(tm); }); }
 /** One icon that changes when `at()` changes: the services finder and the topic pages. */
 follow(root, calm, urls, at, fade) { const box = root.querySelector('.vx'); if (!box) return; this.stage(root, calm, box, { make: (b, T) => this.voxel(b, T, urls, at), goal: () => { if (!fade) return 0; const r = box.getBoundingClientRect(); return Math.max(0, Math.min(1, (r.height * 0.1 - r.top) / (r.height * 1.2))); } }); }
 world(root, calm) { const gb = root.querySelector('.gb'); this.stage(root, calm, gb, { make: (b, T) => this.globe(b, T), goal: () => { const r = gb.getBoundingClientRect(); return Math.max(0, Math.min(1, (window.innerHeight * 0.72 - r.top) / (window.innerHeight * 0.62))); } }); }
+/** Home hero: loose blocks fall in, then rebuild themselves into a new shape for each chapter while the visitor scrolls. */
+blockStory(root, calm) {
+  const box = root.querySelector('.bks-c'), parts = Array.from(root.querySelectorAll('.bks-t>*')), n = parts.length; if (!box || !n) return;
+  const fade = (d) => { const x = Math.max(0, Math.min(1, (d - 0.3) / 0.28)); return 1 - x * x * (3 - 2 * x); };
+  this.stage(root, calm, box, { make: (b, T) => this.blocks(b, T, this.o.shapes), goal: (ms, live, still) => {
+    if (still) return 1; const vh = window.innerHeight, wide = window.innerWidth > 960, mid = wide ? vh * 0.54 : vh * 0.74, c = parts.map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; });
+    if (wide) parts.forEach((e, i) => { e.style.opacity = i ? fade(Math.abs(c[i] - mid) / vh).toFixed(3) : ''; });
+    if (n < 2 || c[0] >= mid) return 0; for (let i = 0; i < n - 1; i++) if (c[i + 1] >= mid) return (i + (mid - c[i]) / (c[i + 1] - c[i])) / (n - 1); return 1; } });
+  this.offs.push(() => parts.forEach((e) => { e.style.opacity = ''; }));
+}
+blockShapes(names) {
+  let sd = 23; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }, tone = () => { const r = rnd(); return r < 0.42 ? 0 : r < 0.72 ? 1 : r < 0.86 ? 2 : 3; };
+  const grid = (U, put) => { const o = []; put((x, y, z, c, s = [1, 1, 1]) => o.push({ p: [x * U, (y + 0.5) * U, z * U], s: s.map((v) => v * U * 0.97), r: [0, 0, 0], c: c ?? tone() })); return o; };
+  const shell = (add, x0, x1, y0, y1, z0, z1, col) => { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) if (x === x0 || x === x1 || y === y0 || y === y1 || z === z0 || z === z1) add(x, y, z, col ? col(x, y, z) : undefined); };
+  const make = {
+    robot: () => grid(0.6, (a) => {
+      shell(a, -3, 3, 5, 9, -2, 2, (x, y, z) => (z === 2 && Math.abs(x) < 3 && y > 5 && y < 9 ? (Math.abs(x) === 1 && y === 7 ? 4 : 5) : undefined));
+      a(0, 10, 0, 1, [0.4, 1, 0.4]); a(0, 11, 0, 4); [-4, 4].forEach((x) => a(x, 7, 0, 3, [1, 2, 2])); a(0, 4, 0, 2);
+      shell(a, -2, 2, 1, 3, -1, 1, (x, y, z) => (z === 1 && x === 1 && y === 3 ? 4 : undefined)); [-3, 3].forEach((x) => { a(x, 3, 0, 1); a(x, 2, 0, 0); a(x, 1, 0.4, 3); }); [-1, 1].forEach((x) => a(x, 0, 0.3, 2, [1, 1, 1.8])); }),
+    store: () => grid(0.62, (a) => {
+      for (let x = -4; x <= 4; x++) { for (let y = 0; y < 5; y++) { a(x, y, 2, x >= 1 && x <= 2 && y < 3 ? 2 : x <= -1 && x >= -3 && y > 0 && y < 3 ? 5 : y === 3 ? 0 : undefined); if (y < 4) a(x, y, -2); } for (let z = -2; z <= 2; z++) a(x, 5, z, z === 2 ? 1 : undefined); a(x, 3.6, 3, x % 2 ? 0 : 4, [1, 0.6, 1.3]); a(x, 3.1, 3.7, x % 2 ? 0 : 4, [1, 0.6, 0.6]); }
+      for (let y = 0; y < 5; y++) for (let z = -1; z < 2; z++) { a(-4, y, z); a(4, y, z); } for (let x = -2; x <= 2; x++) a(x, 6, 1, 4); [-4, 4].forEach((x) => { a(x * 1.35, 0, 3.4, 3); a(x * 1.35, 1, 3.4, 1, [0.7, 0.8, 0.7]); }); }),
+    system: () => grid(0.62, (a) => {
+      for (let x = -1; x <= 1; x++) for (let y = 0; y < 3; y++) for (let z = -1; z <= 1; z++) if (x || z || y === 2) a(x, y, z, 4);
+      [[-5, -3, 3], [0, -5, 4], [5, -3, 2], [5, 3, 3], [0, 5, 1], [-5, 3, 2]].forEach(([x, z, h]) => { for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let y = 0; y < h; y++) a(x + i - 0.5, y, z + j - 0.5, y === h - 1 && !i && j ? 4 : undefined);
+        const L = Math.hypot(x, z), m = Math.floor(L - 3.1); for (let k = 0; k <= m; k++) { const q = (2.1 + (k * (L - 3.6)) / Math.max(1, m)) / L; a(x * q, -0.3, z * q, k % 2 ? 1 : 3, [0.62, 0.4, 0.62]); } }); }),
+    logo: () => { const c = document.createElement('canvas'), W = 24, H = 16; c.width = 300; c.height = 200; const q = c.getContext('2d', { willReadFrequently: true }); q.fill(new Path2D('M0 200V0L100 120L200 0V144H244V88H300V200H144V124L100 176L56 124V200Z')); q.fillRect(200, 0, 100, 56); const d = q.getImageData(0, 0, 300, 200).data;
+      return grid(0.345, (a) => { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let on = 0; for (let j = 2; j < 12; j += 3) for (let i = 2; i < 12; i += 3) on += d[((Math.floor(y * 12.5) + j) * 300 + Math.floor(x * 12.5) + i) * 4 + 3] > 120 ? 1 : 0; if (on > 7) a(x - W / 2 + 0.5, H - 1 - y, 0, x >= 16 && y < 4.4 ? 4 : undefined, [1, 1, 2.6]); } }); },
+  };
+  const list = names.map((k) => (make[k] ? make[k]() : null)), N = Math.max(170, ...list.map((l) => l?.length ?? 0));
+  /** A heap: random blocks that are pushed apart until they rest against each other. */
+  const heap = () => { const o = []; for (let i = 0; i < N; i++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * 3, k = i ? 0.55 + rnd() * 0.55 : 1.35; o.push({ p: [Math.cos(a) * r, 0.5 + rnd() * 5, Math.sin(a) * r], s: [k * (0.85 + rnd() * 0.5), k, k * (0.85 + rnd() * 0.4)], r: [rnd() * 3, rnd() * 3, rnd() * 3], c: i ? tone() : 4 }); } o[0].p = [0.7, 3.4, 3]; o[0].r = [0.5, 0.7, 0.2];
+    for (let t = 0; t < 70; t++) { for (let i = 0; i < N; i++) { const a = o[i].p, ra = Math.max(...o[i].s) * 0.54; if (i) { a[0] *= 0.985; a[2] *= 0.985; a[1] += (2.7 - a[1]) * 0.012; } for (let j = i + 1; j < N; j++) { const b = o[j].p, x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2], m = ra + Math.max(...o[j].s) * 0.54, q = x * x + y * y + z * z; if (q < m * m && q > 1e-6) { const l = Math.sqrt(q), f = ((m - l) / l) * 0.4; if (i) { a[0] -= x * f; a[1] -= y * f; a[2] -= z * f; } b[0] += x * f; b[1] += y * f; b[2] += z * f; } } a[1] = Math.max(ra * 0.8, a[1]); } } return o; };
+  return { N, rnd, shapes: list.map((l) => { if (!l) return heap(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } const m = l.length; for (let i = m; i < N; i++) { const b = l[Math.floor(rnd() * m)]; l.push({ ...b, s: [0.001, 0.001, 0.001] }); } return l; }) };
+}
+blocks(box, T, names) {
+  const K = this.kit(box, T, 26), { N, rnd, shapes } = this.blockShapes(names), n = shapes.length, R = K.R; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap;
+  K.sc.children.forEach((o) => { if (o.isDirectionalLight) o.intensity = 0; if (o.isHemisphereLight) { o.intensity = 0.42; o.color.set(0xfffaf2); o.groundColor.set(0xb39a80); } });
+  const sun = new T.DirectionalLight(0xfff0dc, 0.5), sm = box.clientWidth > 700 ? 2048 : 1024; sun.position.set(-6, 11, 11); sun.castShadow = true; sun.shadow.mapSize.set(sm, sm); Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 40 }); sun.shadow.radius = 7; sun.shadow.normalBias = 0.03; K.sc.add(sun);
+  const shade = new T.ShadowMaterial({ opacity: 0.3 }), floor = new T.Mesh(new T.PlaneGeometry(120, 120), shade); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; K.sc.add(floor);
+  const e = 0.035, sq = new T.Shape(); sq.moveTo(-0.5 + e, -0.5 + e); sq.lineTo(0.5 - e, -0.5 + e); sq.lineTo(0.5 - e, 0.5 - e); sq.lineTo(-0.5 + e, 0.5 - e); const g = new T.ExtrudeGeometry(sq, { depth: 1 - e * 2, bevelThickness: e, bevelSize: e, bevelSegments: 2, curveSegments: 1 }); g.translate(0, 0, -0.5 + e);
+  const M = new T.InstancedMesh(g, new T.MeshStandardMaterial({ roughness: 0.7, envMapIntensity: 0.6 }), N); M.castShadow = M.receiveShadow = true; M.frustumCulled = false; K.G.add(M);
+  let pal = [], key = ''; const paint = () => { const k = face('--paper', '#fff') + face('--ink', '#000') + face('--hv', '#f96300'); if (k === key) return; key = k; const P = new T.Color(face('--paper', '#fff')), I = new T.Color(face('--ink', '#000')), A = new T.Color(face('--hv', '#f96300')), W = new T.Color(0xffffff), m = (a, b, t) => a.clone().lerp(b, t); pal = [m(P, W, 0.55), m(P, I, 0.1), m(P, I, 0.34), m(m(P, I, 0.22), A, 0.2), A, m(I, P, 0.08)]; };
+  const Z = []; for (let i = 0; i < N; i++) Z.push([rnd(), rnd() * 2 - 1, rnd() * 2 - 1, rnd()]); const O = new T.Object3D(), C = new T.Color(), ray = new T.Raycaster(), inv = new T.Matrix4(), v = new T.Vector3(), near = new T.Vector3(); let io = 0, lt = 0, sx = 0, sy = 0, tick = 0;
+  const S = { size() { const w = box.clientWidth, h = box.clientHeight, cam = K.cam; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; const wide = w > 960, k = Math.tan((cam.fov * Math.PI) / 360), d = Math.max(4.7 / k, 5.1 / (k * cam.aspect * (wide ? 0.52 : 1))); cam.position.set(0, d * 0.42 + 2.6, d * 0.91); cam.lookAt(0, 2.9, 0); if (wide) cam.setViewOffset(w, h, -w * 0.225, 0, w, h); else cam.clearViewOffset(); cam.updateProjectionMatrix(); },
+    end: K.end, low(q) { K.low(q); this.size(); },
+    draw(p, t, dk, ss, mx, my, still, hov) {
+      const dt = Math.min(0.1, t - (lt || t)); lt = t; if (tick++ % 30 === 0) paint(); io = still ? 1 : Math.min(1, io + dt / 1.9); shade.opacity = dk ? 0.6 : 0.3; sx += (mx - sx) * 0.06; sy += (my - sy) * 0.06;
+      const q = p * (n - 1), a = Math.min(n - 1, Math.floor(q + 1e-6)), b = Math.min(n - 1, a + 1), m = ss(0.16, 0.84, q - a), A = shapes[a], B = shapes[b], face3 = (nm) => (nm === 'pile' ? 0.1 : nm === 'logo' ? -0.22 : -0.5);
+      K.G.rotation.y = face3(names[a]) + (face3(names[b]) - face3(names[a])) * m + (still ? 0 : Math.sin(t * 0.35) * 0.09) + sx * 0.13; K.G.updateMatrixWorld();
+      const touch = hov && !still && io === 1; if (touch) { ray.setFromCamera({ x: mx, y: -my }, K.cam); ray.ray.applyMatrix4(inv.copy(K.G.matrixWorld).invert()); }
+      for (let i = 0; i < N; i++) { const x = A[i], y = B[i], r = Z[i], k = ss(r[0] * 0.45, r[0] * 0.45 + 0.55, m), h = Math.sin(k * Math.PI), f = 1 - ss(r[3] * 0.5, r[3] * 0.5 + 0.5, io), L = (u, w) => u + (w - u) * k;
+        O.position.set(L(x.p[0], y.p[0]) + r[1] * h * 1.3 + r[1] * f * 3, L(x.p[1], y.p[1]) + h * (0.6 + r[0] * 1.7) + f * (9 + r[0] * 8), L(x.p[2], y.p[2]) + r[2] * h * 1.3);
+        if (touch) { v.copy(O.position); ray.ray.closestPointToPoint(v, near); const d = v.distanceTo(near); if (d < 1.2) { const u = (1.2 - d) * 0.5; O.position.add(v.sub(near).normalize().multiplyScalar(u)); } }
+        O.rotation.set(L(x.r[0], y.r[0]) + r[1] * h * 1.4 + f * 3 * r[1], L(x.r[1], y.r[1]) + r[2] * h * 1.4 + f * 3 * r[2], L(x.r[2], y.r[2])); O.scale.set(L(x.s[0], y.s[0]), L(x.s[1], y.s[1]), L(x.s[2], y.s[2])); O.updateMatrix(); M.setMatrixAt(i, O.matrix); M.setColorAt(i, C.copy(pal[x.c]).lerp(pal[y.c], k)); }
+      M.instanceMatrix.needsUpdate = true; M.instanceColor.needsUpdate = true; K.show(); } };
+  paint(); S.size(); return S;
+}
 /** The robot on the agent demo: follows the pointer, thinks while the agent works, celebrates an approval and waves when clicked. */
 robot(root, calm) { const box = root.querySelector('.bt0'); if (box) this.stage(root, calm, box, { make: (b, T) => this.mkbot(b, T), goal: () => 0 }); }
 mkbot(box, T) { const K = this.kit(box, T, 24), V = (x, y, z) => new T.Vector3(x, y, z), mO = K.mat(0xee4e00), mW = K.mat(0xffffff), mP = K.mat(0xf08a2c), mE = K.mat(0xee4e00), mT = K.mat(0xf08a2c); mT.emissive = new T.Color(0xff6a00); mT.emissiveIntensity = 0;
@@ -211,6 +269,7 @@ export function start(kind, root, o = {}) {
     else if (kind === "ring") f.ringUp(root, q);
     else if (kind === "globe") f.world(root, q);
     else if (kind === "robot") f.robot(root, q);
+    else if (kind === "blocks") f.blockStory(root, q);
     else f.scrub(root, q, (b, T) => (kind === "shop" ? f.shop3(b, T) : kind === "town" ? f.town(b, T) : kind === "board" ? f.board(b, T) : f.make(b, T)));
   }
   return { pick: (n) => { f.state.pc = n; }, end: () => f.offs.forEach((x) => x()) };

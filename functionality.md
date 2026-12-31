@@ -12,6 +12,8 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Services | Moving service cards with example screens, a service finder, and a page for each service |
 | AI solutions | Agent demo that waits for approval, with a live 3D robot that follows the mouse, thinks, celebrates and waves (also on the home page), job picker and example flows |
 | Shopify | Demo store where visitors switch parts on and off |
+| 3D block story | Home page opening: blocks fall in, then build a robot, a store, connected tools and the MG logo while the visitor scrolls. Text, links and shapes are edited under Pages, Home |
+| Step builds | Each step of "How a project runs" has a small build that grows |
 | 3D scenes | Home, Shopify and about stories that change while scrolling. A still picture is shown to visitors who prefer less motion |
 | Work | 3D wall, industry filter, globe with clients, and a case study for each site |
 | Follow-up simulator | On the GoHighLevel case study: visitors play a lead and see what the automation does |
@@ -34,14 +36,14 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Feature | What it does |
 |---|---|
 | Dashboard | New messages, live pages, blog posts and drafts, a 30-day message chart, shortcuts, latest messages, recent edits and pages that could rank better |
-| Pages | Build pages from 44 ready sections: add, move, copy, hide, remove |
+| Pages | Build pages from 45 ready sections: add, move, copy, hide, remove |
 | Blog | Write, preview, publish, unpublish and schedule posts. The editor has tables, checklists, notes and code |
 | Blog topics | Add topics, choose their picture, and set the reading order |
 | Services, locations, work | Add, edit and reorder |
 | History | Keeps the last 25 versions of each item |
 | Unsaved changes | Asks before you leave the editor without saving |
 | Links | Completes addresses typed without `https://`, and email addresses |
-| Design | Change the colours of the whole site in one click, pick your own colours, save combinations, choose fonts, corners, animation and the starting mode. Undo goes back up to 20 changes |
+| Design | Change the colours of the whole site in one click, pick your own colours, save combinations, choose fonts, corners, animation and the starting mode. Undo goes back up to 20 changes. Also raised or flat cards and buttons, and soft or strong section colors |
 | Forms | Add, remove, reorder and edit fields, set required answers, and make new forms to place on any page |
 | Form entries | Every submission is stored with all its answers. Search, filter by form, set a status, reply, delete, and export to a spreadsheet |
 | Menus | Edit the main menu, the Services and Work panels with their pictures and text, and both footer lists |

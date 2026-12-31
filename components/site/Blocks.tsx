@@ -22,6 +22,16 @@ const siteOf = (x: Item): Site => ({ host: x.data.host || x.title, what: x.data.
 const iconsOf = (b: Block): string[] => (b.icons ?? []).map((x: any) => x.art);
 const mins = (v: string, or: number) => { const m = /^(\d{1,2}):(\d{2})$/.exec(v); return m ? +m[1] * 60 + +m[2] : or; };
 
+/** Each step of a list adds blocks to a small build. */
+const BUILDS = [[1, 1], [2, 1], [2, 2], [3, 2], [3, 3]];
+function Cubes({ level }: { level: number }) {
+  const [w, h] = BUILDS[Math.min(level, BUILDS.length - 1)], u = 22, a = u * 0.866, b = u / 2, list: [number, number, number][] = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let z = 0; z < w; z++) if (x === w - 1 || z === w - 1 || y === h - 1) list.push([x, y, z]);
+  if (level > 2) list.push([w - 2, h, w - 2]);
+  return <svg className="cbs" viewBox="0 -76 116 100" aria-hidden="true">{list.map(([x, y, z], i) => { const X = (x - z + w) * a, Y = (x + z - w + 1) * b - y * u, on = !level || (level > 2 ? y === h : x === w - 1 && z === w - 1 && y === h - 1), f = (d: string, c: string) => <path d={d} className={c} />;
+    return <g key={i} transform={`translate(${X.toFixed(1)} ${Y.toFixed(1)})`}><g className={on ? "cb on" : `cb t${(x * 2 + y + z) % 3}`} style={{ animationDelay: `${i * 45 + level * 90}ms` }}>{f(`M0 ${-u}L${a} ${-b}L0 0L${-a} ${-b}Z`, "c1")}{f(`M${-a} ${-b}L0 0V${u}L${-a} ${b}Z`, "c2")}{f(`M${a} ${-b}L0 0V${u}L${a} ${b}Z`, "c3")}</g></g>; })}</svg>;
+}
+
 export function Faq({ items, name }: { items: { q: string; a: string }[]; name: string }) {
   return <div className="fq">{items.map((f, i) => <details key={f.q + i} name={name} open={i === 0}><summary>{f.q}<Plus /></summary><p>{f.a}</p></details>)}</div>;
 }
@@ -46,6 +56,8 @@ function One({ b, every, s, crumb }: { b: Block } & Ctx) {
   const id = b.anchor || undefined, cls = b.inv ? "inv s" : "s", items: any[] = b.items ?? [], sites = sitesOf(every);
   const svcs = every.filter((x) => x.type === "service"), biz = s.business, head = <Head title={b.title} intro={b.intro} />;
   switch (b.type) {
+    case "blockHero": { const parts: any[] = b.steps ?? []; return <Scene as="section" kind="blocks" id={id} className="bks" shapes={[b.shape || "pile", ...parts.map((x) => x.shape || "pile")]}><div className="bks-w"><div className="gl bks-c" aria-hidden="true"><img src="/scene/blocks.webp" width={740} height={740} alt="" /></div></div>
+      <div className="bks-t"><div>{crumb}<h1 className="h1">{b.title}</h1><p className="lead quick">{b.intro}</p><Buttons list={b.buttons} /></div>{parts.map((x, i) => <div key={i}><h2 className="h2">{x.h}</h2><p className="lead">{x.text}</p>{x.link && x.href && <A href={x.href} className="go">{x.link} <Arr /></A>}</div>)}</div></Scene>; }
     case "toyHero": return <ToyHero before={b.before} after={b.after} intro={b.intro} items={b.items} buttons={b.buttons} />;
     case "iconHero": return <IconHead title={b.title} intro={b.intro} buttons={b.buttons} icons={iconsOf(b)} large={b.size === "large"} crumb={crumb} />;
     case "pageHero": return <section className="phs" id={id}><div>{crumb}<h1 className="h1">{b.title}</h1></div><div>{b.intro && <p className="lead">{b.intro}</p>}<Buttons list={b.buttons} /></div></section>;
@@ -80,7 +92,7 @@ function One({ b, every, s, crumb }: { b: Block } & Ctx) {
     case "pairs": return <section id={id} className={cls}>{head}<ul className="bgl">{items.map((x, i) => <li key={i}><h3>{x.h}</h3><p>{x.text}</p></li>)}</ul></section>;
     case "compare": return <section id={id} className={cls}><h2 className="h2" style={{ marginBottom: "clamp(36px, 4vw, 56px)" }}>{b.title}</h2><div className="ntx"><div><h3 className="h3">{b.left}</h3><Ticks list={b.leftList} /></div><div><h3 className="h3">{b.right}</h3><Ticks list={b.rightList} /></div></div></section>;
     case "split": return <section id={id} className={`${cls} ac`}><div><h2 className="h2">{b.title}</h2>{b.intro && <p className="lead" style={{ marginTop: 20 }}>{b.intro}</p>}</div><div>{b.text && <p className="lead">{b.text}</p>}<Ticks list={b.points} /><Buttons list={b.buttons} /></div></section>;
-    case "steps": return <section id={id} className={cls}>{head}<ol className="st4">{items.map((x, i) => <li key={i}><h3 className="h3">{x.h}</h3><p>{x.text}</p></li>)}</ol></section>;
+    case "steps": return <section id={id} className={cls}>{head}<ol className="st4">{items.map((x, i) => <li key={i}><Cubes level={i} /><h3 className="h3">{x.h}</h3><p>{x.text}</p></li>)}</ol></section>;
     case "stats": return b.title ? <section id={id} className={cls}>{head}<div className="nm">{items.map((x, i) => <div key={i}><b>{x.n}</b><p>{x.text}</p></div>)}</div></section> : <div id={id} className="cfx">{items.map((x, i) => <div key={i}><b>{x.n}</b><p>{x.text}</p></div>)}</div>;
     case "faq": return <section id={id} className={`${cls} sp2`}><div><h2 className="h2">{b.title}</h2>{b.intro && <p className="lead" style={{ margin: "18px 0 28px", maxWidth: "24em" }}>{b.intro}</p>}<Buttons list={b.buttons} from={1} style={{ marginTop: b.intro ? 0 : undefined }} /></div><Faq items={b.items} name={`f-${b.id}`} /></section>;
     case "answer": return <section id={id} className={`${cls} fdx`}><div><h2 className="h2" style={{ marginBottom: 24 }}>{b.title}</h2><p className="lead quick">{b.answer}</p><Html html={b.html} className="rt lead" /><Buttons list={b.buttons} /></div>{b.facts?.length > 0 && <dl className="fx0">{b.facts.map((f: any, i: number) => <div key={i}><dt>{f.k}</dt><dd>{f.href ? <A href={f.href}>{f.v}</A> : f.v}</dd></div>)}</dl>}</section>;
