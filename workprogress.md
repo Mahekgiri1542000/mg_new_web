@@ -23,6 +23,17 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### Clearer dashboard (31 December 2026)
+
+- New menu: one clear icon per item, form entries and alerts at the top, everything visible without scrolling on a normal laptop screen. On phones it opens from the header.
+- The dashboard starts with what needs attention, such as alerts being off, then messages and recent edits.
+- Lists have Edit and View buttons and a coloured dot for the status. On phones they show as cards instead of a cut-off table.
+- Main buttons are in the accent colour, delete confirmations are red, and Save stays visible on long pages (Menus and Settings).
+- Fixed: Search button under its box, labels and buttons touching on My account and Forms, buttons out of line.
+- Alerts: Email comes first, in three short steps. The mail server fields are hidden unless needed.
+- Checked: 40 admin tests, 56 views for accessibility in dark and light on computer and phone.
+- Found on the live site: Email under Alerts was off, which is why no email arrived.
+
 ### Two branded emails (31 December 2026)
 
 - Tested both live forms (project brief and chat): both send. No email arrived in the business mailbox, so email sending still has to be connected under Alerts on the live site.
