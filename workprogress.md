@@ -23,13 +23,16 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
-### Mountain climb on the home page (31 December 2026)
+### Moving sections from the updated design (31 December 2026)
 
-- Checked the design again. Only one part of the home page had changed: "How a project runs".
-- An orange ball now climbs a mountain past four flags while the visitor scrolls. A chat, a signed plan and a staging page appear on the way, and at the top the ball becomes the sun. Clicking a step sends the ball there.
-- On phones the mountain stays at the top while the steps scroll under it. Visitors who prefer less motion see the finished picture.
-- In the admin it is a choice under Pages, Home, Steps, Look. It needs exactly four steps; with another number the plain numbers show.
-- The old home page is saved under History.
+- Applied the owner's newest design to six pages: Home, AI solutions, Shopify, About, Contact and the GoHighLevel case study.
+- Home: "What we do" cards each play a small example. "Tools behind the work" is a board where visitors pick a job and swap GPT and Claude. "Selected work" is a slide show of six websites. "How a project runs" is a mountain climb.
+- AI solutions: visitors give a job to the robot and it prints the plan. "Is AI the right tool?" is a scale. "How we keep it safe" is four gates. Other cards have moving examples.
+- Shopify: moving service cards, and a shopping chat that fills in while the four steps are done.
+- About: moving cards. Contact: its own mountain climb. Case study: the four rules as gates.
+- Admin: every part is a Look on its section, with the older look still there. Cards have a "Moving example" and "Words in the example". The tool board has editable jobs and AI models.
+- Pages nobody edited are updated in full. Pages edited in the admin keep their own text and only get the new looks. Old versions are under History.
+- Checked: 34 accessibility views, menus, forms, chat, 40 admin tests, phone, tablet, light mode and reduced motion.
 - Not on the live site yet: waiting for the owner to say push.
 
 ### New logo, block story and raised buttons (31 December 2026)

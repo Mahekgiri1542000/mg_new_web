@@ -13,7 +13,14 @@ Everything the website and its admin can do. Update this file whenever a feature
 | AI solutions | Agent demo that waits for approval, with a live 3D robot that follows the mouse, thinks, celebrates and waves (also on the home page), job picker and example flows |
 | Shopify | Demo store where visitors switch parts on and off |
 | 3D block story | Home page opening: one set of blocks becomes a mountain, a robot, an automation, a shop, a dashboard and the logo while the visitor scrolls. Buttons jump between the parts. Text, links, shapes and order are edited under Pages, Home |
-| Mountain climb | A look for the Steps section with four steps: a ball climbs past flags while the visitor scrolls and becomes the sun. Used on the home page, can be used on any page |
+| Mountain climb | A look for the Steps section with four steps: a ball climbs past flags while the visitor scrolls and becomes the sun. Used on Home and Contact, with its own pictures on each |
+| Moving cards | A look for service cards, cards, rows and columns. Each card plays one of 20 small examples, chosen in the admin, with editable words |
+| Tool board | Visitors pick a job and see which tools do it in three steps, and can swap the AI model. Jobs are edited in the admin |
+| Website slides | A look for picked websites: one is open, the next opens by itself, with arrows and pause |
+| Robot job machine | On AI solutions: hand a job to the robot and it prints what we would build |
+| AI scale | A look for the two lists: visitors press the lines that are true and a scale shows if AI fits |
+| Gates | A look for four points: a ball rolls through and each gate opens |
+| AI shopping chat | A look for four ticks on Shopify: a product answer fills in step by step |
 | Moving logo | The logo builds itself when a page opens, moves every 6 seconds and jumps when pointed at. It stays still for visitors who prefer less motion |
 | Step builds | Each step of "How a project runs" has a small build that grows |
 | 3D scenes | Home, Shopify and about stories that change while scrolling. A still picture is shown to visitors who prefer less motion |

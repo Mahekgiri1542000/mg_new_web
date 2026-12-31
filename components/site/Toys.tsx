@@ -53,10 +53,29 @@ export function AgentDemo({ jobs, note }: { jobs: Job[]; note: string }) {
       {k > job.steps.length && <div className="ag-d"><small>{job.label}</small><p>{job.draft}</p>{ok ? <p className="ag-ok" role="status" style={{ margin: 0 }}><Tick />{job.ok}</p> : <button type="button" className="btn" onClick={() => setOk(true)}>{job.btn}</button>}</div>}</div></div></div>{note && <p className="mut" style={{ fontSize: 16, marginTop: 14 }}>{note}</p>}</div>;
 }
 
+/** Give a job to the robot: it takes the card and prints the plan. */
 export function JobPicker({ items, buttons }: { items: { n: string; h: string; text: string; connects: string; control: string }[]; buttons: Btn[] }) {
-  const [i, set] = useState(0), x = items[i]; if (!x) return null;
-  return <div className="pk"><div className="pk-l" role="group" aria-label="Choose a job">{items.map((t, k) => <button key={k} type="button" aria-pressed={k === i} onClick={() => set(k)}>{t.n}<Arr /></button>)}</div>
-    <div className="pk-r" aria-live="polite"><h3>{x.h}</h3><p className="lead">{x.text}</p><dl>{x.connects && <div><dt>Connects to</dt><dd>{x.connects}</dd></div>}{x.control && <div><dt>You stay in control</dt><dd>{x.control}</dd></div>}</dl><Buttons list={buttons} style={{ marginTop: 8 }} /></div></div>;
+  const [i, set] = useState(0), box = useRef<HTMLDivElement>(null), mood = useRef({ think: false, ok: false, hi: 0 }), tm = useRef<ReturnType<typeof setTimeout>[]>([]), next = useRef(0);
+  const [root] = useScene("robot", { bot: () => mood.current }), x = items[i];
+  useEffect(() => {
+    const el = box.current, ts = tm.current; if (!el) return;
+    const io = new IntersectionObserver((es) => { if (es[es.length - 1].isIntersecting) { io.disconnect(); if (!el.dataset.print && !el.dataset.eat) el.dataset.print = "true"; } }, { threshold: 0.35 }); io.observe(el);
+    return () => { io.disconnect(); ts.forEach(clearTimeout); };
+  }, []);
+  if (!x) return null;
+  const give = (k: number, b: HTMLButtonElement) => {
+    const el = box.current, to = el?.querySelector(".x-bt1"); if (next.current === k) return; next.current = k;
+    if (!el || !to || still()) return set(k);
+    tm.current.forEach(clearTimeout); tm.current.length = 0; el.querySelectorAll(".x-fly").forEach((o) => o.remove());
+    const R = el.getBoundingClientRect(), r = b.getBoundingClientRect(), t = to.getBoundingClientRect(), c = b.cloneNode(true) as HTMLButtonElement;
+    c.classList.add("x-fly"); c.removeAttribute("aria-pressed"); c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; Object.assign(c.style, { left: `${r.left - R.left}px`, top: `${r.top - R.top}px`, width: `${r.width}px` }); b.parentNode!.appendChild(c);
+    const dx = t.left + t.width / 2 - r.left - r.width / 2, dy = t.top + t.height * 0.72 - r.top - r.height / 2, css = getComputedStyle(el), look = { background: css.getPropertyValue("--hv"), color: css.getPropertyValue("--on") };
+    delete el.dataset.print; el.dataset.eat = "true"; mood.current = { ...mood.current, think: true, ok: false };
+    c.animate([{ transform: "none", ...look }, { transform: `translate(${dx * 0.5}px,${dy * 0.5 - 90}px) rotate(-7deg) scale(.8)`, ...look, offset: 0.5 }, { transform: `translate(${dx}px,${dy}px) rotate(5deg) scale(.12)`, ...look }], { duration: 720, easing: "cubic-bezier(.45,0,.5,1)", fill: "forwards" }).onfinish = () => c.remove();
+    tm.current.push(setTimeout(() => { set(k); delete el.dataset.eat; el.dataset.print = "true"; mood.current = { ...mood.current, think: false, ok: true }; tm.current.push(setTimeout(() => { mood.current = { ...mood.current, ok: false }; }, 1800)); }, 1450));
+  };
+  return <div ref={root as React.RefObject<HTMLDivElement>}><div className="x-jm" ref={box}><div className="x-jm-l" role="group" aria-label="Choose a job"><p>Hand over a job</p>{items.map((t, k) => <button key={k} type="button" aria-pressed={k === i} onClick={(e) => give(k, e.currentTarget)}>{t.n}<Arr /></button>)}</div>
+    <div className="x-jm-r"><button type="button" className="gl x-bt1" aria-label="Say hello to the robot" onClick={() => { mood.current = { ...mood.current, hi: performance.now() }; }}><Art k="bot" /></button><div className="x-jm-p"><i /></div><div className="x-jm-c" aria-live="polite"><div className="x-rc"><h3>{x.h}</h3><p>{x.text}</p>{x.connects && <div className="x-rl"><b>Connects to</b><ul>{x.connects.split(", ").map((c) => <li key={c}>{c[0].toUpperCase() + c.slice(1)}</li>)}</ul></div>}{x.control && <div className="x-rl"><b>You stay in control</b><p>{x.control}</p></div>}<Buttons list={buttons} /></div></div></div></div></div>;
 }
 
 export function FlowDemo({ flows }: { flows: { name: string; text: string; ok: string; steps: { t: string; art: string }[] }[] }) {
