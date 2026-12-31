@@ -33,7 +33,7 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 - Admin: every part is a Look on its section, with the older look still there. Cards have a "Moving example" and "Words in the example". The tool board has editable jobs and AI models.
 - Pages nobody edited are updated in full. Pages edited in the admin keep their own text and only get the new looks. Old versions are under History.
 - Checked: 34 accessibility views, menus, forms, chat, 40 admin tests, phone, tablet, light mode and reduced motion.
-- Not on the live site yet: waiting for the owner to say push.
+- Tested again and pushed to GitHub and the live test site when the owner asked (31 December 2026).
 
 ### New logo, block story and raised buttons (31 December 2026)
 
