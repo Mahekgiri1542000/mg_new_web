@@ -30,6 +30,7 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 - New email to the visitor: thank you, what happens next, what they picked, and buttons for WhatsApp and email.
 - Both follow the colours chosen under Design and work on phones. Both can be seen under Alerts. "Send a test" sends both.
 - The visitor email never repeats free text or a name with a link in it, and one address gets at most two a day, because bots use such forms to send adverts to strangers.
+- Live on the test site since 31 December 2026. Tested again there: both forms send, but no email arrives until the owner connects Email under Alerts.
 - The words of the visitor email are under Settings, Email to visitors, with a switch to turn it off.
 
 ### Moving sections from the updated design (31 December 2026)
