@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { allow } from "@/lib/db";
 import { getSettings } from "@/lib/content";
-import { fieldProblem } from "@/lib/forms";
+import { HAS_OPTIONS, fieldProblem } from "@/lib/forms";
 import { TOO_MANY, saveLead, visitorKey } from "@/lib/leads";
 import { answerFor, type Answer } from "@/lib/chat";
 
@@ -19,7 +19,7 @@ export async function sendLead(raw: unknown): Promise<{ ok: boolean; note: strin
   // Only fields that are in the form are kept. The label is saved with the answer, so old entries stay readable after edits.
   for (const q of def.fields) { const v = show(values[q.id]); if (q.id in col) col[q.id] = v; else if (v) { let k = q.label.replace(/, optional$/i, ""); while (k in extra) k += " "; extra[k] = v; } }
   if (!col.email) col.email = show(values[def.fields.find((q) => q.kind === "email")?.id ?? ""]);
-  if (!(await saveLead({ name: col.name || "Someone", email: col.email, company: col.company, message: col.message, kinds: col.kind ? [col.kind] : [], extra, form: def.name }, page ?? ""))) return { ok: false, note: TOO_MANY };
+  if (!(await saveLead({ name: col.name || "Someone", email: col.email, company: col.company, message: col.message, kinds: col.kind ? [col.kind] : [], extra, form: def.name, picked: def.fields.filter((q) => HAS_OPTIONS.includes(q.kind)).map((q): [string, string] => [q.label.replace(/, optional$/i, ""), show(values[q.id])]) }, page ?? ""))) return { ok: false, note: TOO_MANY };
   return { ok: true, note: def.done };
 }
 

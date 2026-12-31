@@ -13,6 +13,8 @@ Everything the website and its admin can do. Update this file whenever a feature
 | AI solutions | Agent demo that waits for approval, with a live 3D robot that follows the mouse, thinks, celebrates and waves (also on the home page), job picker and example flows |
 | Shopify | Demo store where visitors switch parts on and off |
 | 3D block story | Home page opening: one set of blocks becomes a mountain, a robot, an automation, a shop, a dashboard and the logo while the visitor scrolls. Buttons jump between the parts. Text, links, shapes and order are edited under Pages, Home |
+| Email to the team | A branded email for each form or chat message, with every answer and buttons to reply, open WhatsApp or call. Needs Email connected under Alerts |
+| Email to the visitor | A branded thank-you with the next steps. Words and on/off are under Settings, Email to visitors. A preview of both is under Alerts |
 | Mountain climb | A look for the Steps section with four steps: a ball climbs past flags while the visitor scrolls and becomes the sun. Used on Home and Contact, with its own pictures on each |
 | Moving cards | A look for service cards, cards, rows and columns. Each card plays one of 20 small examples, chosen in the admin, with editable words |
 | Tool board | Visitors pick a job and see which tools do it in three steps, and can swap the AI model. Jobs are edited in the admin |

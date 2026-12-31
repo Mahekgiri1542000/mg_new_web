@@ -52,3 +52,4 @@
 @media (max-width:700px){.tb{min-width:660px}.tb select.in{min-width:130px}}
 .adm label>small{display:block;margin:2px 0 6px}
 .adm .big>.fs>.ls>legend{font-family:var(--f-head);font-weight:700;font-size:23px;letter-spacing:-.025em;padding:0}.adm .big>.fs>.ls>small{display:block;margin:4px 0 14px}
+.mlh{margin:44px 0 0}.mlv{width:100%;height:760px;border:1px solid var(--line);background:#fff;display:block}

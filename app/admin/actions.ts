@@ -312,7 +312,7 @@ export async function tryAlert(kind: string): Promise<Result> {
   return guard("users", async (u) => {
     if (!isKind(kind)) return no("Unknown alert."); if (!(await allow(`alert-test:${u.id}`, 20, 36e5))) return no("Too many tests. Try again in an hour.");
     const a = await loadAlerts(), ready = kind === "email" ? a.email.host && a.email.to : kind === "telegram" ? a.telegram.chat : a.push.topic; if (!ready) return no("Set this up and save it first.");
-    const r = (await testAlert(a, kind))[kind]!; return r.ok ? yes("Test sent. Check that it arrived.") : no(r.note);
+    const r = (await testAlert(a, kind))[kind]!; return r.ok ? yes(kind === "email" ? "Two test emails sent: yours and the one visitors get. Check that they arrived." : "Test sent. Check that it arrived.") : no(r.note);
   });
 }
 export async function addRedirect(from: string, to: string): Promise<Result> {

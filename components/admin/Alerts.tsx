@@ -32,3 +32,8 @@ function Push({ v, l }: { v: V["push"]; l?: Last["push"] }) {
     {v.topic && <ol className="alo"><li>Install the free <Out href="https://ntfy.sh/">ntfy</Out> app on your phone.</li><li>Press + and subscribe to this name. Keep it private: <code className="m">{v.topic}</code></li><li>Send a test.</li></ol>}
     <div className="acts"><button type="button" className={`ab1 ${v.on ? "" : "on"}`} disabled={busy} onClick={() => act(() => A.saveAlert("push", { on: !v.on }))}>{v.on ? "Turn off" : "Turn on"}</button>{v.topic && <button type="button" className="ab1" disabled={busy} onClick={() => act(() => A.tryAlert("push"))}>Send a test</button>}</div><Note m={msg} /></section>;
 }
+/** Both emails, filled with an example. The frames can't run scripts. */
+export function MailViews({ team, visitor, on }: { team: { subject: string; html: string }; visitor: { subject: string; html: string }; on: boolean }) {
+  const one = (h: string, note: React.ReactNode, m: { subject: string; html: string }) => <section className="card"><h2 className="h3">{h}</h2><p>{note}</p><p>Subject: <b>{m.subject}</b></p><iframe className="mlv" sandbox="" title={`${h}, example`} srcDoc={m.html} /></section>;
+  return <><h2 className="mlh">How the emails look</h2><div className="alg">{one("Email to you", "Arrives when someone sends a form or a chat message.", team)}{one("Email to the visitor", <>{on ? "Sent right after their message. " : "Turned off. "}Change the words under <a href="/admin/settings/">Settings</a>, Email to visitors.</>, visitor)}</div></>;
+}

@@ -11,6 +11,6 @@ export const TOO_MANY = "Too many messages in a short time. Please try again in 
 export async function saveLead(d: Lead, page: string) {
   if (!(await allow(`lead:${await visitorKey()}`, 5, 36e5))) return false;
   await run("INSERT INTO leads(name,email,company,kinds,message,extra,page,form,created_at) VALUES(?,?,?,?,?,?,?,?,?)", [d.name, d.email, d.company ?? "", d.kinds.join(", "), d.message, JSON.stringify(d.extra ?? {}), page, d.form, Date.now()]);
-  after(() => notifyLead(d).catch((e) => console.error("Message saved, but the alerts failed:", e?.message)));
+  after(() => notifyLead(d, page).catch((e) => console.error("Message saved, but the alerts failed:", e?.message)));
   return true;
 }
