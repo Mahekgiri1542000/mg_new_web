@@ -25,6 +25,7 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ### New dashboard design (31 December 2026)
 
+- Live on the Hostinger test site since 31 December 2026 (`9253c3b`), checked there after the push.
 - A dark side panel in both light and dark mode replaces the top bar, so every screen has more room.
 - Find anything (Ctrl K): jump to any page, post, service or screen. It still warns about unsaved edits.
 - Start page: messages waiting for an answer come first and can be read there, with the 30-day chart beside the number. Page counts have a plus button to add a new one.
