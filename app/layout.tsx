@@ -25,7 +25,7 @@ const FONT_VARS = [jakarta, inter, archivo, jetbrains, manrope, grotesk, bricola
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getSettings();
-  return { metadataBase: new URL(SITE), title: "Mahekgiri", icons: { icon: "/icon.svg" }, verification: { google: seo.google || undefined, other: seo.bing ? { "msvalidate.01": seo.bing } : undefined } };
+  return { metadataBase: new URL(SITE), title: "Mahekgiri", icons: { icon: [{ url: "/favicon.ico", sizes: "32x32 48x48" }, { url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/apple-touch-icon.png" }, verification: { google: seo.google || undefined, other: seo.bing ? { "msvalidate.01": seo.bing } : undefined } };
 }
 export async function generateViewport(): Promise<Viewport> {
   const t = cleanTheme((await getSettings()).theme);

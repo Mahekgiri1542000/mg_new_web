@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import type { Item } from "@/lib/content";
 import type { Settings } from "@/lib/settings";
 import { hasHero } from "@/lib/schema";
-import { abs, crumbs, schemaFor, sitesOf, topicPosts } from "@/lib/seo";
+import { abs, crumbs, guidesFor, pairsOf, schemaFor, similarWork, sitesOf, topicPosts } from "@/lib/seo";
 import { A, Arr, Art, Mark } from "./A";
 import { Blocks, Faq, Head, IconHead, cardsOf, day, placesOf } from "./Blocks";
 import { Cover, PostCards } from "./BlogIndex";
@@ -38,19 +38,24 @@ export function View({ i, every, s }: { i: Item; every: Item[]; s: Settings }) {
       {d.faq?.length > 0 && <section className="inv s sp2"><div><h2 className="h2">Quick answers</h2><p className="lead" style={{ marginTop: 16 }}>{d.faq.length === 2 ? "Two questions" : "Questions"} people ask about {d.name === "WordPress" ? "WordPress sites" : d.name}.</p></div><Faq items={d.faq} name="topic" /></section>}</>;
   } else if (i.type === "work" && !hasHero(d.blocks)) {
     const sites = sitesOf(every), next = sites[(sites.findIndex((x) => x.id === i.id) + 1) % Math.max(1, sites.length)];
+    const like = similarWork(i, every), craft = every.find((x) => x.type === "service" && x.slug === (/elementor/i.test(`${i.title} ${d.stack} ${d.what}`) ? "elementor-divi" : "wordpress-development"));
     const facts = [["Client", d.clientName], ["Industry", d.cat], ["Place", d.place], ["Role", d.role], ["Built with", d.stack]].filter((x) => x[1]);
     body = <article><section className="phs"><div><Crumbs i={i} every={every} /><h1 className="h1">{i.title}</h1></div><div><p className="lead quick">{d.what}</p>{d.url && <div className="cta"><a href={d.url} className="btn" rel="noopener">Visit {d.host} <Arr /></a></div>}</div></section>
       {d.image && <div className="pimg"><img src={d.image} alt={d.alt || `Home page of ${d.host}`} fetchPriority="high" /></div>}
       {(d.problem?.length > 0 || facts.length > 0) && <section className="inv s fdx"><div>{d.problem?.length > 0 && <><h2 className="h2" style={{ marginBottom: 24 }}>The problem</h2>{d.problem.map((x: string, n: number) => <p key={n} className="lead">{x}</p>)}</>}</div>{facts.length > 0 && <dl className="fx0">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}</section>}
       {d.steps?.length > 0 && <section className="s"><Head title="The approach" /><ol className="apr">{d.steps.map((x: string, n: number) => <li key={n}><b aria-hidden="true">{n + 1}</b><p>{x}</p></li>)}</ol></section>}
       <Blocks blocks={d.blocks} {...c} />
+      {(like.length > 0 || craft) && <nav className="s rln" aria-label="Related pages"><h2 className="h3">See also</h2><div className="tabs">{craft && <A href={craft.path}>{craft.title}</A>}{like.map((x) => <A key={x.id} href={x.path}>{x.data.story ? x.title : x.title.split(":")[0]}</A>)}</div></nav>}
       {next && next.id !== i.id && <section className="inv s sv9"><div><p className="meta0">Next project</p><h2 className="h2 brk">{next.data.host}</h2></div><div className="cta"><A className="btn" href={next.path}>See it <Arr /></A><A className="btn ln" href="/work/">All projects</A></div></section>}</article>;
   } else if (i.type === "service" || i.type === "location") {
     const near = every.filter((x) => x.type === "location" && x.id !== i.id && (i.type === "service" ? x.data.service === i.slug : x.slug.split("/")[0] === i.slug.split("/")[0]));
     const base = i.type === "location" && d.service ? every.find((x) => x.type === "service" && x.slug === d.service) : null, own = hasHero(d.blocks);
+    const key = i.type === "service" ? i.slug : d.level === "service" ? d.service : "", guides = key ? guidesFor(key, every) : [], pairs = i.type === "service" ? pairsOf(key, every) : [], cards = guides.length ? cardsOf(every) : [], dark = (d.blocks ?? []).filter((b: any) => !b.hidden).at(-1)?.inv;
     body = <>{!own && <IconHead title={i.title} intro={d.answer} icons={[d.art || base?.data.art || "blocks"]} crumb={<Crumbs i={i} every={every} />} buttons={[...ask, { label: "See our work", href: "/work/" }]} />}
       <Blocks blocks={d.blocks} {...c} />
       {i.type === "location" && d.level !== "service" && <section className={(d.blocks ?? []).filter((b: any) => !b.hidden).length % 2 ? "s" : "inv s"}><Head title={`Every service in ${d.place}`} intro="One team for all of it. Pick a service to see what is included." /><div className="cg">{(placesOf(every).find((x) => x.path === `/${i.slug.split("/")[0]}/`)?.services ?? []).map((x) => <A key={x.name} href={x.path} className="card"><Art k={x.art} className="i3" /><h3 className="h3">{x.name}</h3><p>{x.tip}</p></A>)}</div></section>}
+      {guides.length > 0 && <section className={dark ? "s" : "inv s"}><div className="hd"><h2 className="h2">Guides on this</h2><p className="lead">Short answers to read before you decide. <A href="/blog/" className="lnk">See all guides</A></p></div><PostCards cards={guides.map((x) => cards.find((k) => k.id === x.id)!)} /></section>}
+      {pairs.length > 0 && <nav className="s rln" aria-label="Related services"><h2 className="h3">Often built together</h2><div className="tabs">{pairs.map((x) => <A key={x.id} href={x.path}>{x.title}</A>)}</div></nav>}
       {(near.length > 0 || base) && <nav className="s rln" aria-label="Related pages"><h2 className="h3">{i.type === "service" ? "Local pages for this service" : "Related pages"}</h2><div className="tabs">{base && <A href={base.path}>{base.data.name}</A>}{near.map((x) => <A key={x.id} href={x.path}>{x.title}</A>)}</div></nav>}</>;
   } else body = <Blocks blocks={d.blocks} {...c} crumb={i.path.split("/").filter(Boolean).length > 1 ? <Crumbs i={i} every={every} /> : undefined} />;
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaFor(i, every, s) }} />{body}</>;

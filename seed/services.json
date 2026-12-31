@@ -3,9 +3,9 @@
   "slug": "wordpress-development",
   "title": "Custom WordPress development",
   "seo": {
-   "title": "Custom WordPress development | Mahekgiri",
-   "description": "Custom WordPress themes and plugins built with ACF Flexible Content, so your team can edit every page. By Mahekgiri, a web agency in Rajkot, India.",
-   "keyword": "Custom WordPress builds"
+   "title": "Custom WordPress Development Agency | Mahekgiri",
+   "description": "Custom WordPress themes and plugins built with ACF Flexible Content, so your team can edit every page. By a web agency in Rajkot, India.",
+   "keyword": "custom WordPress development"
   },
   "data": {
    "name": "WordPress",
@@ -39,6 +39,57 @@
      ]
     },
     {
+     "type": "compare",
+     "title": "Is a custom build right for you?",
+     "intro": "A custom theme costs more at the start than a bought one. It pays off when these lines sound like you.",
+     "left": "A good fit",
+     "leftList": [
+      "Your site brings in leads or sales, so speed matters",
+      "Several people edit pages and layouts must stay tidy",
+      "You need content types of your own, such as services, staff or projects",
+      "Your current theme is slow, or nobody dares to update it"
+     ],
+     "right": "Better served by something simpler",
+     "rightList": [
+      "You need a one-page site this week",
+      "The content changes once a year",
+      "A ready-made theme already does all you need"
+     ],
+     "inv": false
+    },
+    {
+     "type": "pairs",
+     "title": "What is included, in detail",
+     "intro": "The parts of a custom WordPress project, so you can compare quotes line by line.",
+     "items": [
+      {
+       "h": "Theme development",
+       "text": "We write the theme from your design with PHP, CSS and only the JavaScript a page needs. There is no page-builder layer underneath, so the browser downloads less and the page is easier to keep fast."
+      },
+      {
+       "h": "Flexible sections",
+       "text": "Each part of the design becomes a named section in ACF Flexible Content. Editors add, reorder and hide sections, and the design holds together because spacing and type are fixed in the theme."
+      },
+      {
+       "h": "Plugin development",
+       "text": "When no ready-made plugin does the job well, we write a small one. Our founder also makes MG True Backup, a plugin in the official WordPress directory, so publishing and maintaining plugins is familiar work."
+      },
+      {
+       "h": "Moving your content",
+       "text": "Pages, posts, images and search titles are carried over from the old site. Addresses stay the same where possible, and the ones that change get a permanent redirect."
+      },
+      {
+       "h": "Speed and search basics",
+       "text": "Images in the right size, caching, clean headings, structured data and a sitemap are part of the build, not an extra after launch."
+      },
+      {
+       "h": "Handover",
+       "text": "You get the code, the accounts and a walk through the editor. Every field is named so your team can work without asking us."
+      }
+     ],
+     "inv": true
+    },
+    {
      "type": "steps",
      "title": "How it runs",
      "intro": "The same pipeline we follow on every build, so nothing ships by surprise.",
@@ -59,11 +110,38 @@
        "h": "Review and launch",
        "text": "Checks for speed, SEO and coding standards, then launch and handover."
       }
-     ]
+     ],
+     "inv": false
+    },
+    {
+     "type": "workPicks",
+     "title": "Websites by our founder",
+     "intro": "Live sites built before the agency started. Open one to read the problem and the approach.",
+     "items": [
+      {
+       "site": "seraphimsupercars.com"
+      },
+      {
+       "site": "focusnorthacademy.com"
+      },
+      {
+       "site": "gothamride.com"
+      },
+      {
+       "site": "springbranchac.com"
+      }
+     ],
+     "buttons": [
+      {
+       "label": "See all work",
+       "href": "/work/"
+      }
+     ],
+     "inv": true
     },
     {
      "type": "faq",
-     "inv": true,
+     "inv": false,
      "title": "Common questions",
      "intro": "Anything else? Just send a message.",
      "items": [
@@ -78,6 +156,18 @@
       {
        "q": "Can you take over an existing WordPress site?",
        "a": "Yes. We start with a review of the theme, plugins and hosting, then tell you what to keep, fix or rebuild before any work begins."
+      },
+      {
+       "q": "How long does a custom WordPress website take?",
+       "a": "It depends mostly on the number of different page layouts, not the number of pages. We count the layouts and special features during scoping and put the timeline in the written proposal, so you know the dates before you agree."
+      },
+      {
+       "q": "Will my Google rankings survive a rebuild?",
+       "a": "Usually, when addresses, titles and useful content are kept and changed addresses are redirected. Some movement in the first weeks is normal. We list every existing address before the build so none is forgotten."
+      },
+      {
+       "q": "Can you build a WooCommerce shop?",
+       "a": "Yes. For a shop that sells a small range beside a content site, WooCommerce works well. For a business that is mainly a shop, we often suggest Shopify, because hosting, updates and checkout security are handled for you."
       }
      ]
     }
@@ -88,9 +178,9 @@
   "slug": "figma-to-wordpress",
   "title": "Figma to WordPress conversion",
   "seo": {
-   "title": "Figma to WordPress conversion | Mahekgiri",
-   "description": "Figma and PSD to WordPress conversion: pixel-perfect, responsive and easy to edit. White-label friendly for agencies.",
-   "keyword": "Figma / PSD → WordPress"
+   "title": "Figma to WordPress Conversion Service | Mahekgiri",
+   "description": "Figma and PSD to WordPress conversion: pixel-perfect, responsive and easy to edit. White-label friendly for design agencies.",
+   "keyword": "Figma to WordPress"
   },
   "data": {
    "name": "Figma to WordPress",
@@ -122,31 +212,109 @@
      ]
     },
     {
-     "type": "steps",
-     "title": "How it runs",
-     "intro": "The same pipeline we follow on every build, so nothing ships by surprise.",
+     "type": "compare",
+     "title": "Is this what you need?",
+     "intro": "",
+     "left": "A good fit",
+     "leftList": [
+      "Your design is finished, or close to it",
+      "You are an agency with more designs than developers",
+      "You want the live site to match the file, not roughly follow it",
+      "Your client must be able to edit the result"
+     ],
+     "right": "Not yet",
+     "rightList": [
+      "There is no design, only an idea",
+      "The design still changes every week",
+      "You want to keep a theme and only change colours"
+     ],
+     "inv": false
+    },
+    {
+     "type": "pairs",
+     "title": "How a design file becomes a website",
+     "intro": "Most problems in a conversion come from questions nobody asked early. This is how we handle them.",
      "items": [
       {
-       "h": "Brief",
-       "text": "You send the goal, a link or a design file. We reply within 1 working day with questions."
+       "h": "Reading the file first",
+       "text": "We check fonts, colour styles, spacing and components before writing code. If two buttons differ by two pixels, we ask which one is right instead of building both."
+      },
+      {
+       "h": "The sizes between",
+       "text": "Design files usually show one phone and one desktop width. We work out the sizes between them, so a small laptop or a tablet gets a layout that was planned."
+      },
+      {
+       "h": "States and long text",
+       "text": "Menus, form errors, hover, focus and empty results are built too. We also test with a very long title and a missing image, because real content is never as neat as the design."
+      },
+      {
+       "h": "Editable, but safe",
+       "text": "Each section turns into fields for text, images and links. Editors can change the content without breaking the spacing your designer chose."
+      },
+      {
+       "h": "Fonts and images",
+       "text": "Fonts are loaded in a way that avoids jumping text, and images are exported in modern formats at the size they appear."
+      },
+      {
+       "h": "White-label work",
+       "text": "We can work in your repository, your staging site and your project tool, under your name and with an NDA."
+      }
+     ],
+     "inv": true
+    },
+    {
+     "type": "steps",
+     "title": "How it runs",
+     "intro": "Four steps, with a clear answer at the end of each one.",
+     "items": [
+      {
+       "h": "Send the file",
+       "text": "You share the Figma link with view access. We go through it and list every layout, state and missing screen."
       },
       {
        "h": "Scope and price",
-       "text": "A written proposal with scope, timeline and price. Work starts once we agree."
+       "text": "You get a written list of sections and templates with a price and timeline. Work starts once we agree."
       },
       {
        "h": "Build on staging",
-       "text": "You see progress on a private staging copy and comment as it takes shape."
+       "text": "Sections appear on a private staging site, so your designer can compare them with the file as we go."
       },
       {
-       "h": "Review and launch",
-       "text": "Checks for speed, SEO and coding standards, then launch and handover."
+       "h": "Check and hand over",
+       "text": "We check every breakpoint and browser, fix the notes, then launch or pass the theme to your team."
       }
-     ]
+     ],
+     "inv": false
+    },
+    {
+     "type": "workPicks",
+     "title": "Websites by our founder",
+     "intro": "Live sites built before the agency started. Open one to read the problem and the approach.",
+     "items": [
+      {
+       "site": "metaledgepro.com"
+      },
+      {
+       "site": "stylebitestaging.com"
+      },
+      {
+       "site": "physiomaxwellness.ca"
+      },
+      {
+       "site": "futurimmobilier.ca"
+      }
+     ],
+     "buttons": [
+      {
+       "label": "See all work",
+       "href": "/work/"
+      }
+     ],
+     "inv": true
     },
     {
      "type": "faq",
-     "inv": true,
+     "inv": false,
      "title": "Common questions",
      "intro": "Anything else? Just send a message.",
      "items": [
@@ -161,6 +329,18 @@
       {
        "q": "Which builder do you use?",
        "a": "Usually a hand-coded theme with ACF Flexible Content. If your client needs a visual builder, we can deliver in Elementor, Divi or Gutenberg instead."
+      },
+      {
+       "q": "How accurate is a pixel-perfect conversion?",
+       "a": "Spacing, type sizes, colours and states match the file at the widths it shows. Browsers draw text a little differently from Figma, so we compare screens side by side and agree on anything that cannot be identical."
+      },
+      {
+       "q": "Can you convert Adobe XD or PSD files?",
+       "a": "Yes. Any file that shows sizes, fonts and colours works. Figma is quickest because spacing and styles can be read directly."
+      },
+      {
+       "q": "Do you add animations from the design?",
+       "a": "Yes, when they are described or shown in a prototype. We keep them light and switch them off for visitors who ask their device for less motion."
       }
      ]
     }
@@ -171,9 +351,9 @@
   "slug": "elementor-divi",
   "title": "Elementor and Divi websites",
   "seo": {
-   "title": "Elementor and Divi websites | Mahekgiri",
-   "description": "Elementor and Divi websites with clean structure, global styles and pages your own team can edit.",
-   "keyword": "Elementor & Divi builds"
+   "title": "Elementor & Divi Website Development | Mahekgiri",
+   "description": "Elementor and Divi websites with clean structure, global styles and few add-ons, so your own team can change pages without slowing them down.",
+   "keyword": "Elementor and Divi development"
   },
   "data": {
    "name": "Elementor & Divi",
@@ -205,6 +385,57 @@
      ]
     },
     {
+     "type": "compare",
+     "title": "Is a page builder right for you?",
+     "intro": "",
+     "left": "A good fit",
+     "leftList": [
+      "Your team changes layouts often, not only text",
+      "You make landing pages for campaigns",
+      "You already know Elementor or Divi and like it",
+      "You want new pages without waiting for a developer"
+     ],
+     "right": "A custom theme fits better when",
+     "rightList": [
+      "Speed matters more than layout freedom",
+      "Many people edit and the design keeps drifting",
+      "You need complex content types or approval steps"
+     ],
+     "inv": false
+    },
+    {
+     "type": "pairs",
+     "title": "What we do on a builder project",
+     "intro": "Elementor and Divi can be quick and tidy. It depends on how the site is set up in the first days.",
+     "items": [
+      {
+       "h": "A design system first",
+       "text": "Colours, type, buttons and spacing are saved as global styles. Change one and it changes everywhere, so page forty looks like page one."
+      },
+      {
+       "h": "Templates for real pages",
+       "text": "Header, footer, blog post, service page and landing page are built as templates. Your team starts from these and fills in the content."
+      },
+      {
+       "h": "Fewer add-ons",
+       "text": "Each add-on loads its own code and needs its own updates. We use the builder's own parts first and write a small piece of code when an add-on would be too heavy."
+      },
+      {
+       "h": "Speed work",
+       "text": "We resize images, limit fonts, remove unused widgets and set up caching. We measure before and after on a phone connection, because that is where builder sites struggle."
+      },
+      {
+       "h": "Fixing an existing site",
+       "text": "Slow or messy builder sites can often be saved. We look at what loads, what is no longer used and what breaks on phones, then fix the largest causes first."
+      },
+      {
+       "h": "Training for your team",
+       "text": "You get a short walk through the templates and rules, so the site stays consistent after we leave."
+      }
+     ],
+     "inv": true
+    },
+    {
      "type": "steps",
      "title": "How it runs",
      "intro": "The same pipeline we follow on every build, so nothing ships by surprise.",
@@ -225,7 +456,8 @@
        "h": "Review and launch",
        "text": "Checks for speed, SEO and coding standards, then launch and handover."
       }
-     ]
+     ],
+     "inv": false
     },
     {
      "type": "faq",
@@ -244,6 +476,18 @@
       {
        "q": "Can you move us from Divi to Elementor?",
        "a": "Yes. Builder layouts do not convert automatically, so pages are rebuilt. Your content, addresses and SEO data are carried over."
+      },
+      {
+       "q": "Is Elementor bad for SEO?",
+       "a": "No. Google ranks pages, not builders. Problems come from heavy pages, skipped heading levels and too many add-ons, and all three can be avoided or fixed."
+      },
+      {
+       "q": "Do I need Elementor Pro?",
+       "a": "For most business sites, yes, because theme templates and forms are part of the paid version. The licence is bought in your name, so it stays yours."
+      },
+      {
+       "q": "Can you keep our builder and only fix the design?",
+       "a": "Yes. If the structure is sound, we clean up the global styles and templates and leave the content in place. If it is not, we say so before you spend money on it."
       }
      ]
     }
@@ -254,9 +498,9 @@
   "slug": "custom-cms",
   "title": "Custom CRM and CMS development",
   "seo": {
-   "title": "Custom CRM & CMS Development | Mahekgiri",
+   "title": "Custom CRM & CMS Development Company | Mahekgiri",
    "description": "Custom CRM and CMS development built around your clients, content, roles and approvals, with AI summaries and an API for your other tools.",
-   "keyword": "Custom CMS development"
+   "keyword": "custom CRM and CMS development"
   },
   "data": {
    "name": "Custom CRM & CMS",
@@ -288,27 +532,79 @@
      ]
     },
     {
-     "type": "steps",
-     "title": "How it runs",
-     "intro": "The same pipeline we follow on every build, so nothing ships by surprise.",
+     "type": "compare",
+     "title": "Do you need a custom system?",
+     "intro": "Ready-made tools are good, and often the right answer. These are the signs that you have outgrown them.",
+     "left": "Signs you have",
+     "leftList": [
+      "People copy the same data between two or three tools",
+      "You pay for a large tool and use a tenth of it",
+      "Your approval steps do not fit any setting",
+      "Reports are built by hand every month"
+     ],
+     "right": "Signs you have not",
+     "rightList": [
+      "A ready-made CRM does most of what you need",
+      "The process changes every few weeks",
+      "Only one person will use the system"
+     ],
+     "inv": false
+    },
+    {
+     "type": "pairs",
+     "title": "What we can build into it",
+     "intro": "You choose the parts. Most first versions need three or four of these.",
      "items": [
       {
-       "h": "Brief",
-       "text": "You send the goal, a link or a design file. We reply within 1 working day with questions."
+       "h": "Clients and deals",
+       "text": "One record per client with contacts, notes, files and history, and a pipeline with the stages your team really uses."
       },
       {
-       "h": "Scope and price",
-       "text": "A written proposal with scope, timeline and price. Work starts once we agree."
+       "h": "Content and publishing",
+       "text": "Drafts, review, approval and scheduling for pages, products or documents, with older versions kept so a mistake can be undone."
       },
       {
-       "h": "Build on staging",
-       "text": "You see progress on a private staging copy and comment as it takes shape."
+       "h": "Roles and permissions",
+       "text": "Each person sees only what they need. Sensitive actions can require a second person."
       },
       {
-       "h": "Review and launch",
-       "text": "Checks for speed, SEO and coding standards, then launch and handover."
+       "h": "AI where it helps",
+       "text": "Short summaries of long threads, suggested replies and search across your documents. A person approves before anything goes out."
+      },
+      {
+       "h": "Connections",
+       "text": "An API links the system with your website, accounting, email or WhatsApp, so data is typed once."
+      },
+      {
+       "h": "Reports",
+       "text": "The few numbers you check every week, on one screen, with an export for everything else."
       }
-     ]
+     ],
+     "inv": true
+    },
+    {
+     "type": "steps",
+     "title": "How it runs",
+     "intro": "Four steps, with a clear answer at the end of each one.",
+     "items": [
+      {
+       "h": "Watch the work",
+       "text": "You show us how a client or a piece of content moves through your team today, including the spreadsheet everyone keeps."
+      },
+      {
+       "h": "Map and price",
+       "text": "We draw the screens, roles and rules, then send a written scope with timeline and price."
+      },
+      {
+       "h": "Build in parts",
+       "text": "The part you need most comes first, on a private copy with your real examples. You try it and we adjust."
+      },
+      {
+       "h": "Move and train",
+       "text": "Old data is checked and moved, your team gets a walk through, and we stay close during the first weeks."
+      }
+     ],
+     "inv": false
     },
     {
      "type": "faq",
@@ -323,6 +619,18 @@
       {
        "q": "Who owns the code?",
        "a": "Ownership is agreed in the written proposal before work starts, along with hosting and handover."
+      },
+      {
+       "q": "How much does a custom CRM cost?",
+       "a": "It depends on the number of screens, roles and connections. We keep the first version small, price it in writing before work starts, and let real use decide what is added. That costs less than building every idea at once."
+      },
+      {
+       "q": "Can you move our data from spreadsheets or another CRM?",
+       "a": "Yes. We do a test run first, show you what does not match, such as double contacts or missing fields, and agree on the rules before the final move."
+      },
+      {
+       "q": "Is our data safe in a custom system?",
+       "a": "It is built with hashed passwords, two-step sign-in, permissions, backups and an activity log. Hosting is in your name, in a region you choose."
       }
      ]
     }
@@ -333,9 +641,9 @@
   "slug": "saas-development",
   "title": "SaaS development",
   "seo": {
-   "title": "SaaS development | Mahekgiri",
-   "description": "SaaS development with user accounts, dashboards and API integrations, starting from the smallest version people can use.",
-   "keyword": "SaaS-based solutions"
+   "title": "SaaS & Web App Development Company | Mahekgiri",
+   "description": "SaaS and web app development with user accounts, dashboards and API integrations, starting from the smallest version real people can use.",
+   "keyword": "SaaS development"
   },
   "data": {
    "name": "SaaS & web apps",
@@ -367,27 +675,79 @@
      ]
     },
     {
-     "type": "steps",
-     "title": "How it runs",
-     "intro": "The same pipeline we follow on every build, so nothing ships by surprise.",
+     "type": "compare",
+     "title": "Are you ready to build?",
+     "intro": "",
+     "left": "Good signs",
+     "leftList": [
+      "You know people who have the problem today",
+      "They already pay for a worse way to solve it",
+      "You can name the one thing version one must do",
+      "Someone on your side can decide quickly"
+     ],
+     "right": "Wait a little when",
+     "rightList": [
+      "The idea needs ten features before it is useful",
+      "Nobody outside your team has seen it",
+      "A no-code test could answer the main question first"
+     ],
+     "inv": false
+    },
+    {
+     "type": "pairs",
+     "title": "The parts of a web app",
+     "intro": "Most products share the same base. Building it carefully once saves trouble later.",
      "items": [
       {
-       "h": "Brief",
-       "text": "You send the goal, a link or a design file. We reply within 1 working day with questions."
+       "h": "Accounts and teams",
+       "text": "Sign-up, sign-in, password reset, invitations and roles, with two-step sign-in where it matters."
       },
       {
-       "h": "Scope and price",
-       "text": "A written proposal with scope, timeline and price. Work starts once we agree."
+       "h": "Billing",
+       "text": "Plans, trials, invoices and failed payments through a payment provider. Card details never touch your server."
       },
       {
-       "h": "Build on staging",
-       "text": "You see progress on a private staging copy and comment as it takes shape."
+       "h": "Dashboard",
+       "text": "The first screen shows what the user came for. We plan it from their questions, not from the data that happens to exist."
       },
       {
-       "h": "Review and launch",
-       "text": "Checks for speed, SEO and coding standards, then launch and handover."
+       "h": "Integrations",
+       "text": "Connections with the tools your users already have, by API or webhook, with clear messages when the other side is down."
+      },
+      {
+       "h": "AI features",
+       "text": "Search, summaries, drafts or an assistant inside the product, with limits on cost and a clear way to correct it."
+      },
+      {
+       "h": "Running it",
+       "text": "Backups, error alerts, activity logs and a staging copy, so updates are tested before your users see them."
       }
-     ]
+     ],
+     "inv": true
+    },
+    {
+     "type": "steps",
+     "title": "How it runs",
+     "intro": "Four steps, with a clear answer at the end of each one.",
+     "items": [
+      {
+       "h": "Find the one job",
+       "text": "We talk about who the user is and the one job the product must do better than a spreadsheet."
+      },
+      {
+       "h": "Plan version one",
+       "text": "You get a list of screens, what is in, what waits, and a price and timeline in writing."
+      },
+      {
+       "h": "Build and try",
+       "text": "New parts arrive on a private address, so you can click through them and show them to early users."
+      },
+      {
+       "h": "Launch and learn",
+       "text": "We launch, watch how people use it, and plan the next step from what they do."
+      }
+     ],
+     "inv": false
     },
     {
      "type": "faq",
@@ -402,6 +762,18 @@
       {
        "q": "Can it connect to our CRM?",
        "a": "Yes, if the CRM has an API. We check the API and its limits during scoping, before you commit."
+      },
+      {
+       "q": "How much does it cost to build a SaaS product?",
+       "a": "It depends on the number of screens, roles and integrations in version one. We help you cut the list to what early users need, then give a written price for exactly that list."
+      },
+      {
+       "q": "Can you continue an app someone else started?",
+       "a": "Often, yes. We review the code, the hosting and the open problems first, then tell you what to keep and what to rebuild. The same goes for apps made with AI tools."
+      },
+      {
+       "q": "Who owns the code and the accounts?",
+       "a": "Ownership is written into the proposal before work starts. Hosting, domain and payment accounts are opened in your name."
       }
      ]
     }
@@ -412,9 +784,9 @@
   "slug": "seo",
   "title": "SEO, AEO and GEO services",
   "seo": {
-   "title": "SEO, AEO and GEO services | Mahekgiri",
-   "description": "SEO, AEO and GEO services: technical SEO, Core Web Vitals, direct answers and structured data for Google and AI search.",
-   "keyword": "SEO & site speed"
+   "title": "SEO, AEO & GEO Services for AI Search | Mahekgiri",
+   "description": "SEO, AEO and GEO services: technical SEO, Core Web Vitals, direct answers and structured data for Google, ChatGPT and other AI search.",
+   "keyword": "SEO, AEO and GEO services"
   },
   "data": {
    "name": "SEO, AEO & GEO",
@@ -448,27 +820,83 @@
      ]
     },
     {
-     "type": "steps",
-     "title": "How it runs",
-     "intro": "The same pipeline we follow on every build, so nothing ships by surprise.",
+     "type": "compare",
+     "title": "Is SEO the right spend now?",
+     "intro": "",
+     "left": "A good fit",
+     "leftList": [
+      "People already search for what you sell",
+      "Your site is indexed but stuck on page two or lower",
+      "Competitors are named in AI answers and you are not",
+      "You can wait months, not days"
+     ],
+     "right": "Start with something else when",
+     "rightList": [
+      "You need leads this week. Ads are quicker",
+      "The offer or the website will change soon",
+      "Nobody searches for it yet"
+     ],
+     "inv": false
+    },
+    {
+     "type": "pairs",
+     "title": "What we work on",
+     "intro": "Search engines and AI tools look for the same thing: a page they can read, understand and trust.",
      "items": [
       {
-       "h": "Brief",
-       "text": "You send the goal, a link or a design file. We reply within 1 working day with questions."
+       "h": "Crawling and indexing",
+       "text": "Sitemaps, robots rules, canonical addresses, redirects and error pages. If Google cannot reach a page, nothing else on it counts."
       },
       {
-       "h": "Scope and price",
-       "text": "A written proposal with scope, timeline and price. Work starts once we agree."
+       "h": "Speed and Core Web Vitals",
+       "text": "Loading, response and layout stability on real phones. We fix the largest cause first and measure again."
       },
       {
-       "h": "Build on staging",
-       "text": "You see progress on a private staging copy and comment as it takes shape."
+       "h": "Pages that match a search",
+       "text": "One clear topic per page, with a title and heading in the words customers use. Pages that compete with each other are merged."
       },
       {
-       "h": "Review and launch",
-       "text": "Checks for speed, SEO and coding standards, then launch and handover."
+       "h": "Direct answers",
+       "text": "A short answer at the top, details below. This is the part that featured snippets and AI tools can quote."
+      },
+      {
+       "h": "Structured data",
+       "text": "Schema markup tells machines what your business is, where it works and what each page is about. We check it against Google's own rules."
+      },
+      {
+       "h": "Local search",
+       "text": "Google Business Profile, matching contact details and useful pages for the places you really serve."
+      },
+      {
+       "h": "Internal links",
+       "text": "Guides link to services, services link to proof. Visitors find the next step, and search engines see which pages matter."
       }
-     ]
+     ],
+     "inv": true
+    },
+    {
+     "type": "steps",
+     "title": "How it runs",
+     "intro": "Four steps, with a clear answer at the end of each one.",
+     "items": [
+      {
+       "h": "Look",
+       "text": "We check crawling, indexing, speed, titles and the searches you already appear for in Search Console."
+      },
+      {
+       "h": "Decide",
+       "text": "You get a short list in order of effect, with the reason for each item, and a price for the work."
+      },
+      {
+       "h": "Fix and write",
+       "text": "Technical fixes come first. Then we improve or write the pages that match a real search."
+      },
+      {
+       "h": "Measure",
+       "text": "We compare clicks, impressions and positions with the start, tell you what changed, and choose the next step."
+      }
+     ],
+     "inv": false
     },
     {
      "type": "faq",
@@ -491,6 +919,18 @@
       {
        "q": "Do you do local SEO in India?",
        "a": "Yes. That includes your Google Business Profile, consistent name, address and phone details, local pages and business schema for cities such as Rajkot and Ahmedabad."
+      },
+      {
+       "q": "How do I get my business mentioned by ChatGPT?",
+       "a": "There is no form to submit. AI tools rely on pages they can read and on facts that match across the web. Clear answers, consistent business details, structured data and mentions on other sites improve the odds, but nobody can guarantee a mention."
+      },
+      {
+       "q": "What does an SEO audit include?",
+       "a": "Crawling and indexing, speed on phones, titles and headings, internal links, structured data, content gaps and local details. You get a list in order of effect, written so your own developer could do the work."
+      },
+      {
+       "q": "Do you buy backlinks?",
+       "a": "No. Paid links that pass ranking break Google's spam rules and can harm a site. We help you earn links with useful guides, case studies, partners and listings that make sense for your trade."
       }
      ]
     }
@@ -501,9 +941,9 @@
   "slug": "google-meta-ads",
   "title": "Google Ads and Meta Ads management",
   "seo": {
-   "title": "Google Ads and Meta Ads management | Mahekgiri",
-   "description": "Google Ads and Meta Ads setup and management with conversion tracking and fast landing pages.",
-   "keyword": "Google Ads & Meta Ads"
+   "title": "Google Ads & Meta Ads Management | Mahekgiri",
+   "description": "Google Ads and Meta Ads setup and management with conversion tracking and fast landing pages, all in your own ad account.",
+   "keyword": "Google Ads and Meta Ads management"
   },
   "data": {
    "name": "Google & Meta Ads",
@@ -535,27 +975,79 @@
      ]
     },
     {
-     "type": "steps",
-     "title": "How it runs",
-     "intro": "The same pipeline we follow on every build, so nothing ships by surprise.",
+     "type": "compare",
+     "title": "Are ads right for you now?",
+     "intro": "",
+     "left": "A good fit",
+     "leftList": [
+      "You know what a new customer is worth",
+      "Someone can answer a lead the same day",
+      "You need results sooner than SEO can bring them",
+      "You can test for a few weeks before judging"
+     ],
+     "right": "Fix this first when",
+     "rightList": [
+      "The website is slow or has no clear next step",
+      "Nobody answers enquiries quickly",
+      "The budget would only cover a few clicks a day"
+     ],
+     "inv": false
+    },
+    {
+     "type": "pairs",
+     "title": "What the work covers",
+     "intro": "Most wasted ad money is lost before or after the ad: on the wrong search, or on a page that does not help.",
      "items": [
       {
-       "h": "Brief",
-       "text": "You send the goal, a link or a design file. We reply within 1 working day with questions."
+       "h": "Google Search campaigns",
+       "text": "Ads for people who search for your service now. We group searches by meaning, block the ones that never buy, and write ads that match."
       },
       {
-       "h": "Scope and price",
-       "text": "A written proposal with scope, timeline and price. Work starts once we agree."
+       "h": "Meta campaigns",
+       "text": "Pictures and short videos for people on Facebook and Instagram. We test a few clear ideas instead of many small variations."
       },
       {
-       "h": "Build on staging",
-       "text": "You see progress on a private staging copy and comment as it takes shape."
+       "h": "Conversion tracking",
+       "text": "Forms, calls, WhatsApp taps and purchases are counted properly and respect the visitor's cookie choice."
       },
       {
-       "h": "Review and launch",
-       "text": "Checks for speed, SEO and coding standards, then launch and handover."
+       "h": "Landing pages",
+       "text": "One page, one offer, one action. We build it ourselves, so changes do not wait for another supplier."
+      },
+      {
+       "h": "Lead follow-up",
+       "text": "New leads can go straight to your CRM or GoHighLevel, with a quick first reply, because a fast answer is worth more than a cheaper click."
+      },
+      {
+       "h": "Plain reports",
+       "text": "What was spent, what came in, what one lead cost and what we change next."
       }
-     ]
+     ],
+     "inv": true
+    },
+    {
+     "type": "steps",
+     "title": "How it runs",
+     "intro": "Four steps, with a clear answer at the end of each one.",
+     "items": [
+      {
+       "h": "Goal and numbers",
+       "text": "We agree what a lead or sale is worth to you, so there is a clear limit for what one may cost."
+      },
+      {
+       "h": "Tracking and pages",
+       "text": "Forms, calls and purchases are measured and the landing page is ready before money is spent."
+      },
+      {
+       "h": "Launch small",
+       "text": "A few focused campaigns start with a limited budget, so we learn cheaply."
+      },
+      {
+       "h": "Review and change",
+       "text": "We check search terms, ads and costs on a schedule, stop what wastes money and move budget to what works."
+      }
+     ],
+     "inv": false
     },
     {
      "type": "faq",
@@ -570,6 +1062,18 @@
       {
        "q": "Is the ad budget included in your fee?",
        "a": "No. You pay Google or Meta directly from your own account, and you keep the account and its data."
+      },
+      {
+       "q": "How much should I spend on Google Ads?",
+       "a": "Enough to get a useful number of clicks in your trade. We check the click prices for your searches first, then suggest a test budget you can afford to lose while learning. You pay Google directly."
+      },
+      {
+       "q": "How soon do ads bring leads?",
+       "a": "Search ads can bring visits on the first day. Give a campaign a few weeks before judging it, because the first weeks show which searches and ads are worth keeping."
+      },
+      {
+       "q": "Can you take over an existing account?",
+       "a": "Yes. We keep its history, check tracking, search terms and settings, and show you what we would change before we touch anything."
       }
      ]
     }
@@ -580,9 +1084,9 @@
   "slug": "gohighlevel-automation",
   "title": "GoHighLevel automation and AI agents",
   "seo": {
-   "title": "GoHighLevel automation | Mahekgiri",
-   "description": "GoHighLevel automation: lead capture, follow-up workflows, CRM pipelines and API integrations connected to your website.",
-   "keyword": "GoHighLevel (GHL) automation"
+   "title": "GoHighLevel Automation & AI Agents | Mahekgiri",
+   "description": "GoHighLevel automation: lead capture, follow-up workflows, CRM pipelines and API integrations, connected to your website.",
+   "keyword": "GoHighLevel automation"
   },
   "data": {
    "name": "GoHighLevel automation & agents",
@@ -614,27 +1118,79 @@
      ]
     },
     {
-     "type": "steps",
-     "title": "How it runs",
-     "intro": "The same pipeline we follow on every build, so nothing ships by surprise.",
+     "type": "compare",
+     "title": "Is GoHighLevel right for you?",
+     "intro": "",
+     "left": "A good fit",
+     "leftList": [
+      "Leads come from several places and get lost",
+      "Replies depend on who is in the office",
+      "You pay for separate tools for email, text and booking",
+      "You want to see every lead on one board"
+     ],
+     "right": "Not the best choice when",
+     "rightList": [
+      "You get only a few leads a month",
+      "You need detailed accounting or stock control",
+      "Your current CRM works and only one step is missing. We can connect that step instead"
+     ],
+     "inv": false
+    },
+    {
+     "type": "pairs",
+     "title": "What we set up",
+     "intro": "Follow-up is a chain. We build each link so it can be checked and changed later.",
      "items": [
       {
-       "h": "Brief",
-       "text": "You send the goal, a link or a design file. We reply within 1 working day with questions."
+       "h": "Forms and sources",
+       "text": "Every form, ad and call lands in one place with its source, so you know what brought the lead in."
       },
       {
-       "h": "Scope and price",
-       "text": "A written proposal with scope, timeline and price. Work starts once we agree."
+       "h": "First reply",
+       "text": "A short, honest message goes out within minutes, by email or text, and offers a clear next step."
       },
       {
-       "h": "Build on staging",
-       "text": "You see progress on a private staging copy and comment as it takes shape."
+       "h": "Sequences that stop",
+       "text": "Reminders end when someone replies, books or says no. Nobody gets a third reminder after buying."
       },
       {
-       "h": "Review and launch",
-       "text": "Checks for speed, SEO and coding standards, then launch and handover."
+       "h": "Pipeline and tasks",
+       "text": "Stages match your sales steps. Your team gets a task when a person is needed."
+      },
+      {
+       "h": "AI agents",
+       "text": "An assistant can answer common questions and offer call times. It hands over when the question is unusual."
+      },
+      {
+       "h": "Consent and quiet hours",
+       "text": "Messages go only to people who agreed, at sensible hours, with an easy way to stop them."
       }
-     ]
+     ],
+     "inv": true
+    },
+    {
+     "type": "steps",
+     "title": "How it runs",
+     "intro": "Four steps, with a clear answer at the end of each one.",
+     "items": [
+      {
+       "h": "Follow one lead",
+       "text": "We trace what happens today from the form to the sale, and where leads wait or get lost."
+      },
+      {
+       "h": "Plan the workflows",
+       "text": "You see each message, delay and stop rule on paper, with a written price, before we build."
+      },
+      {
+       "h": "Build and test",
+       "text": "We build in your account and play the lead ourselves, by email and by text, including the awkward cases."
+      },
+      {
+       "h": "Go live and watch",
+       "text": "We switch it on, check the first real leads together, and adjust the timing and wording."
+      }
+     ],
+     "inv": false
     },
     {
      "type": "caseCard",
@@ -653,7 +1209,7 @@
     },
     {
      "type": "faq",
-     "inv": true,
+     "inv": false,
      "title": "Common questions",
      "intro": "Anything else? Just send a message.",
      "items": [
@@ -664,6 +1220,18 @@
       {
        "q": "Can GHL work with my WordPress site?",
        "a": "Yes. We connect your WordPress forms to GHL by API or embedded form, and test that each lead arrives with the right details."
+      },
+      {
+       "q": "What does GoHighLevel replace?",
+       "a": "Often separate tools for forms, email, text messages, booking and the sales pipeline. It does not replace accounting or stock software, but it can be connected to them."
+      },
+      {
+       "q": "Can you fix workflows someone else built?",
+       "a": "Yes. We draw the current workflows, find loops, double messages and dead ends, and repair or simplify them. You get the drawing too."
+      },
+      {
+       "q": "Can it send WhatsApp messages?",
+       "a": "Yes, through GoHighLevel's WhatsApp connection. It needs a business number and message templates approved by Meta, and Meta charges for messages."
       }
      ]
     }

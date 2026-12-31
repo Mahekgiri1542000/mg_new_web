@@ -87,6 +87,8 @@ Everything the website and its admin can do. Update this file whenever a feature
 - Structured data for the person, business, services, articles, questions and breadcrumbs
 - Country versions (hreflang) for the US, UK, India, Canada, Australia and UAE
 - Direct answers at the top of service, location and blog pages
+- Related guides and related services on every service page, related projects on every project page, chosen automatically
+- Icons for browsers, phones and search results, and a logo for Google's business data
 - `sitemap.xml`, `robots.txt`, `feed.xml`, `llms.txt` and `llms-full.txt`
 - Switches for AI search tools and AI training
 - A checklist beside every page while editing

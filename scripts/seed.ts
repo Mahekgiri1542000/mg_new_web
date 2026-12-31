@@ -60,7 +60,7 @@ async function main() {
   for (const [type, list] of [["page", pages], ["service", services], ["location", locations], ["topic", topics], ["post", posts]] as [TypeKey, Seed[]][]) for (const [i, s] of list.entries()) await put(type, s, i);
   for (const [i, [host, slug, image, what, cat, client, place, title]] of work.entries()) {
     const l = live[slug], m: string[] = l?.meta ?? [], at = (k: string) => (m.indexOf(k) > 0 ? m[m.indexOf(k) + 1] : ""), desc = what || m[m.indexOf(host) + 1] || "";
-    await put("work", { slug, title, seo: { title: l?.seoTitle, description: l?.seoDesc || desc, keyword: client }, data: { host, url: l ? `https://${host}/` : "https://yorksheetmetal.tempurl.host/home/", what: desc, cat, client, place, image: image && `/work/${image}.jpg`, alt: `Home page of ${host}`, clientName: at("client"), role: at("role"), stack: at("stack"), problem: l?.problem, steps: l?.steps } }, i);
+    await put("work", { slug, title, seo: { title: l?.seoTitle, description: l?.seoDesc || `${desc} Website by our founder.`, keyword: client }, data: { host, url: l ? `https://${host}/` : "https://yorksheetmetal.tempurl.host/home/", what: desc, cat, client, place, image: image && `/work/${image}.jpg`, alt: `Home page of ${host}`, clientName: at("client"), role: at("role"), stack: at("stack"), problem: l?.problem, steps: l?.steps } }, i);
   }
   for (const [i, s] of cases.entries()) await put("work", s, work.length + i);
   if (REDESIGN) await settings();

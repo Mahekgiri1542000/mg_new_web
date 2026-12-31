@@ -23,6 +23,17 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### Search update after comparing with a larger agency (31 December 2026)
+
+- Compared 215 pages of another Rajkot agency with our 72 on titles, descriptions, headings, schema, links, length and speed. No text was copied.
+- We were already ahead on: country versions (hreflang), question data, broken pages, description lengths, page speed. They are ahead on: number of pages, words per page, free tools.
+- 8 service pages now have about twice the text: who it suits, what is included, steps that fit that service, and more real questions. The SEO and ads pages no longer describe a website build.
+- 9 local pages have more useful detail.
+- 14 case studies have clear titles instead of "Automotive WordPress Site, Case #14".
+- Every service page links to related guides and services. Every project links to its service and similar projects. New guides appear there on their own.
+- Added favicon.ico, an Apple icon, a 192 px icon and a PNG logo for Google's business data.
+- Still to do by the owner: Google Search Console and Bing Webmaster codes under Settings, Google Business Profile, replace the temporary York Chutes link.
+
 ### New dashboard design (31 December 2026)
 
 - Live on the Hostinger test site since 31 December 2026 (`9253c3b`), checked there after the push.

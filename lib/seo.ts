@@ -57,6 +57,20 @@ export const sitesOf = (every: Item[]) => every.filter((x) => x.type === "work" 
 /** Guides in a topic, in reading order. */
 export const topicPosts = (slug: string, every: Item[]) => every.filter((x) => x.type === "post" && x.data.topic === slug).sort((a, b) => (Number(a.data.order) || 99) - (Number(b.data.order) || 99) || (b.published_at ?? 0) - (a.published_at ?? 0));
 
+/** Services that often go together. */
+const PAIR: Record<string, string[]> = { "ai-solutions": ["gohighlevel-automation", "custom-cms", "shopify"], shopify: ["ai-solutions", "google-meta-ads", "seo"], "wordpress-development": ["figma-to-wordpress", "elementor-divi", "seo"], "figma-to-wordpress": ["wordpress-development", "elementor-divi", "shopify"], "elementor-divi": ["wordpress-development", "figma-to-wordpress", "seo"], "custom-cms": ["saas-development", "ai-solutions", "gohighlevel-automation"], "saas-development": ["custom-cms", "ai-solutions", "seo"], seo: ["google-meta-ads", "wordpress-development", "ai-solutions"], "google-meta-ads": ["seo", "gohighlevel-automation", "shopify"], "gohighlevel-automation": ["ai-solutions", "google-meta-ads", "custom-cms"] };
+export const pairsOf = (slug: string, every: Item[]) => (PAIR[slug] ?? []).map((k) => every.find((x) => x.type === "service" && x.slug === k)).filter((x): x is Item => !!x);
+
+/** Guides about a service: the ones that link to it first, then others on the same topics, then guides about services it goes with. */
+export function guidesFor(slug: string, every: Item[], max = 3) {
+  const posts = every.filter((x) => x.type === "post"), own = posts.filter((x) => String(x.data.html ?? "").includes(`/services/${slug}/`)), topics = new Set(own.map((x) => x.data.topic));
+  const near = posts.filter((x) => !own.includes(x) && topics.has(x.data.topic)), next = posts.filter((x) => (PAIR[slug] ?? []).some((k) => String(x.data.html ?? "").includes(`/services/${k}/`)));
+  return [...new Set([...own, ...near, ...next])].slice(0, max);
+}
+
+/** Projects from the same industry, nearest first in the list. */
+export const similarWork = (i: Item, every: Item[], max = 3) => every.filter((x) => x.type === "work" && x.id !== i.id && x.data.cat === i.data.cat).slice(0, max);
+
 const drop = (o: any): any => {
   if (Array.isArray(o)) return o.map(drop).filter((x) => x !== undefined);
   if (o && typeof o === "object") {
@@ -81,7 +95,7 @@ export function schemaFor(i: Item, every: Item[], s: Settings) {
       knowsAbout: every.filter((x) => x.type === "service").map((x) => x.data.name), worksFor: { "@id": org },
     },
     {
-      "@type": "ProfessionalService", "@id": org, name: b.name, description: b.about, url: `${SITE}/`, email: b.email, telephone: b.phone, founder: { "@id": person }, image: `${SITE}/art/bot.webp`, logo: `${SITE}/icon.svg`, priceRange: b.priceRange,
+      "@type": "ProfessionalService", "@id": org, name: b.name, description: b.about, url: `${SITE}/`, email: b.email, telephone: b.phone, founder: { "@id": person }, image: `${SITE}/art/bot.webp`, logo: { "@type": "ImageObject", "@id": `${SITE}/#logo`, url: `${SITE}/logo.png`, width: 512, height: 512 }, priceRange: b.priceRange,
       address: { "@type": "PostalAddress", streetAddress: b.street, addressLocality: b.city, addressRegion: b.region, postalCode: b.postcode, addressCountry: b.country },
       geo: hasStreet && b.lat && b.lng ? { "@type": "GeoCoordinates", latitude: b.lat, longitude: b.lng } : undefined, hasMap: b.mapUrl,
       openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: b.opens, closes: b.closes },

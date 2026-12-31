@@ -197,3 +197,4 @@ body:has(.chb) .pg .sty-n{right:max(var(--gx),214px)}
 .pg .x-sw-n .btn.btn{margin-bottom:0}
 [data-motion=calm] :is(.x-sp,.x-sp-i img,.x-sp-c,.x-tt,.x-tb-j button){transition:none!important}
 [data-motion=calm] .pg .x-sw-z,[data-motion=calm] .x-sp-p{display:none}
+.ls.no .tk{color:var(--mut)}
