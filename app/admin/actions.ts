@@ -393,3 +393,11 @@ export async function deleteUser(id: number): Promise<Result> {
     await run("DELETE FROM sessions WHERE user_id=?", [id]); await run("UPDATE content SET author_id=NULL WHERE author_id=?", [id]); await run("DELETE FROM users WHERE id=?", [id]); await log(u, "Deleted person", t.email); return yes("Person removed.");
   });
 }
+
+/* ---------- find anything ---------- */
+export async function findAll(): Promise<Result> {
+  return guard("write", async (u) => {
+    const mine = u.role === "author", rows = await all<{ id: number; type: TypeKey; title: string; status: string }>(`SELECT id,type,title,status FROM content ${mine ? "WHERE author_id=?" : ""} ORDER BY updated_at DESC LIMIT 3000`, mine ? [u.id] : []);
+    return yes("", { items: rows.filter((r) => isType(r.type)).map((r) => ({ t: r.title, k: TYPES[r.type].one[0].toUpperCase() + TYPES[r.type].one.slice(1) + (r.status === "draft" ? ", draft" : ""), icon: r.type, href: `/admin/content/${r.type}/${r.id}/` })) });
+  });
+}

@@ -1,1 +1,3 @@
 export const when = (t?: number | null) => (t ? new Date(t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) : "");
+/** "5 min ago" for today and yesterday, the date after that. */
+export const ago = (t: number, now = Date.now()) => { const m = Math.floor((now - t) / 6e4); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago` : m < 2880 ? "1 day ago" : m < 10080 ? `${Math.floor(m / 1440)} days ago` : new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" }); };

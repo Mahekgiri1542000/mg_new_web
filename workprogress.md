@@ -23,6 +23,16 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### New dashboard design (31 December 2026)
+
+- A dark side panel in both light and dark mode replaces the top bar, so every screen has more room.
+- Find anything (Ctrl K): jump to any page, post, service or screen. It still warns about unsaved edits.
+- Start page: messages waiting for an answer come first and can be read there, with the 30-day chart beside the number. Page counts have a plus button to add a new one.
+- Form entries: list on the left, full message on the right. On phones the message opens on its own with a way back.
+- Tabs look different from buttons, search sits beside the page title, second buttons are quieter.
+- Fixed: boxes and buttons touching on the sign-in, new password and two-step pages.
+- Checked: 40 admin tests, 11 new click tests, 56 views for accessibility, all links.
+
 ### Clearer dashboard (31 December 2026)
 
 - New menu: one clear icon per item, form entries and alerts at the top, everything visible without scrolling on a normal laptop screen. On phones it opens from the header.
