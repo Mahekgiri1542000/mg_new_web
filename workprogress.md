@@ -33,7 +33,7 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 - Changed from the design: the row of parts stops before the chat button, and the blocks fill the screen on tall tablets.
 - The old home opening and the old scroll story are hidden, not deleted. The old home page is saved under History.
 - Fixed: with an extra menu item the header no longer breaks onto two lines on small laptops.
-- Not on the live site yet: waiting for the owner to say push.
+- Tested again in full and pushed to GitHub and the Hostinger test site on 31 December 2026.
 
 ### 3D robot on the agent demo (30 December 2026)
 
