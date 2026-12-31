@@ -15,6 +15,8 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Add street address and Google Business Profile link in Settings | Owner |
 | List other Indian cities really served, then add pages for them | Owner |
 | Open Alerts in the live admin, connect Telegram, email or the phone alert, and send a test | Owner |
+| Keep a safe copy of `AUTH_SECRET` from the Hostinger settings. Without it, saved messages can't be read | Owner |
+| Strengthen `mahekgiri.com` against fake email: change the DMARC record from `p=none` to `p=quarantine`, later `p=reject` | Owner |
 | Set up regular backups of the `mg-data` folder on Hostinger | Owner |
 | Back up WordPress, then switch `mahekgiri.com` to the new site | Owner |
 | Submit the sitemap in Google Search Console and Bing Webmaster Tools | After the switch |
@@ -22,6 +24,15 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Optional: sign in to the Hostinger connector | Owner |
 
 ## Log
+
+### Stronger security (31 December 2026)
+
+- Compared email and form protection with the same larger agency. They use a strict DMARC record and Cloudflare's form check. DMARC is a domain setting for the owner. For forms we built our own check, so no outside account is needed.
+- Visitors' messages are now encrypted in the database. Older messages are encrypted the first time someone opens the dashboard or Form entries, and readable traces are wiped from the file.
+- Added a one-time form check, spam sorting, security alerts, a code for two-step changes, protection against copied sign-in cookies, and limits on large or frequent requests.
+- Attacked the local copy: replayed and forged forms, requests from another website, SQL and script injection, file leaks, all 35 admin actions without signing in, and a flood. None got through.
+- A separate code review found no serious hole. Four small bugs it noticed were fixed.
+- Checks passed: 37 attack, 16 sign-in and alert, 40 admin, 72 pages, 64 accessibility views.
 
 ### Search update after comparing with a larger agency (31 December 2026)
 

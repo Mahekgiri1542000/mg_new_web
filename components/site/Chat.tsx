@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { askHelper, leaveMessage } from "@/app/(site)/actions";
 import { A } from "./A";
+import { proof, warm } from "./proof";
 
 type Line = { me?: boolean; text: string; links?: { label: string; href: string }[]; ask?: string[] };
 const KEEP = "mg-chat", blank = { name: "", reach: "", message: "" };
@@ -24,7 +25,7 @@ export function Chat({ title, hello, quick, person, opens, closes }: { title: st
     setDesk(!/^S/.test(g("weekday")) && hm >= opens.padStart(5, "0") && hm < closes.padStart(5, "0"));
     return () => document.removeEventListener("keydown", esc);
   }, [open, opens, closes]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (leave) first.current?.focus({ preventScroll: true }); }, [leave]);
+  useEffect(() => { if (leave) warm().catch(() => {}); if (leave) first.current?.focus({ preventScroll: true }); }, [leave]);
   // The corner button is hidden while the chat is open, so it can only take the cursor back after the change.
   useEffect(() => { if (!open && back.current) { back.current = false; btn.current?.focus({ preventScroll: true }); } }, [open]);
   const close = () => { back.current = true; setOpen(false); };
@@ -36,7 +37,7 @@ export function Chat({ title, hello, quick, person, opens, closes }: { title: st
   };
   const send = async () => {
     if (busy) return; setBusy(true); setNote("");
-    try { const r = await leaveMessage({ ...f, asked: lines.filter((l) => l.me).map((l) => l.text).slice(-20), page, trap: trap.current?.value ?? "", ms: Date.now() - born.current }); if (r.ok) { setLines((l) => [...l, { text: r.note }]); setF(blank); setLeave(false); box.current?.focus({ preventScroll: true }); } else setNote(r.note); }
+    try { const r = await leaveMessage({ ...f, asked: lines.filter((l) => l.me).map((l) => l.text).slice(-20), page, trap: trap.current?.value ?? "", ms: Date.now() - born.current, proof: await proof() }); if (r.ok) { setLines((l) => [...l, { text: r.note }]); setF(blank); setLeave(false); box.current?.focus({ preventScroll: true }); } else setNote(r.note); }
     catch { setNote("That didn't go through. Check your connection and try again."); }
     setBusy(false);
   };

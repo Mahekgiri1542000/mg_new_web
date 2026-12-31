@@ -18,7 +18,7 @@ Create or reset a super admin: `npm run admin -- you@example.com "Your Name"`. T
 Use hosting that runs Node.js 22 or newer and keeps files on disk, such as a VPS or Node.js hosting. Hosts that wipe local files (Vercel, Netlify) would lose uploaded pictures.
 
 1. Copy the project without `node_modules` and `.next`. Include `data`.
-2. Copy `.env.example` to `.env.local` and fill it in. Make a new `AUTH_SECRET`. If you change it later, two-step sign-in has to be set up again.
+2. Copy `.env.example` to `.env.local` and fill it in. Make a new `AUTH_SECRET`. If you change it later, two-step sign-in has to be set up again and saved messages can no longer be read, so keep a safe copy.
 3. Run `npm ci`, `npm run build`, then `npm start` behind HTTPS.
 4. The web server in front must pass on the visitor's address in `X-Real-IP` (nginx: `proxy_set_header X-Real-IP $remote_addr;`) and the `Host` header.
 5. Back up the `data` folder every day.

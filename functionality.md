@@ -105,7 +105,13 @@ Everything the website and its admin can do. Update this file whenever a feature
 - Permissions checked on the server for every action
 - Security headers, with a stricter script policy in the admin
 - Text and links cleaned when saved, and pictures re-encoded on upload
-- Spam trap and hourly limit on contact forms
+- Forms and chat: hidden spam trap, an hourly limit, and a one-time check the browser solves by itself. Visitors see nothing, and no outside service is used
+- Adverts and repeated messages are saved with the status "spam" and send no alert
+- What visitors write is encrypted in the database (AES-256). It can only be read in the admin. The key is `AUTH_SECRET`, which must be kept safe and never changed
+- Alerts by email, Telegram or phone about a sign-in from a new browser, password guessing, and changes to passwords, two-step sign-in, people or alerts
+- Making new backup codes or moving two-step sign-in needs the password and a code
+- A copied sign-in cookie stops working in another kind of browser
+- Requests that are too large or too frequent are turned away
 
 ## Not included yet
 

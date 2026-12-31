@@ -5,6 +5,15 @@ import { GATE_COOKIE, GATE_DAYS, adminPath, gateOpen, gateValue } from "@/lib/ga
 const PROBE = /(^|\/)(\.(?!well-known\/)|wp-(admin|login|content|includes|json)|xmlrpc|phpmyadmin|cgi-bin|vendor\/)|\.(php\d?|aspx?|jsp|env|sql|bak|ini|log|ya?ml|sh)$/i;
 const plain = (text: string, status: number) => new NextResponse(text, { status, headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" } });
 
+/** A visitor sends a few small requests a minute. More, or huge ones, are turned away before they cost anything. */
+const PER_MINUTE = 90, BIGGEST = 200_000, sent = new Map<string, number>(); let minute = 0;
+function tooMuch(req: NextRequest) {
+  const now = Math.floor(Date.now() / 6e4); if (now !== minute) { minute = now; sent.clear(); }
+  const ip = req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",").pop()?.trim() || "", n = (sent.get(ip) ?? 0) + 1;
+  if (sent.size < 50_000 || sent.has(ip)) sent.set(ip, n);
+  return n > PER_MINUTE;
+}
+
 /**
  * Admin pages render per request, so they get a strict Content Security Policy with a one-time
  * nonce. Public pages are cached for speed, so a nonce is not possible there; they still block
@@ -25,6 +34,12 @@ export function proxy(req: NextRequest) {
   const admin = /^\/admin(\/|$)/i.test(path);
   // The same page as any other missing address, so it gives nothing away.
   if (admin && !gateOpen(req.cookies.get(GATE_COOKIE)?.value)) return NextResponse.rewrite(new URL("/page-not-found/", req.url), { headers: { "Cache-Control": "no-store" } });
+
+  if (!["GET", "HEAD", "POST", "OPTIONS"].includes(req.method)) return plain("Not allowed", 405);
+  if (req.method === "POST" && !admin) {
+    if (Number(req.headers.get("content-length")) > BIGGEST) return plain("Too large", 413);
+    if (tooMuch(req)) return plain("Too many requests. Try again in a minute.", 429);
+  }
 
   const dev = process.env.NODE_ENV !== "production", nonce = btoa(crypto.randomUUID());
   const script = admin

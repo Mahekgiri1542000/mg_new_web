@@ -40,6 +40,6 @@ export function passwordProblem(pw: string, email = "") {
   if (pw.length > 200) return "Use 200 characters or fewer.";
   if (new Set(pw).size < 6) return "Use a wider mix of characters.";
   if (email && pw.toLowerCase().includes(email.split("@")[0].toLowerCase())) return "Leave your email name out of the password.";
-  if (/^(password|qwerty|123456|welcome|admin)/i.test(pw)) return "That is too easy to guess.";
+  if (/^(password|qwerty|123456|welcome|admin|letmein|iloveyou|mahek)/i.test(pw) || /(password|qwerty|12345678|87654321|abcdefg|mahekgiri)/i.test(pw)) return "That is too easy to guess.";
   return "";
 }

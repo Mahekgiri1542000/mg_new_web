@@ -4,9 +4,11 @@ import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import * as OTPAuth from "otpauth";
 import QRCode from "qrcode";
+import { createHmac } from "node:crypto";
 import { all, allow, audit, clearHits, one, run } from "@/lib/db";
 import { authorize, clientIp, endOtherSessions, endSession, getUser, startSession, type User } from "@/lib/auth";
 import { checkPassword, hashPassword, passwordProblem, seal, sha, unseal } from "@/lib/crypto";
@@ -19,7 +21,8 @@ import { getSettings } from "@/lib/content";
 import { HAS_OPTIONS, cleanForms } from "@/lib/forms";
 import { cleanTheme, themeProblem } from "@/lib/theme";
 import { GATE_COOKIE, gateOpen } from "@/lib/gate";
-import { loadAlerts, saveAlertsRow, telegram, testAlert, type AlertKind, type Alerts } from "@/lib/notify";
+import { readLeads } from "@/lib/leads";
+import { loadAlerts, notifySecurity, saveAlertsRow, telegram, testAlert, type AlertKind, type Alerts } from "@/lib/notify";
 
 export type Result = { ok: boolean; note: string; id?: number; src?: string; at?: number; [k: string]: unknown };
 const no = (note: string): Result => ({ ok: false, note }), yes = (note: string, x: object = {}): Result => ({ ok: true, note, ...x });
@@ -30,6 +33,8 @@ async function guard(p: Permission, fn: (u: User) => Promise<Result>): Promise<R
   try { return await fn(u); } catch (e) { console.error(e); return no("Something went wrong and nothing was saved. Please try again."); }
 }
 const log = async (u: User, action: string, detail = "") => audit(u.name, action, detail, await clientIp());
+/** Sent after the answer, so it neither slows the action nor shows whether an account exists. */
+const warn = (title: string, text: string) => after(() => notifySecurity(title, text).catch((e) => console.error("The security alert failed:", e?.message)));
 const refresh = () => revalidatePath("/", "layout");
 
 /* ---------- signing in ---------- */
@@ -61,8 +66,9 @@ export async function login(f: { email: string; password: string; code?: string 
   const typed = String(f.email ?? "").trim().toLowerCase().slice(0, 200), pw = String(f.password ?? "").slice(0, 200), ip = await clientIp();
   const u = await one<{ id: number; email: string; name: string; pass: string; active: number; totp: string; totp_on: number }>("SELECT id,email,name,pass,active,totp,totp_on FROM users WHERE email=? OR username=?", [typed, typed]);
   // Counted per account, so switching between email and username gives no extra guesses.
-  const email = u?.email ?? typed, okIp = await allow(`ip:${ip}`, 30, 9e5), okUser = await allow(`login:${email}`, 5, 9e5);
-  if (!okIp || !okUser) return no("Too many attempts. Wait 15 minutes, then try again.");
+  const email = u?.email ?? typed, okIp = await allow(`ip:${ip}`, 30, 9e5), okUser = await allow(`login:${email}`, 5, 9e5), okDay = await allow(`ipday:${ip}`, 100, 864e5);
+  if (!okUser && u && (await allow(`locked:${email}`, 1, 36e5))) { await audit(null, "Locked for 15 minutes after wrong passwords", email, ip); warn("Someone is guessing a password", `The account ${email} was locked for 15 minutes after repeated wrong tries.\nNetwork address: ${ip || "unknown"}`); }
+  if (!okIp || !okUser || !okDay) return no("Too many attempts. Wait 15 minutes, then try again.");
   const good = await checkPassword(pw, u?.pass ?? (await DUMMY));
   if (!u || !u.active || !good) { await audit(null, "Failed sign-in", email, ip); return no("Those sign-in details don't match."); }
   if (u.totp_on) {
@@ -74,6 +80,9 @@ export async function login(f: { email: string; password: string; code?: string 
   await clearHits(`login:${email}`);
   await run("UPDATE users SET last_login=? WHERE id=?", [Date.now(), u.id]);
   await startSession(u.id); await audit(u.name, "Signed in", email, ip);
+  const jar = await cookies(), seen = createHmac("sha256", process.env.AUTH_SECRET || "").update(`known:${u.id}`).digest("base64url").slice(0, 32), name = `${GATE_COOKIE.replace(/door$/, "seen")}-${u.id}`;
+  if (jar.get(name)?.value !== seen) { warn("New sign-in to your website admin", `${u.name} (${email}) signed in with a browser we have not seen before.\nNetwork address: ${ip || "unknown"}`); }
+  jar.set(name, seen, { httpOnly: true, secure: name.startsWith("__Host-"), sameSite: "strict", path: "/", maxAge: 365 * 86400 });
   return yes("");
 }
 export async function logout() { await endSession(); redirect("/admin/login/"); }
@@ -86,7 +95,7 @@ export async function changePassword(f: { current?: string; next: string }): Pro
   const bad = passwordProblem(String(f.next ?? ""), u.email); if (bad) return no(bad);
   if (await checkPassword(f.next, row!.pass)) return no("Choose a password you haven't used here.");
   await run("UPDATE users SET pass=?,must_change=0 WHERE id=?", [await hashPassword(f.next), u.id]);
-  await endOtherSessions(u.id, u.sid); await log(u, "Changed own password");
+  await endOtherSessions(u.id, u.sid); await log(u, "Changed own password"); warn("A password was changed", `${u.name} (${u.email}) changed their password.`);
   return yes("Password changed. Other devices were signed out.");
 }
 /** Setting up two-step sign-in has to work before the other actions do, so it has its own check. */
@@ -95,6 +104,13 @@ async function mine(fn: (u: User) => Promise<Result>): Promise<Result> {
   try { return await fn(u); } catch (e) { console.error(e); return no("Something went wrong and nothing was saved. Please try again."); }
 }
 const samePassword = async (u: User, pw: string) => checkPassword(String(pw).slice(0, 200), (await one<{ pass: string }>("SELECT pass FROM users WHERE id=?", [u.id]))!.pass);
+/** With two-step sign-in on, the password alone is not enough to change it. A backup code also works. */
+async function sameCode(u: User, code: string) {
+  if (!u.totp_on) return true;
+  const r = await one<{ totp: string }>("SELECT totp FROM users WHERE id=?", [u.id]), c = String(code ?? "").slice(0, 20);
+  return !!r?.totp && ((await codeOk(u.id, u.email, r.totp, c)) || (await useBackupCode(u.id, c)));
+}
+const BADCODE = "That code didn't work. Wait for the next one and try again.";
 export async function setUsername(value: string): Promise<Result> {
   return mine(async (u) => {
     const name = cleanUsername(value);
@@ -123,19 +139,21 @@ export async function confirmTwoStep(code: string): Promise<Result> {
   });
 }
 /** Turns it off. Super admins and admins are then asked to set up their new phone straight away. */
-export async function stopTwoStep(password: string): Promise<Result> {
+export async function stopTwoStep(password: string, code: string): Promise<Result> {
   return mine(async (u) => {
     if (!(await allow(`pw:${u.id}`, 8, 9e5))) return no("Too many attempts. Wait 15 minutes, then try again.");
     if (!(await samePassword(u, password))) return no("That password is not right.");
-    await run("UPDATE users SET totp=NULL,totp_on=0,backup='[]' WHERE id=?", [u.id]); await log(u, needsTwoStep(u.role) ? "Started moving two-step sign-in to a new phone" : "Turned off two-step sign-in");
+    if (!(await sameCode(u, code))) return no(BADCODE);
+    await run("UPDATE users SET totp=NULL,totp_on=0,backup='[]' WHERE id=?", [u.id]); await log(u, needsTwoStep(u.role) ? "Started moving two-step sign-in to a new phone" : "Turned off two-step sign-in"); warn("Two-step sign-in was removed", `${u.name} (${u.email}) removed two-step sign-in from their account, or is moving it to a new phone.`);
     return yes("Two-step sign-in is off.");
   });
 }
-export async function freshBackupCodes(password: string): Promise<Result> {
+export async function freshBackupCodes(password: string, code: string): Promise<Result> {
   return mine(async (u) => {
     if (!u.totp_on) return no("Turn on two-step sign-in first.");
     if (!(await allow(`pw:${u.id}`, 8, 9e5))) return no("Too many attempts. Wait 15 minutes, then try again.");
     if (!(await samePassword(u, password))) return no("That password is not right.");
+    if (!(await sameCode(u, code))) return no(BADCODE);
     const codes = await newBackupCodes(u.id); await log(u, "Made new backup codes"); return yes("New codes made. The old ones no longer work.", { codes });
   });
 }
@@ -262,7 +280,7 @@ export async function saveForms(raw: unknown): Promise<Result> {
 /** Every matching entry as a spreadsheet file. */
 export async function exportEntries(form: string): Promise<Result> {
   return guard("leads", async (u) => {
-    const rows = await all<any>(`SELECT * FROM leads ${form ? "WHERE form=?" : ""} ORDER BY id DESC`, form ? [String(form)] : []), keys = [...new Set(rows.flatMap((r) => Object.keys(JSON.parse(r.extra))))];
+    const rows = await readLeads(100000, form ? String(form) : ""), keys = [...new Set(rows.flatMap((r) => Object.keys(JSON.parse(r.extra))))];
     // A leading quote stops spreadsheet programs from running an answer as a formula.
     const cell = (v: unknown) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; return `"${s.replace(/"/g, '""')}"`; };
     const csv = [["Date", "Form", "Status", "Name", "Email", "Company", "Type", "Message", ...keys, "Sent from"], ...rows.map((r) => { const x = JSON.parse(r.extra); return [new Date(r.created_at).toISOString(), r.form, r.status, r.name, r.email, r.company, r.kinds, r.message, ...keys.map((k) => x[k]), r.page]; })].map((l) => l.map(cell).join(",")).join("\r\n");
@@ -294,7 +312,7 @@ export async function saveAlert(kind: string, raw: any): Promise<Result> {
       if (on && !a.telegram.chat) return no("Connect your Telegram first."); a.telegram.on = on;
     }
     if (kind === "push") a.push = { on, topic: a.push.topic || `mg-${randomBytes(18).toString("base64url").replace(/[^a-zA-Z0-9]/g, "x")}` };
-    await saveAlertsRow(a); await log(u, "Changed alerts", `${kind} ${on ? "on" : "off"}`); return yes(on ? "Saved. Send a test to check it." : "Saved. This alert is off.");
+    await saveAlertsRow(a); await log(u, "Changed alerts", `${kind} ${on ? "on" : "off"}`); warn("Alert settings were changed", `${u.name} saved the ${kind} alert, which is now ${on ? "on" : "off"}.`); return yes(on ? "Saved. Send a test to check it." : "Saved. This alert is off.");
   });
 }
 /** Finds the chat of the person who pressed Start in the new bot. */
@@ -367,7 +385,7 @@ export async function createUser(f: { name: string; email: string; username?: st
     if (username && (await one("SELECT id FROM users WHERE username=?", [username]))) return no("That username is taken.");
     const pw = randomBytes(12).toString("base64url");
     await run("INSERT INTO users(email,username,name,role,pass,must_change,created_at) VALUES(?,?,?,?,?,1,?)", [email, username || null, name, f.role, await hashPassword(pw), Date.now()]);
-    await log(u, `Added ${ROLES[f.role as Role].name}`, email); return yes(`${name} can sign in now.`, { password: pw });
+    await log(u, `Added ${ROLES[f.role as Role].name}`, email); warn("A new person has admin access", `${u.name} added ${email} as ${ROLES[f.role as Role].name}.`); return yes(`${name} can sign in now.`, { password: pw });
   });
 }
 export async function updateUser(id: number, f: { role?: string; active?: boolean }): Promise<Result> {
@@ -376,21 +394,21 @@ export async function updateUser(id: number, f: { role?: string; active?: boolea
     const role = f.role ?? t.role, active = f.active ?? !!t.active; if (!(role in ROLES)) return no("Choose a role.");
     if ((role !== "super_admin" || !active) && t.role === "super_admin" && (await lastSuper(id))) return no("At least one super admin has to stay.");
     await run("UPDATE users SET role=?,active=? WHERE id=?", [role, active ? 1 : 0, id]); await run("DELETE FROM sessions WHERE user_id=?", [id]);
-    await log(u, active ? `Changed access to ${ROLES[role as Role].name}` : "Turned off access", t.email); return yes("Access updated. They need to sign in again.");
+    await log(u, active ? `Changed access to ${ROLES[role as Role].name}` : "Turned off access", t.email); warn("Admin access was changed", `${u.name} ${active ? `set ${t.email} to ${ROLES[role as Role].name}` : `turned off access for ${t.email}`}.`); return yes("Access updated. They need to sign in again.");
   });
 }
 export async function resetUser(id: number): Promise<Result> {
   return guard("users", async (u) => {
     if (id === u.id) return no("Use My account to change your own password."); const t = await one<{ email: string }>("SELECT email FROM users WHERE id=?", [Number(id)]); if (!t) return no("Not found.");
     const pw = randomBytes(12).toString("base64url"); await run("UPDATE users SET pass=?,must_change=1,totp=NULL,totp_on=0,backup='[]' WHERE id=?", [await hashPassword(pw), id]); await run("DELETE FROM sessions WHERE user_id=?", [id]); await clearHits(`login:${t.email}`);
-    await log(u, "Reset sign-in", t.email); return yes("Sign-in reset.", { password: pw });
+    await log(u, "Reset sign-in", t.email); warn("A sign-in was reset", `${u.name} reset the sign-in of ${t.email}.`); return yes("Sign-in reset.", { password: pw });
   });
 }
 export async function deleteUser(id: number): Promise<Result> {
   return guard("users", async (u) => {
     if (id === u.id) return no("You can't delete yourself."); const t = await one<{ email: string; role: string }>("SELECT email,role FROM users WHERE id=?", [Number(id)]); if (!t) return no("Not found.");
     if (t.role === "super_admin" && (await lastSuper(id))) return no("At least one super admin has to stay.");
-    await run("DELETE FROM sessions WHERE user_id=?", [id]); await run("UPDATE content SET author_id=NULL WHERE author_id=?", [id]); await run("DELETE FROM users WHERE id=?", [id]); await log(u, "Deleted person", t.email); return yes("Person removed.");
+    await run("DELETE FROM sessions WHERE user_id=?", [id]); await run("UPDATE content SET author_id=NULL WHERE author_id=?", [id]); await run("DELETE FROM users WHERE id=?", [id]); await log(u, "Deleted person", t.email); warn("Admin access was changed", `${u.name} removed ${t.email}.`); return yes("Person removed.");
   });
 }
 

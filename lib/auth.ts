@@ -27,17 +27,20 @@ export async function startSession(userId: number) {
   (await cookies()).set(COOKIE, t, { httpOnly: true, secure: COOKIE.startsWith("__Host-"), sameSite: "strict", path: "/", maxAge: MAX / 1000 });
 }
 
+const kindOf = (ua: string | null) => (ua ?? "").slice(0, 200).replace(/[\d._]+/g, "").trim();
 export const getUser = cache(async (): Promise<User | null> => {
   const t = (await cookies()).get(COOKIE)?.value;
   if (!t) return null;
   const id = sha(t), now = Date.now();
-  const u = await one<User & { seen_at: number }>(
-    `SELECT u.id,u.email,u.name,u.role,u.must_change,u.totp_on,s.id sid,s.seen_at FROM sessions s JOIN users u ON u.id=s.user_id
+  const u = await one<User & { seen_at: number; ua: string }>(
+    `SELECT u.id,u.email,u.name,u.role,u.must_change,u.totp_on,s.id sid,s.seen_at,s.ua FROM sessions s JOIN users u ON u.id=s.user_id
      WHERE s.id=? AND s.expires_at>? AND s.seen_at>? AND u.active=1`,
     [id, now, now - IDLE],
   );
   if (!u) return null;
   if (now - u.seen_at > 6e4) await run("UPDATE sessions SET seen_at=? WHERE id=?", [now, id]);
+  // A stolen cookie used in another kind of browser stops working. Version numbers may change.
+  if (kindOf(u.ua) !== kindOf((await headers()).get("user-agent"))) { await run("DELETE FROM sessions WHERE id=?", [id]); return null; }
   return u;
 });
 

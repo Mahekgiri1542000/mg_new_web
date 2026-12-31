@@ -38,7 +38,7 @@ function open(): Promise<Client> {
     const url = process.env.DATABASE_URL || "file:./data/mg.db";
     if (url.startsWith("file:")) mkdirSync(path.dirname(url.slice(5)), { recursive: true, mode: 0o700 });
     const c = createClient({ url, authToken: process.env.DATABASE_TOKEN || undefined });
-    if (url.startsWith("file:")) await c.execute("PRAGMA busy_timeout=8000");
+    if (url.startsWith("file:")) { await c.execute("PRAGMA busy_timeout=8000"); await c.execute("PRAGMA secure_delete=ON"); } // deleted and replaced text is wiped from the file
     for (const s of SCHEMA) await c.execute(s);
     // Columns added after the first release.
     const cols = (await c.execute("PRAGMA table_info(users)")).rows.map((x) => String(x.name));
@@ -68,6 +68,7 @@ export async function run(sql: string, args: InValue[] = []) {
 /** Counts an attempt and returns false once `max` is passed inside the time window. */
 export async function allow(key: string, max: number, windowMs: number) {
   const now = Date.now();
+  if (Math.random() < 0.01) await run("DELETE FROM hits WHERE reset_at<?", [now]);
   const r = await one<{ n: number }>(
     `INSERT INTO hits(key,n,reset_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET
      n=CASE WHEN reset_at<? THEN 1 ELSE n+1 END, reset_at=CASE WHEN reset_at<? THEN ? ELSE reset_at END RETURNING n`,

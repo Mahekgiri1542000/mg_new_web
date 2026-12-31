@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { allow, one, run } from "./db";
 import { seal, sha, unseal } from "./crypto";
 import { getSettings } from "./content";
-import { LOGO, SAMPLE, teamMail, visitorMail, type Mail } from "./mails";
+import { LOGO, SAMPLE, noticeMail, teamMail, visitorMail, type Mail } from "./mails";
 
 /** Where alerts about new messages go. Passwords and keys are encrypted before they are stored. */
 export type Alerts = {
@@ -81,6 +81,12 @@ export async function notifyLead(d: Lead, page = "") {
   if (a.email.on && s.emails.on && d.email && /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(d.email) && (await allow(`reply:${sha(d.email.toLowerCase())}`, 2, 864e5)))
     await byEmail(a.email, { mail: visitorMail(d, s), from: s.business.name, to: d.email, reply: { name: s.business.name, address: s.business.email || a.email.to }, auto: true }).catch((e) => console.error("The thank-you email failed:", e?.message));
   return out;
+}
+/** Tells the owner about sign-ins from new browsers, locked accounts and changed access. It never contains passwords or codes. */
+export async function notifySecurity(title: string, text: string) {
+  if (!(await allow("alerts:security", 30, 36e5))) return;
+  const a = await loadAlerts(), full = `${text}\n\nIf this was not you or your team, change your password under My account and sign out other devices.`;
+  await deliver(a, null, { title, text: full, short: "Open the activity log in your admin.", posts: [{ mail: noticeMail(title, full, await getSettings()), to: a.email.to }] });
 }
 /** The email test sends both templates to the owner, filled with an example. */
 export async function testAlert(a: Alerts, k: AlertKind) {

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { all } from "@/lib/db";
+import { readLeads } from "@/lib/leads";
 import { can, ROLES } from "@/lib/roles";
 import { TYPES, type TypeKey } from "@/lib/schema";
 import { getSettings } from "@/lib/content";
@@ -16,7 +17,7 @@ type Row = { id: number; type: TypeKey; title: string; status: string; data: str
 export default async function Page({ searchParams }: { searchParams: Promise<{ denied?: string }> }) {
   const u = await requireUser(), denied = (await searchParams).denied, mine = u.role === "author", now = Date.now(), today = dayOf(now);
   const rows = await all<Row>(`SELECT id,type,title,status,data,seo,updated_at,published_at FROM content ${mine ? "WHERE author_id=?" : ""} ORDER BY updated_at DESC`, mine ? [u.id] : []);
-  const leads = can(u.role, "leads") ? await all<{ id: number; name: string; email: string; kinds: string; form: string; message: string; status: string; created_at: number }>("SELECT id,name,email,kinds,form,substr(message,1,160) message,status,created_at FROM leads ORDER BY id DESC LIMIT 2000") : null;
+  const leads = can(u.role, "leads") ? await readLeads(2000) : null;
   const live = rows.filter((r) => r.status === "published" && (r.published_at ?? 0) <= now), drafts = rows.filter((r) => r.status === "draft"), next = rows.filter((r) => r.status === "published" && (r.published_at ?? 0) > now), fresh = leads?.filter((l) => l.status === "new") ?? [];
   const bars = leads && Array.from({ length: 30 }, (_, i) => { const d = today - 29 + i; return { d, n: leads.filter((l) => dayOf(l.created_at) === d).length }; }), month = bars?.reduce((a, b) => a + b.n, 0) ?? 0, top = Math.max(1, ...(bars ?? []).map((b) => b.n));
   const { titleEnd } = (await getSettings()).seo;
@@ -33,7 +34,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
     <div className="hm"><div>
       {leads && <section className="card inx" aria-label="Messages"><div className="big1" data-hot={fresh.length > 0}><p><b>{fresh.length}</b><span>{fresh.length === 1 ? "message waits" : "messages wait"} for your answer</span></p>
         {bars && month > 0 && <div><ol className="trend" aria-label="Messages per day, last 30 days">{bars.map((b) => <li key={b.d} tabIndex={b.n ? 0 : undefined}><i style={{ height: `${(b.n / top) * 100}%` }} /><span>{dayName(b.d)}: {b.n}</span></li>)}</ol><p className="trx"><span>{dayName(bars[0].d)}</span><span>{month} in 30 days</span><span>Today</span></p></div>}</div>
-        {fresh.length ? <ul className="mls">{fresh.slice(0, 5).map((l) => <li key={l.id}><Link href={`/admin/leads/?open=${l.id}`}><b>{l.name || l.email || "No name given"}</b><span>{l.message || l.kinds || "No text"}</span><small>{ago(l.created_at, now)}</small></Link></li>)}</ul> : <p className="empty">You have answered everything. New messages from your forms and chat show here.</p>}
+        {fresh.length ? <ul className="mls">{fresh.slice(0, 5).map((l) => <li key={l.id}><Link href={`/admin/leads/?open=${l.id}`}><b>{l.name || l.email || "No name given"}</b><span>{l.message.slice(0, 160) || l.kinds || "No text"}</span><small>{ago(l.created_at, now)}</small></Link></li>)}</ul> : <p className="empty">You have answered everything. New messages from your forms and chat show here.</p>}
         <Link className="more1" href="/admin/leads/">{fresh.length > 5 ? `See all ${fresh.length} new messages` : "Open form entries"}</Link></section>}
       <section className="card"><h2 className="h3">Continue editing</h2>{rows.length ? <ul className="mls">{rows.slice(0, 5).map((r) => <li key={r.id}><Link href={`/admin/content/${r.type}/${r.id}/`}><b>{r.title}</b><span>{TYPES[r.type].one}{r.status === "draft" && ", draft"}</span><small>{ago(r.updated_at, now)}</small></Link></li>)}</ul> : <p className="empty">Nothing yet. Write your first post.</p>}</section>
     </div><div>

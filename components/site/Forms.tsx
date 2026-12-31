@@ -5,6 +5,7 @@ import { Art } from "./A";
 import { FORM_ART } from "@/lib/schema";
 import { KNOWN, blank, fieldProblem, type Answers, type FormDef, type FormField } from "@/lib/forms";
 import { sendLead } from "@/app/(site)/actions";
+import { proof, warm } from "./proof";
 
 /** Pictures for the choices the design knows. New options get the bolt. */
 const picOf = (o: string) => FORM_ART[o] ?? "bolt";
@@ -17,13 +18,13 @@ function useForm(def: FormDef, before?: (id: string) => void) {
   const [f, setF] = useState<Answers>(() => blank(def)), [err, setErr] = useState<Record<string, string>>({}), [state, setState] = useState<"" | "busy" | "sent" | "fail">(""), [note, setNote] = useState("");
   const trap = useRef<HTMLInputElement>(null), born = useRef(0), page = usePathname();
   useEffect(() => { born.current = Date.now(); }, []);
-  const put = (id: string, v: Answers[string]) => { setF((o) => ({ ...o, [id]: v })); setErr((o) => ({ ...o, [id]: "" })); setState((s) => (s === "busy" ? s : "")); };
+  const put = (id: string, v: Answers[string]) => { warm().catch(() => {}); setF((o) => ({ ...o, [id]: v })); setErr((o) => ({ ...o, [id]: "" })); setState((s) => (s === "busy" ? s : "")); };
   const send = async () => {
     if (state === "busy") return false;
     const x = Object.fromEntries(def.fields.map((q) => [q.id, fieldProblem(q, f[q.id])]).filter((q) => q[1])); setErr(x);
     const first = Object.keys(x)[0]; if (first) { before?.(first); setTimeout(() => document.getElementById(`${def.id}-${first}`)?.focus(), 30); return false; }
     setState("busy");
-    try { const r = await sendLead({ form: def.id, values: f, page, trap: trap.current?.value ?? "", ms: Date.now() - born.current }); setState(r.ok ? "sent" : "fail"); setNote(r.note); return r.ok; }
+    try { const r = await sendLead({ form: def.id, values: f, page, trap: trap.current?.value ?? "", ms: Date.now() - born.current, proof: await proof() }); setState(r.ok ? "sent" : "fail"); setNote(r.note); return r.ok; }
     catch { setState("fail"); setNote("That didn't go through. Check your connection and try again."); return false; }
   };
   /** Checks one step before moving on. The message is read out, and typed fields also get the cursor. */

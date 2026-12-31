@@ -60,5 +60,11 @@ export function visitorMail(d: Lead, s: Settings): Mail {
   return { subject, html: shell(s, c, { title: subject, pre: one(text).slice(0, 140), tag: "", head: esc(title), body, foot: `${esc(b.name)}, ${esc([b.city, b.region].filter(Boolean).join(", "))}. ${esc(b.phone)}<br>You get this email because this address was used in a form on our website. If that was not you, you can ignore it.` }), text: [title, "", text, "", ...(steps.length ? [m.stepsTitle, ...steps.map((x, i) => `${i + 1}. ${x}`), ""] : []), ...(picked.length ? ["What you picked", ...picked.map(([k, v]) => `${k}: ${v}`), ""] : []), m.more, wa ? `WhatsApp: https://wa.me/${wa}` : "", `Email: ${b.email}`, "", b.person, `${b.role}, ${b.name}`].join("\n") };
 }
 
+/** A security notice for the owner. */
+export function noticeMail(title: string, text: string, s: Settings): Mail {
+  const c = look(s.theme);
+  return { subject: one(`Security: ${title}`), html: shell(s, c, { title, pre: one(text).slice(0, 140), tag: "Security", head: esc(title), body: `<p style="margin:0;${FONT}font-size:18px;line-height:29px;color:${c.ink};word-break:break-word">${lines(text)}</p>`, foot: "You get this because alerts are on in your website admin. This email never asks for a password." }), text: `${title}\n\n${text}` };
+}
+
 /** Used for the previews and the test. */
 export const SAMPLE: Lead = { form: "Project brief", name: "Asha Patel", email: "asha@example.com", company: "Patel Dental", kinds: ["AI agent", "WordPress site"], message: "We get the same ten questions on WhatsApp every day.\nCan an AI agent answer them and book appointments?", extra: { Budget: "$1k to $3k", "When do you want to launch?": "within a month", "Phone or WhatsApp": "+91 98765 43210" }, picked: [["What do you need?", "AI agent, WordPress site"], ["Budget", "$1k to $3k"], ["When do you want to launch?", "within a month"]] };
