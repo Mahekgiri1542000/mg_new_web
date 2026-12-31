@@ -23,6 +23,15 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### Mountain climb on the home page (31 December 2026)
+
+- Checked the design again. Only one part of the home page had changed: "How a project runs".
+- An orange ball now climbs a mountain past four flags while the visitor scrolls. A chat, a signed plan and a staging page appear on the way, and at the top the ball becomes the sun. Clicking a step sends the ball there.
+- On phones the mountain stays at the top while the steps scroll under it. Visitors who prefer less motion see the finished picture.
+- In the admin it is a choice under Pages, Home, Steps, Look. It needs exactly four steps; with another number the plain numbers show.
+- The old home page is saved under History.
+- Not on the live site yet: waiting for the owner to say push.
+
 ### New logo, block story and raised buttons (31 December 2026)
 
 - Applied the owner's updated design to the website and the admin.

@@ -111,3 +111,50 @@ body:has(.chb) .pg .sty-n{right:max(var(--gx),214px)}
 .hx-logo span,.hx-a,.pg .hx-cta{white-space:nowrap}.hx-logo svg{flex:none}
 @media (max-width:1360px){.hx-nav:has(>:nth-child(7)){gap:0}.pg .hx-nav:has(>:nth-child(7)) .hx-a{padding-left:9px;padding-right:9px;font-size:16px}.hx-in:has(.hx-nav>:nth-child(7)){gap:12px}}
 @media (max-width:1200px){.pg .hx-a{padding-left:10px;padding-right:10px}}
+
+/* Steps as a mountain climb, from the design. */
+.cl{margin:0 calc(var(--gx)*-1);--m1:color-mix(in srgb,var(--fg) 15%,var(--bg));--m2:color-mix(in srgb,var(--fg) 24%,var(--bg));--m3:color-mix(in srgb,var(--fg) 8%,var(--bg))}
+.cl-v{display:block;width:100%;height:auto;overflow:hidden}
+.cl-v .r1{fill:var(--m1)}
+.cl-v .r2{fill:var(--m2)}
+.cl-v .r3{fill:var(--m3)}
+.cl-v :is(.sn,.f){fill:var(--fg)}
+.cl-v .k{fill:var(--bg)}
+.cl-v .m{fill:color-mix(in srgb,var(--fg) 72%,var(--bg))}
+.cl-v :is(.o,.cb){fill:var(--hv)}
+.cl-v .tr{fill:none;stroke:color-mix(in srgb,var(--fg) 45%,var(--bg));stroke-width:5;stroke-dasharray:2 14;stroke-linecap:round}
+.cl-v .td{fill:none;stroke:var(--hv);stroke-width:8;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:0}
+.cl-v .sg{fill:none;stroke:var(--hv);stroke-width:6;stroke-linecap:round;stroke-dasharray:1 1}
+.cl-v .po{fill:var(--fg)}
+.cl-v .fg{fill:var(--hv);transition:transform .7s cubic-bezier(.3,1.400,.4,1),fill .3s}
+.cl-v text{font:800 27px var(--f-head),sans-serif;fill:var(--on);text-anchor:middle}
+.cl-v .cf[data-on=false] .fg{transform:translateY(58px);fill:color-mix(in srgb,var(--fg) 55%,var(--bg))}
+.cl-v .cs{transform-box:fill-box;transform-origin:30% 100%;transition:transform .6s cubic-bezier(.3,1.500,.4,1),opacity .25s}
+.cl-v .cs[data-on=false]{transform:translateY(30px) scale(.3);opacity:0}
+.cl-v .cu{fill:var(--bg);stroke:var(--fg);stroke-width:3;transform:translate(112px,26px)}
+.cl-s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 5%;margin:0}
+.cl-s li{border-left:3px solid var(--line);padding:26px 26px 6px 20px;margin-left:-1.500px;transition:border-color .3s}
+.pg .cl-s button{display:block;padding:0;width:100%;text-align:left}
+.cl-s .n{display:block;font-weight:600;color:var(--mut);transition:color .3s}
+.cl-s b{display:block;font-family:var(--f-head),sans-serif;font-weight:700;font-size:clamp(23px,2vw,30px);line-height:1.15;letter-spacing:-.025em;margin:6px 0 10px}
+.cl-s p{color:var(--mut)}
+.cl-s li[data-on=true]{border-color:var(--hv)}
+.cl-s li[data-on=true] .n,.cl-s button:hover b{color:var(--ht)}
+.cl[data-run] .cl-s li[data-now=false]{opacity:.78}
+.cl-s li{transition:opacity .3s,border-color .3s}
+@media (prefers-reduced-motion:no-preference){.cl-v .cs1 .b2{animation:clb 2.4s ease-in-out infinite}
+.cl-v .sg{animation:cls 4s ease-in-out infinite}
+.cl-v .cs3 .b2{transform-box:fill-box;transform-origin:0 50%;animation:clw 5s infinite}
+.cl-v .cs3 .b3{transform-box:fill-box;transform-origin:50% 50%;animation:clp 5s infinite}
+.cl-v .cu{animation:clc 5s ease-in-out infinite}}
+@keyframes clb{50%{transform:translateY(-9px)}}
+@keyframes cls{0%{stroke-dashoffset:1}35%,100%{stroke-dashoffset:0}}
+@keyframes clw{0%,12%{transform:scaleX(0)}30%,100%{transform:none}}
+@keyframes clp{0%,52%{transform:scale(0)}64%,100%{transform:none}}
+@keyframes clc{0%,10%{transform:translate(16px,-20px)}30%{transform:translate(124px,-20px)}52%,64%{transform:translate(72px,22px)}100%{transform:translate(112px,26px)}}
+@media (max-width:760px){.cl-w{position:sticky;top:69px;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.cl-v{height:300px}
+.cl-s{grid-template-columns:minmax(0,1fr);padding:0 var(--gx)}
+.cl-s li{min-height:210px;margin:0}}
+.pg .cl-s h3{font:inherit;letter-spacing:inherit}
+[data-motion=calm] .cl-v *{animation:none!important}

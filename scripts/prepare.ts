@@ -42,6 +42,17 @@ async function blockLook() {
   await run("INSERT OR IGNORE INTO settings(key,value) VALUES('block_look',?)", [JSON.stringify("2026-12-31")]);
 }
 
+/** One time: "How a project runs" on the home page becomes the mountain climb from the design. The old page is under History. */
+async function climbLook() {
+  if ((await all("SELECT key FROM settings WHERE key='climb_look'")).length) return;
+  const home = (await all<any>("SELECT id,title,slug,data,seo FROM content WHERE type='page' AND slug='home'"))[0], d = home && JSON.parse(home.data), at = d?.blocks?.findIndex((b: any) => b.type === "steps") ?? -1;
+  if (at >= 0 && d.blocks[at].look !== "climb" && d.blocks[at].items?.length === 4) {
+    await run("INSERT INTO revisions(content_id,snapshot,user_name,created_at) VALUES(?,?,?,?)", [home.id, JSON.stringify({ title: home.title, slug: home.slug, data: d, seo: JSON.parse(home.seo) }), "Before the mountain climb", Date.now()]);
+    await run("UPDATE content SET data=? WHERE id=?", [JSON.stringify({ ...d, blocks: d.blocks.map((b: any, i: number) => (i === at ? { ...b, look: "climb" } : b)) }), home.id]);
+  }
+  await run("INSERT OR IGNORE INTO settings(key,value) VALUES('climb_look',?)", [JSON.stringify("2026-12-31")]);
+}
+
 async function main() {
   const empty = !(await all("SELECT id FROM content LIMIT 1")).length;
   const redesign = !empty && !(await all("SELECT key FROM settings WHERE key='redesign'")).length;
@@ -49,6 +60,7 @@ async function main() {
   const r = spawnSync(process.execPath, ["node_modules/tsx/dist/cli.mjs", "scripts/seed.ts", ...(empty ? [] : [redesign ? "--redesign" : "--update"])], { stdio: "inherit" });
   if (r.status !== 0) throw new Error("The starter content could not be added.");
   await blockLook();
+  await climbLook();
   await ensureAdmin();
   console.log("Database ready.");
 }

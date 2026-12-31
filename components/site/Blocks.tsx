@@ -7,6 +7,7 @@ import { A, Arr, Art, Buttons, Go, Plus, Ticks, artKey, Mark } from "./A";
 import { Brief, PlainForm } from "./Forms";
 import { BlogIndex, PostCards, type Card } from "./BlogIndex";
 import { Places, type Place } from "./Places";
+import { Climb } from "./Climb";
 import { Scene } from "./Scene";
 import { AgentDemo, Finder, FlowDemo, Hours, JobPicker, ServiceStack, Simulator, StoreDemo, ToyHero, WorkIndex, WorkMap, WorkWall, type Site } from "./Toys";
 
@@ -83,7 +84,7 @@ function One({ b, every, s, crumb }: { b: Block } & Ctx) {
     case "pairs": return <section id={id} className={cls}>{head}<ul className="bgl">{items.map((x, i) => <li key={i}><h3>{x.h}</h3><p>{x.text}</p></li>)}</ul></section>;
     case "compare": return <section id={id} className={cls}><h2 className="h2" style={{ marginBottom: "clamp(36px, 4vw, 56px)" }}>{b.title}</h2><div className="ntx"><div><h3 className="h3">{b.left}</h3><Ticks list={b.leftList} /></div><div><h3 className="h3">{b.right}</h3><Ticks list={b.rightList} /></div></div></section>;
     case "split": return <section id={id} className={`${cls} ac`}><div><h2 className="h2">{b.title}</h2>{b.intro && <p className="lead" style={{ marginTop: 20 }}>{b.intro}</p>}</div><div>{b.text && <p className="lead">{b.text}</p>}<Ticks list={b.points} /><Buttons list={b.buttons} /></div></section>;
-    case "steps": return <section id={id} className={cls}>{head}<ol className="st4">{items.map((x, i) => <li key={i}><h3 className="h3">{x.h}</h3><p>{x.text}</p></li>)}</ol></section>;
+    case "steps": return <section id={id} className={cls}>{head}{b.look === "climb" && items.length === 4 ? <Climb items={items} /> : <ol className="st4">{items.map((x, i) => <li key={i}><h3 className="h3">{x.h}</h3><p>{x.text}</p></li>)}</ol>}</section>;
     case "stats": return b.title ? <section id={id} className={cls}>{head}<div className="nm">{items.map((x, i) => <div key={i}><b>{x.n}</b><p>{x.text}</p></div>)}</div></section> : <div id={id} className="cfx">{items.map((x, i) => <div key={i}><b>{x.n}</b><p>{x.text}</p></div>)}</div>;
     case "faq": return <section id={id} className={`${cls} sp2`}><div><h2 className="h2">{b.title}</h2>{b.intro && <p className="lead" style={{ margin: "18px 0 28px", maxWidth: "24em" }}>{b.intro}</p>}<Buttons list={b.buttons} from={1} style={{ marginTop: b.intro ? 0 : undefined }} /></div><Faq items={b.items} name={`f-${b.id}`} /></section>;
     case "answer": return <section id={id} className={`${cls} fdx`}><div><h2 className="h2" style={{ marginBottom: 24 }}>{b.title}</h2><p className="lead quick">{b.answer}</p><Html html={b.html} className="rt lead" /><Buttons list={b.buttons} /></div>{b.facts?.length > 0 && <dl className="fx0">{b.facts.map((f: any, i: number) => <div key={i}><dt>{f.k}</dt><dd>{f.href ? <A href={f.href}>{f.v}</A> : f.v}</dd></div>)}</dl>}</section>;
