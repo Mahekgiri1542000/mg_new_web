@@ -46,6 +46,8 @@ function open(): Promise<Client> {
     if (!cols.includes("username")) await c.execute("ALTER TABLE users ADD COLUMN username TEXT").catch((e) => { if (!/duplicate/i.test(String(e))) throw e; });
     const lead = (await c.execute("PRAGMA table_info(leads)")).rows.map((x) => String(x.name));
     if (!lead.includes("form")) await c.execute("ALTER TABLE leads ADD COLUMN form TEXT NOT NULL DEFAULT ''").catch((e) => { if (!/duplicate/i.test(String(e))) throw e; });
+    const media = (await c.execute("PRAGMA table_info(media)")).rows.map((x) => String(x.name));
+    if (!media.includes("user_id")) await c.execute("ALTER TABLE media ADD COLUMN user_id INTEGER").catch((e) => { if (!/duplicate/i.test(String(e))) throw e; });
     await c.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_username ON users(username)");
     return c;
   })());

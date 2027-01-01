@@ -357,11 +357,15 @@ export async function uploadMedia(fd: FormData): Promise<Result> {
     } catch { return no("That file could not be read as a picture."); }
     const name = f.name.replace(/\.[^.]+$/, "").slice(0, 100), file = `${slugify(name).slice(0, 50) || "image"}-${randomBytes(4).toString("hex")}.webp`, src = `/media/${file}`;
     await mkdir(UPLOADS, { recursive: true }); await writeFile(path.join(UPLOADS, file), out.data);
-    const r = await run("INSERT INTO media(src,name,alt,w,h,size,created_at) VALUES(?,?,?,?,?,?,?)", [src, name, String(fd.get("alt") ?? "").slice(0, 300), out.info.width, out.info.height, out.info.size, Date.now()]);
+    const r = await run("INSERT INTO media(src,name,alt,w,h,size,user_id,created_at) VALUES(?,?,?,?,?,?,?,?)", [src, name, String(fd.get("alt") ?? "").slice(0, 300), out.info.width, out.info.height, out.info.size, u.id, Date.now()]);
     await log(u, "Uploaded picture", name); return yes("Picture added.", { id: r.id, src });
   });
 }
-export async function saveAlt(id: number, alt: string): Promise<Result> { return guard("media", async () => { await run("UPDATE media SET alt=? WHERE id=?", [String(alt).slice(0, 300), Number(id)]); return yes("Description saved."); }); }
+export async function saveAlt(id: number, alt: string): Promise<Result> { return guard("media", async (u) => {
+  const m = await one<{ user_id: number | null }>("SELECT user_id FROM media WHERE id=?", [Number(id)]); if (!m) return no("Not found.");
+  if (!can(u.role, "publish") && m.user_id !== u.id) return no("You can only describe pictures you uploaded.");
+  await run("UPDATE media SET alt=? WHERE id=?", [String(alt).slice(0, 300), Number(id)]); return yes("Description saved.");
+}); }
 export async function deleteMedia(id: number): Promise<Result> {
   return guard("publish", async (u) => {
     const m = await one<{ src: string; name: string }>("SELECT src,name FROM media WHERE id=?", [Number(id)]); if (!m) return no("Already deleted.");
@@ -410,7 +414,7 @@ export async function deleteUser(id: number): Promise<Result> {
   return guard("users", async (u) => {
     if (id === u.id) return no("You can't delete yourself."); const t = await one<{ email: string; role: string }>("SELECT email,role FROM users WHERE id=?", [Number(id)]); if (!t) return no("Not found.");
     if (t.role === "super_admin" && (await lastSuper(id))) return no("At least one super admin has to stay.");
-    await run("DELETE FROM sessions WHERE user_id=?", [id]); await run("UPDATE content SET author_id=NULL WHERE author_id=?", [id]); await run("DELETE FROM users WHERE id=?", [id]); await log(u, "Deleted person", t.email); warn("Admin access was changed", `${u.name} removed ${t.email}.`); return yes("Person removed.");
+    await run("DELETE FROM sessions WHERE user_id=?", [id]); await run("UPDATE content SET author_id=NULL WHERE author_id=?", [id]); await run("UPDATE media SET user_id=NULL WHERE user_id=?", [id]); await run("DELETE FROM users WHERE id=?", [id]); await log(u, "Deleted person", t.email); warn("Admin access was changed", `${u.name} removed ${t.email}.`); return yes("Person removed.");
   });
 }
 
