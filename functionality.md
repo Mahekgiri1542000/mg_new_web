@@ -30,6 +30,11 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Step builds | Each step of "How a project runs" has a small build that grows |
 | 3D scenes | Home, Shopify and about stories that change while scrolling. A still picture is shown to visitors who prefer less motion. Devices without a graphics card get still pictures, so the page stays fast |
 | Work | 3D wall, industry filter, globe with clients, a case study for each site, and longer case studies (GUJ Patolas online store, GoHighLevel automation) |
+| Project pages | For each website: 3D screen, problem, client details, needs that light up the parts answering them, site map, similar websites, next project |
+| Service examples | Beside the heading of five services: ad cost calculator, search and AI answer, who sees what, first version planner, page editor. Choose it in the service form |
+| Fit scale | Visitors press the lines that are true for them and a scale gives advice. The advice texts can be edited |
+| Case study demos | Picture to zoom into, staff roles to try, counter sale to try. Each is a section in the page builder |
+| Questions as a chat | Pick a question and the answer comes back in a chat. On phones they open as a list |
 | Follow-up simulator | On the GoHighLevel case study: visitors play a lead and see what the automation does |
 | Locations | Country, city and local service pages, each listing every service |
 | Every service, anywhere | Pick a country to see all services, local time and shared hours |
@@ -50,7 +55,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Feature | What it does |
 |---|---|
 | Dashboard | New messages, live pages, blog posts and drafts, a 30-day message chart, shortcuts, latest messages, recent edits and pages that could rank better |
-| Pages | Build pages from 45 ready sections: add, move, copy, hide, remove |
+| Pages | Build pages from 48 ready sections: add, move, copy, hide, remove |
 | Blog | Write, preview, publish, unpublish and schedule posts. The editor has tables, checklists, notes and code |
 | Blog topics | Add topics, choose their picture, and set the reading order |
 | Services, locations, work | Add, edit and reorder |

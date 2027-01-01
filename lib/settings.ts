@@ -61,15 +61,15 @@ export const DEFAULTS: Settings = {
     { group: "Growth and care", label: "Care, speed and backups", note: "Updates, monitoring and fast pages", href: "/services/#care", art: "bolt", points: ["Updates tested on staging", "Backups with MG True Backup", "Speed and Core Web Vitals fixes"] },
   ],
   menuWork: [
+    { label: "GUJ Patolas", note: "Online store and counter sales", href: "/work/guj-patolas-online-store/", image: "/work/guj-patolas-home.webp" },
     { label: "York Chutes Ltd.", note: "Chutes and ventilation, Ontario", href: "/work/york-chutes/", image: "/work/york-chutes.webp" },
     { label: "Focus North Academy", note: "Tutoring academy, Toronto", href: "/work/focusnorthacademy-com/", image: "/work/focus-north-academy.webp" },
     { label: "Seraphim Supercars", note: "Luxury car rental, Miami", href: "/work/seraphimsupercars-com/", image: "/work/seraphim-supercars.webp" },
-    { label: "Futur Immobilier", note: "Real estate, Québec", href: "/work/futurimmobilier-ca/", image: "/work/futur-immobilier.webp" },
   ],
   menuText: {
     note: "Not sure which one you need?", helpLabel: "Tell us the problem", helpHref: "/contact/",
     caseMeta: "Case study: GoHighLevel automation", caseTitle: "No open-house visitor forgotten", caseLink: "Try it yourself", caseHref: "/work/gohighlevel-real-estate-automation/", caseImage: "/scene/board.webp",
-    workTitle: "Websites", workNote: "15 websites you can open and click through.",
+    workTitle: "Websites", workNote: "Every project has its own page.",
   },
   footerServices: [
     { label: "AI agents & automation", href: "/services/ai-solutions/" }, { label: "Shopify stores & apps", href: "/services/shopify/" }, { label: "Custom CRM, CMS & SaaS", href: "/services/custom-cms/" }, { label: "WordPress", href: "/services/wordpress-development/" },

@@ -4,7 +4,7 @@
   "title": "Custom WordPress development",
   "seo": {
    "title": "Custom WordPress Development Agency | Mahekgiri",
-   "description": "Custom WordPress themes and plugins built with ACF Flexible Content, so your team can edit every page. By a web agency in Rajkot, India.",
+   "description": "Custom WordPress themes and plugins with ACF Flexible Content, so your team can build and edit pages from reusable sections without calling a developer.",
    "keyword": "custom WordPress development"
   },
   "data": {
@@ -16,32 +16,46 @@
    "group": "wordpress",
    "blocks": [
     {
-     "type": "features",
+     "type": "cards",
      "inv": true,
      "title": "What you get",
      "items": [
       {
        "h": "Custom theme",
-       "text": "Hand-coded to your design, with only the code your pages use."
+       "text": "Hand-coded to your design, with only the code your pages use.",
+       "scene": "spec",
+       "say": []
       },
       {
        "h": "Custom plugins",
-       "text": "Features your site needs that no ready-made plugin does well."
+       "text": "Features your site needs that no ready-made plugin does well.",
+       "scene": "switches",
+       "say": [
+        "Opening hours",
+        "Booking form",
+        "Staff list"
+       ]
       },
       {
        "h": "Reusable sections",
-       "text": "ACF Flexible Content fields named for humans, not developers."
+       "text": "ACF Flexible Content fields named for humans, not developers.",
+       "scene": "page",
+       "say": []
       },
       {
        "h": "Clean handover",
-       "text": "WordPress coding standards, peer review and an editable site."
+       "text": "WordPress coding standards, peer review and an editable site.",
+       "scene": "own",
+       "say": []
       }
-     ]
+     ],
+     "intro": "A site your team can run.",
+     "look": "moving"
     },
     {
      "type": "compare",
      "title": "Is a custom build right for you?",
-     "intro": "A custom theme costs more at the start than a bought one. It pays off when these lines sound like you.",
+     "intro": "Press every line that is true for you and watch the scale.",
      "left": "A good fit",
      "leftList": [
       "Your site brings in leads or sales, so speed matters",
@@ -55,7 +69,15 @@
       "The content changes once a year",
       "A ready-made theme already does all you need"
      ],
-     "inv": false
+     "inv": false,
+     "look": "scale",
+     "msgs": [
+      "Press a line to start | The scale shows if a custom build makes sense.",
+      "Yes, go custom | It will be easier to keep fast and to change.",
+      "Probably yes | Start with the pages people edit most.",
+      "It could go both ways | Ask us. A short look at your site will tell.",
+      "Something simpler will do | A ready-made theme will cost you less."
+     ]
     },
     {
      "type": "pairs",
@@ -87,7 +109,8 @@
        "text": "You get the code, the accounts and a walk through the editor. Every field is named so your team can work without asking us."
       }
      ],
-     "inv": true
+     "inv": true,
+     "look": "lit"
     },
     {
      "type": "steps",
@@ -111,7 +134,8 @@
        "text": "Checks for speed, SEO and coding standards, then launch and handover."
       }
      ],
-     "inv": false
+     "inv": false,
+     "look": "climb"
     },
     {
      "type": "workPicks",
@@ -143,7 +167,7 @@
      "type": "faq",
      "inv": false,
      "title": "Common questions",
-     "intro": "Anything else? Just send a message.",
+     "intro": "Pick a question. The answer comes back in the chat.",
      "items": [
       {
        "q": "How is a custom theme different from a bought theme?",
@@ -151,27 +175,28 @@
       },
       {
        "q": "Can my team edit the site without a developer?",
-       "a": "Yes. Pages are built from named sections with simple fields, so your team can add, reorder and edit content on their own. New section types are the part that needs a developer."
+       "a": "Yes. Pages are built from named sections with simple fields, so your team can add, reorder and edit content. A new type of section still needs a developer."
       },
       {
        "q": "Can you take over an existing WordPress site?",
-       "a": "Yes. We start with a review of the theme, plugins and hosting, then tell you what to keep, fix or rebuild before any work begins."
+       "a": "Yes. We review the theme, plugins and hosting first, then tell you what to keep, fix or rebuild before any work starts."
       },
       {
        "q": "How long does a custom WordPress website take?",
-       "a": "It depends mostly on the number of different page layouts, not the number of pages. We count the layouts and special features during scoping and put the timeline in the written proposal, so you know the dates before you agree."
+       "a": "It depends on the number of different layouts, not the number of pages. We count them during scoping and put the timeline in the proposal, so you know the dates before you agree."
       },
       {
        "q": "Will my Google rankings survive a rebuild?",
-       "a": "Usually, when addresses, titles and useful content are kept and changed addresses are redirected. Some movement in the first weeks is normal. We list every existing address before the build so none is forgotten."
+       "a": "Usually, if addresses, titles and useful content are kept and changed addresses are redirected. Some movement in the first few weeks is normal. We list every address before the build so none is missed."
       },
       {
        "q": "Can you build a WooCommerce shop?",
-       "a": "Yes. For a shop that sells a small range beside a content site, WooCommerce works well. For a business that is mainly a shop, we often suggest Shopify, because hosting, updates and checkout security are handled for you."
+       "a": "Yes. WooCommerce works well for a small range next to a content site. If the business is mainly a shop, we often suggest Shopify, because it handles hosting, updates and checkout security for you."
       }
      ]
     }
-   ]
+   ],
+   "toy": "wp"
   }
  },
  {
@@ -260,7 +285,8 @@
        "text": "We can work in your repository, your staging site and your project tool, under your name and with an NDA."
       }
      ],
-     "inv": true
+     "inv": true,
+     "look": "lit"
     },
     {
      "type": "steps",
@@ -284,7 +310,8 @@
        "text": "We check every breakpoint and browser, fix the notes, then launch or pass the theme to your team."
       }
      ],
-     "inv": false
+     "inv": false,
+     "look": "climb"
     },
     {
      "type": "workPicks",
@@ -316,7 +343,7 @@
      "type": "faq",
      "inv": false,
      "title": "Common questions",
-     "intro": "Anything else? Just send a message.",
+     "intro": "Pick a question. The answer comes back in the chat.",
      "items": [
       {
        "q": "What do you need to start?",
@@ -433,7 +460,8 @@
        "text": "You get a short walk through the templates and rules, so the site stays consistent after we leave."
       }
      ],
-     "inv": true
+     "inv": true,
+     "look": "lit"
     },
     {
      "type": "steps",
@@ -457,13 +485,14 @@
        "text": "Checks for speed, SEO and coding standards, then launch and handover."
       }
      ],
-     "inv": false
+     "inv": false,
+     "look": "climb"
     },
     {
      "type": "faq",
      "inv": true,
      "title": "Common questions",
-     "intro": "Anything else? Just send a message.",
+     "intro": "Pick a question. The answer comes back in the chat.",
      "items": [
       {
        "q": "Elementor or a custom theme?",
@@ -499,7 +528,7 @@
   "title": "Custom CRM and CMS development",
   "seo": {
    "title": "Custom CRM & CMS Development Company | Mahekgiri",
-   "description": "Custom CRM and CMS development built around your clients, content, roles and approvals, with AI summaries and an API for your other tools.",
+   "description": "Custom CRM and CMS development around your own clients, content, roles and approval steps, with an API that connects your website and other tools.",
    "keyword": "custom CRM and CMS development"
   },
   "data": {
@@ -509,32 +538,50 @@
    "answer": "A custom CRM or CMS is a system built around your own clients, content, roles and approval steps. It makes sense when a ready-made tool would need heavy changes to fit. You get only the screens your team uses, plus an API that connects your website and other tools.",
    "blocks": [
     {
-     "type": "features",
+     "type": "cards",
      "inv": true,
      "title": "What goes into it",
      "items": [
       {
        "h": "Your content types",
-       "text": "Fields and screens that match how your team already works."
+       "text": "Fields and screens that match how your team already works.",
+       "scene": "board",
+       "say": []
       },
       {
        "h": "Roles and permissions",
-       "text": "Each person sees and changes only what they should."
+       "text": "Each person sees and changes only what they should.",
+       "scene": "switches",
+       "say": [
+        "Can read",
+        "Can edit",
+        "Can approve"
+       ]
       },
       {
        "h": "API access",
-       "text": "The same content can feed a website, an app or another tool."
+       "text": "The same content can feed a website, an app or another tool.",
+       "scene": "link",
+       "say": []
       },
       {
        "h": "Security",
-       "text": "Hashed passwords, two-step sign-in and an activity log."
+       "text": "Hashed passwords, two-step sign-in and an activity log.",
+       "scene": "checks",
+       "say": [
+        "Password hashed",
+        "Two-step sign-in",
+        "Activity logged"
+       ]
       }
-     ]
+     ],
+     "intro": "The base every system gets.",
+     "look": "moving"
     },
     {
      "type": "compare",
      "title": "Do you need a custom system?",
-     "intro": "Ready-made tools are good, and often the right answer. These are the signs that you have outgrown them.",
+     "intro": "Press every line that is true for you and watch the scale.",
      "left": "Signs you have",
      "leftList": [
       "People copy the same data between two or three tools",
@@ -548,7 +595,15 @@
       "The process changes every few weeks",
       "Only one person will use the system"
      ],
-     "inv": false
+     "inv": false,
+     "look": "scale",
+     "msgs": [
+      "Press a line to start | The scale shows if a custom system makes sense.",
+      "Yes, build your own | Start with the three or four parts you need most.",
+      "Probably yes | Begin with one screen your team uses daily.",
+      "It could go both ways | Ask us. We also set up ready-made tools.",
+      "Not yet | A ready-made tool will cost you less."
+     ]
     },
     {
      "type": "pairs",
@@ -580,7 +635,8 @@
        "text": "The few numbers you check every week, on one screen, with an export for everything else."
       }
      ],
-     "inv": true
+     "inv": true,
+     "look": "lit"
     },
     {
      "type": "steps",
@@ -604,7 +660,8 @@
        "text": "Old data is checked and moved, your team gets a walk through, and we stay close during the first weeks."
       }
      ],
-     "inv": false
+     "inv": false,
+     "look": "climb"
     },
     {
      "type": "caseCard",
@@ -625,7 +682,7 @@
      "type": "faq",
      "inv": false,
      "title": "Common questions",
-     "intro": "Anything else? Just send a message.",
+     "intro": "Pick a question. The answer comes back in the chat.",
      "items": [
       {
        "q": "When is a custom CMS better than WordPress?",
@@ -633,23 +690,24 @@
       },
       {
        "q": "Who owns the code?",
-       "a": "Ownership is agreed in the written proposal before work starts, along with hosting and handover."
+       "a": "Ownership is agreed in the written proposal before work starts, together with hosting and handover."
       },
       {
        "q": "How much does a custom CRM cost?",
-       "a": "It depends on the number of screens, roles and connections. We keep the first version small, price it in writing before work starts, and let real use decide what is added. That costs less than building every idea at once."
+       "a": "It depends on the number of screens, roles and connections. We keep the first version small and price it in writing before work begins. Real use decides what comes next, which costs less than building every idea at once."
       },
       {
        "q": "Can you move our data from spreadsheets or another CRM?",
-       "a": "Yes. We do a test run first, show you what does not match, such as double contacts or missing fields, and agree on the rules before the final move."
+       "a": "Yes. We do a test run first and show you what does not match, such as duplicate contacts or missing fields. We agree the rules before the final move."
       },
       {
        "q": "Is our data safe in a custom system?",
-       "a": "It is built with hashed passwords, two-step sign-in, permissions, backups and an activity log. Hosting is in your name, in a region you choose."
+       "a": "The system uses hashed passwords, two-step sign-in, permissions, backups and an activity log. Hosting is in your name, in a region you choose."
       }
      ]
     }
-   ]
+   ],
+   "toy": "cms"
   }
  },
  {
@@ -657,7 +715,7 @@
   "title": "SaaS development",
   "seo": {
    "title": "SaaS & Web App Development Company | Mahekgiri",
-   "description": "SaaS and web app development with user accounts, dashboards and API integrations, starting from the smallest version real people can use.",
+   "description": "SaaS and web app development: accounts, billing, dashboards, integrations and AI features, starting with the smallest version real users can try.",
    "keyword": "SaaS development"
   },
   "data": {
@@ -667,32 +725,56 @@
    "answer": "SaaS development is building a web app that people sign in to and use online. We build the parts most products share, such as accounts, dashboards and API integrations, and start with the smallest version that real users can try.",
    "blocks": [
     {
-     "type": "features",
+     "type": "cards",
      "inv": true,
      "title": "What a first version includes",
      "items": [
       {
        "h": "Accounts",
-       "text": "Sign-up, sign-in and roles for the people using it."
+       "text": "Sign-up, sign-in and roles for the people using it.",
+       "scene": "checks",
+       "say": [
+        "New user signs up",
+        "Email confirmed",
+        "Role: editor"
+       ]
       },
       {
        "h": "Dashboard",
-       "text": "The numbers and actions users need most, up front."
+       "text": "The numbers and actions users need most, up front.",
+       "scene": "growth",
+       "say": [],
+       "art": "bolt"
       },
       {
        "h": "Integrations",
-       "text": "Connections to the tools your business already runs on."
+       "text": "Connections to the tools your business already runs on.",
+       "scene": "link",
+       "say": [
+        "Your app",
+        "CRM",
+        "Email",
+        "Calendar"
+       ]
       },
       {
        "h": "Admin area",
-       "text": "A private view for managing users and content."
+       "text": "A private view for managing users and content.",
+       "scene": "switches",
+       "say": [
+        "New sign-ups open",
+        "Editors can publish",
+        "Weekly export"
+       ]
       }
-     ]
+     ],
+     "intro": "Enough for real people to sign in and use it.",
+     "look": "moving"
     },
     {
      "type": "compare",
      "title": "Are you ready to build?",
-     "intro": "",
+     "intro": "Press every line that is true for you and watch the scale.",
      "left": "Good signs",
      "leftList": [
       "You know people who have the problem today",
@@ -706,7 +788,15 @@
       "Nobody outside your team has seen it",
       "A no-code test could answer the main question first"
      ],
-     "inv": false
+     "inv": false,
+     "look": "scale",
+     "msgs": [
+      "Press a line to start | The scale shows if it is time to build.",
+      "Yes, you are ready | Plan version one around that one job.",
+      "Almost ready | Show the idea to a few more people first.",
+      "It could go both ways | Ask us. We can help you cut the list.",
+      "Wait a little | A small test now saves a big rebuild later."
+     ]
     },
     {
      "type": "pairs",
@@ -738,7 +828,8 @@
        "text": "Backups, error alerts, activity logs and a staging copy, so updates are tested before your users see them."
       }
      ],
-     "inv": true
+     "inv": true,
+     "look": "lit"
     },
     {
      "type": "steps",
@@ -762,7 +853,8 @@
        "text": "We launch, watch how people use it, and plan the next step from what they do."
       }
      ],
-     "inv": false
+     "inv": false,
+     "look": "climb"
     },
     {
      "type": "caseCard",
@@ -783,7 +875,7 @@
      "type": "faq",
      "inv": false,
      "title": "Common questions",
-     "intro": "Anything else? Just send a message.",
+     "intro": "Pick a question. The answer comes back in the chat.",
      "items": [
       {
        "q": "Where should a SaaS idea start?",
@@ -807,7 +899,8 @@
       }
      ]
     }
-   ]
+   ],
+   "toy": "saas"
   }
  },
  {
@@ -815,7 +908,7 @@
   "title": "SEO, AEO and GEO services",
   "seo": {
    "title": "SEO, AEO & GEO Services for AI Search | Mahekgiri",
-   "description": "SEO, AEO and GEO services: technical SEO, Core Web Vitals, direct answers and structured data for Google, ChatGPT and other AI search.",
+   "description": "SEO, AEO and GEO services: technical SEO, pages that answer one question well, structured data and Core Web Vitals, so search and AI tools can quote you.",
    "keyword": "SEO, AEO and GEO services"
   },
   "data": {
@@ -827,32 +920,56 @@
    "group": "seo",
    "blocks": [
     {
-     "type": "features",
+     "type": "cards",
      "inv": true,
      "title": "What the work covers",
      "items": [
       {
        "h": "Technical SEO",
-       "text": "Crawling, indexing, sitemaps, redirects and structured data."
+       "text": "Crawling, indexing, sitemaps, redirects and structured data.",
+       "scene": "checks",
+       "say": [
+        "Page found",
+        "Sitemap read",
+        "Old link redirected"
+       ]
       },
       {
        "h": "On-page SEO",
-       "text": "Titles, headings, internal links and pages that match a real search."
+       "text": "Titles, headings, internal links and pages that match a real search.",
+       "scene": "search",
+       "say": [
+        "web agency near me",
+        "Your website"
+       ]
       },
       {
        "h": "AEO and GEO",
-       "text": "Direct answers, clear facts and consistent business details AI can quote."
+       "text": "Direct answers, clear facts and consistent business details AI can quote.",
+       "scene": "answer",
+       "say": [
+        "Are you open on Saturday?",
+        "Yes, from 9:00 to 14:00",
+        "Source: your website"
+       ]
       },
       {
        "h": "Core Web Vitals",
-       "text": "Caching, image and code fixes for loading, response and stability."
+       "text": "Caching, image and code fixes for loading, response and stability.",
+       "scene": "backup",
+       "say": [
+        "Loads fast"
+       ],
+       "art": "bolt"
       }
-     ]
+     ],
+     "intro": "Four parts that make a page easy to find and easy to quote.",
+     "look": "moving"
     },
     {
      "type": "compare",
      "title": "Is SEO the right spend now?",
-     "intro": "",
+     "intro": "Press every line that is true for you and watch the scale.",
      "left": "A good fit",
      "leftList": [
       "People already search for what you sell",
@@ -866,7 +983,15 @@
       "The offer or the website will change soon",
       "Nobody searches for it yet"
      ],
-     "inv": false
+     "inv": false,
+     "look": "scale",
+     "msgs": [
+      "Press a line to start | The scale shows if SEO makes sense now.",
+      "Yes, a good time for SEO | We start with a look at Search Console.",
+      "Probably yes | Start with the technical fixes.",
+      "It could go both ways | Ask us. A short look at your site will tell.",
+      "Start with something else | Ads can bring visits sooner."
+     ]
     },
     {
      "type": "pairs",
@@ -902,7 +1027,8 @@
        "text": "Guides link to services, services link to proof. Visitors find the next step, and search engines see which pages matter."
       }
      ],
-     "inv": true
+     "inv": true,
+     "look": "lit"
     },
     {
      "type": "steps",
@@ -926,13 +1052,14 @@
        "text": "We compare clicks, impressions and positions with the start, tell you what changed, and choose the next step."
       }
      ],
-     "inv": false
+     "inv": false,
+     "look": "climb"
     },
     {
      "type": "faq",
      "inv": true,
      "title": "Common questions",
-     "intro": "Anything else? Just send a message.",
+     "intro": "Pick a question. The answer comes back in the chat.",
      "items": [
       {
        "q": "What is the difference between SEO, AEO and GEO?",
@@ -940,31 +1067,32 @@
       },
       {
        "q": "Can you guarantee a first-page ranking?",
-       "a": "No, and nobody honestly can, because Google decides rankings. We can commit to the work, show you what changed, and report results from Search Console."
+       "a": "No. Google decides rankings, so nobody can honestly promise one. We commit to the work, show what changed and report results from Search Console."
       },
       {
        "q": "How long does SEO take?",
-       "a": "Technical fixes can show within weeks once Google recrawls the site. Rankings for competitive searches usually take months."
+       "a": "Technical fixes can show within weeks, once Google visits the site again. Rankings for competitive searches usually take months."
       },
       {
        "q": "Do you do local SEO in India?",
-       "a": "Yes. That includes your Google Business Profile, consistent name, address and phone details, local pages and business schema for cities such as Rajkot and Ahmedabad."
+       "a": "Yes. That includes Google Business Profile, matching name, address and phone details, local pages and business schema, for cities such as Rajkot and Ahmedabad."
       },
       {
        "q": "How do I get my business mentioned by ChatGPT?",
-       "a": "There is no form to submit. AI tools rely on pages they can read and on facts that match across the web. Clear answers, consistent business details, structured data and mentions on other sites improve the odds, but nobody can guarantee a mention."
+       "a": "There is no form to send. AI tools rely on pages they can read and facts that match across the web. Clear answers, structured data and mentions on other sites improve the odds, but nobody can guarantee a mention."
       },
       {
        "q": "What does an SEO audit include?",
-       "a": "Crawling and indexing, speed on phones, titles and headings, internal links, structured data, content gaps and local details. You get a list in order of effect, written so your own developer could do the work."
+       "a": "Crawling and indexing, phone speed, titles and headings, internal links, structured data, content gaps and local details. You get a list in order of priority that your own developer could work from."
       },
       {
        "q": "Do you buy backlinks?",
-       "a": "No. Paid links that pass ranking break Google's spam rules and can harm a site. We help you earn links with useful guides, case studies, partners and listings that make sense for your trade."
+       "a": "No. Paid links that pass ranking signals break Google's spam rules and can harm a site. We help you earn links with useful guides, case studies, partners and relevant listings."
       }
      ]
     }
-   ]
+   ],
+   "toy": "seo"
   }
  },
  {
@@ -972,7 +1100,7 @@
   "title": "Google Ads and Meta Ads management",
   "seo": {
    "title": "Google Ads & Meta Ads Management | Mahekgiri",
-   "description": "Google Ads and Meta Ads setup and management with conversion tracking and fast landing pages, all in your own ad account.",
+   "description": "Google Ads and Meta Ads set up with conversion tracking and landing pages, so you can see what each lead costs. From Mahekgiri, a web agency in India.",
    "keyword": "Google Ads and Meta Ads management"
   },
   "data": {
@@ -982,32 +1110,49 @@
    "answer": "Google Ads reaches people already searching for what you sell. Meta Ads reaches people on Facebook and Instagram before they search. We set up the campaigns, the conversion tracking and the landing pages together, so you can see which spend brings in leads.",
    "blocks": [
     {
-     "type": "features",
+     "type": "cards",
      "inv": true,
      "title": "What we set up",
      "items": [
       {
        "h": "Campaigns",
-       "text": "Clear structure, sensible targeting and ads that match the page."
+       "text": "Clear structure, sensible targeting and ads that match the page.",
+       "scene": "growth",
+       "say": [],
+       "art": "mega"
       },
       {
        "h": "Conversion tracking",
-       "text": "Forms, calls and purchases measured before money is spent."
+       "text": "Forms, calls and purchases measured before money is spent.",
+       "scene": "checks",
+       "say": [
+        "Form counted",
+        "Call counted",
+        "Purchase counted"
+       ]
       },
       {
        "h": "Landing pages",
-       "text": "Fast pages built for one action."
+       "text": "Fast pages built for one action.",
+       "scene": "page",
+       "say": []
       },
       {
        "h": "Ongoing changes",
-       "text": "Search terms, budgets and ads reviewed on a schedule."
+       "text": "Search terms, budgets and ads reviewed on a schedule.",
+       "scene": "review",
+       "say": [
+        "Budget moved to what works"
+       ]
       }
-     ]
+     ],
+     "intro": "One path, from the ad to the enquiry.",
+     "look": "moving"
     },
     {
      "type": "compare",
      "title": "Are ads right for you now?",
-     "intro": "",
+     "intro": "Press every line that is true for you and watch the scale.",
      "left": "A good fit",
      "leftList": [
       "You know what a new customer is worth",
@@ -1021,7 +1166,15 @@
       "Nobody answers enquiries quickly",
       "The budget would only cover a few clicks a day"
      ],
-     "inv": false
+     "inv": false,
+     "look": "scale",
+     "msgs": [
+      "Press a line to start | The scale shows if ads make sense now.",
+      "Yes, ads can work now | Launch small, so you learn cheaply.",
+      "Probably yes | Start with one channel and a small budget.",
+      "It could go both ways | Ask us. A short look at your numbers will tell.",
+      "Fix this first | Ads will cost you less after that."
+     ]
     },
     {
      "type": "pairs",
@@ -1053,7 +1206,8 @@
        "text": "What was spent, what came in, what one lead cost and what we change next."
       }
      ],
-     "inv": true
+     "inv": true,
+     "look": "lit"
     },
     {
      "type": "steps",
@@ -1077,13 +1231,14 @@
        "text": "We check search terms, ads and costs on a schedule, stop what wastes money and move budget to what works."
       }
      ],
-     "inv": false
+     "inv": false,
+     "look": "climb"
     },
     {
      "type": "faq",
      "inv": true,
      "title": "Common questions",
-     "intro": "Anything else? Just send a message.",
+     "intro": "Pick a question. The answer comes back in the chat.",
      "items": [
       {
        "q": "Should I start with Google Ads or Meta Ads?",
@@ -1091,23 +1246,24 @@
       },
       {
        "q": "Is the ad budget included in your fee?",
-       "a": "No. You pay Google or Meta directly from your own account, and you keep the account and its data."
+       "a": "No. You pay Google or Meta directly from your own account, and you keep that account and its data."
       },
       {
        "q": "How much should I spend on Google Ads?",
-       "a": "Enough to get a useful number of clicks in your trade. We check the click prices for your searches first, then suggest a test budget you can afford to lose while learning. You pay Google directly."
+       "a": "Enough to get a useful number of clicks in your field. We check click prices for your searches first, then suggest a test budget you can afford to lose while we learn."
       },
       {
        "q": "How soon do ads bring leads?",
-       "a": "Search ads can bring visits on the first day. Give a campaign a few weeks before judging it, because the first weeks show which searches and ads are worth keeping."
+       "a": "Search ads can bring visits on the first day. Give a campaign a few weeks before you judge it. The early weeks show which searches and ads are worth keeping."
       },
       {
        "q": "Can you take over an existing account?",
-       "a": "Yes. We keep its history, check tracking, search terms and settings, and show you what we would change before we touch anything."
+       "a": "Yes. We keep the history, check the tracking, search terms and settings, and show you the changes before we make them."
       }
      ]
     }
-   ]
+   ],
+   "toy": "ads"
   }
  },
  {
@@ -1196,7 +1352,8 @@
        "text": "Messages go only to people who agreed, at sensible hours, with an easy way to stop them."
       }
      ],
-     "inv": true
+     "inv": true,
+     "look": "lit"
     },
     {
      "type": "steps",
@@ -1220,7 +1377,8 @@
        "text": "We switch it on, check the first real leads together, and adjust the timing and wording."
       }
      ],
-     "inv": false
+     "inv": false,
+     "look": "climb"
     },
     {
      "type": "caseCard",
@@ -1241,7 +1399,7 @@
      "type": "faq",
      "inv": false,
      "title": "Common questions",
-     "intro": "Anything else? Just send a message.",
+     "intro": "Pick a question. The answer comes back in the chat.",
      "items": [
       {
        "q": "Do I need my own GoHighLevel account?",
@@ -1355,7 +1513,8 @@
        "h": "A record of every step",
        "text": "You can see what it read, what it decided and what it did."
       }
-     ]
+     ],
+     "look": "lit"
     },
     {
      "type": "steps",
@@ -1379,7 +1538,8 @@
        "h": "Start with approval on",
        "text": "It works beside your team first. You give it more freedom only when the results earn it."
       }
-     ]
+     ],
+     "look": "climb"
     },
     {
      "type": "caseCard",
@@ -1514,7 +1674,8 @@
        "h": "Backups",
        "text": "Your workflows are exported and saved, so they can be restored."
       }
-     ]
+     ],
+     "look": "lit"
     },
     {
      "type": "steps",
@@ -1538,7 +1699,8 @@
        "h": "Hand it over",
        "text": "You get the workflow, the notes and a short walk-through in your own account."
       }
-     ]
+     ],
+     "look": "climb"
     },
     {
      "type": "faq",
@@ -1630,7 +1792,8 @@
        "h": "GoHighLevel",
        "text": "Chat and text replies that book a slot and update the pipeline."
       }
-     ]
+     ],
+     "look": "lit"
     },
     {
      "type": "compare",
@@ -1674,7 +1837,8 @@
        "h": "Launch and read",
        "text": "You see the chats. Questions it could not answer become next week's improvements."
       }
-     ]
+     ],
+     "look": "climb"
     },
     {
      "type": "faq",
@@ -1774,7 +1938,8 @@
        "h": "Pages that support each other",
        "text": "Links that lead from the short answer to the full guide."
       }
-     ]
+     ],
+     "look": "lit"
     },
     {
      "type": "compare",
@@ -1817,7 +1982,8 @@
        "h": "Ask again",
        "text": "We repeat the same questions every month and show the change, good or bad."
       }
-     ]
+     ],
+     "look": "climb"
     },
     {
      "type": "faq",
@@ -1913,7 +2079,8 @@
        "h": "Old information",
        "text": "Outdated pages and profiles that still describe the business you used to be."
       }
-     ]
+     ],
+     "look": "lit"
     },
     {
      "type": "compare",
@@ -1957,7 +2124,8 @@
        "h": "Repeat",
        "text": "We ask the same questions each month and show what changed."
       }
-     ]
+     ],
+     "look": "climb"
     },
     {
      "type": "faq",

@@ -1,0 +1,1000 @@
+{
+ "york-chutes": {
+  "title": "York Chutes: contractor website in Elementor",
+  "seoTitle": "York Chutes Website Case Study | Mahekgiri",
+  "seoDesc": "An Elementor website for a garbage chute, compactor and high-rise ventilation contractor in Woodbridge, Ontario. See the problem, the approach and the live site.",
+  "what": "An Elementor website for a garbage chute, compactor and high-rise ventilation contractor in Woodbridge, Ontario.",
+  "url": "https://yorksheetmetal.tempurl.host/home/",
+  "problem": [
+   "York Chutes and Fans makes, installs and services garbage chutes, compactors and high-rise ventilation from its Woodbridge plant. It is a family company that has worked across the Greater Toronto Area since 1965.",
+   "Three kinds of visitors need different things, and the site had to serve all three, explain technical products in plain language and keep the emergency number easy to find."
+  ],
+  "clientName": "York Chutes",
+  "cat": "Business",
+  "place": "Woodbridge, Ontario",
+  "role": "",
+  "stack": "WordPress, Elementor",
+  "needs": [
+   {
+    "text": "A property manager has a jammed chute and needs help fast",
+    "parts": "1, 3"
+   },
+   {
+    "text": "A buyer wants sizes and spec sheets",
+    "parts": "2, 5"
+   },
+   {
+    "text": "A builder is planning a tower and wants a price",
+    "parts": "1, 4"
+   },
+   {
+    "text": "The team wants to edit text and photos",
+    "parts": "6"
+   }
+  ],
+  "parts": [
+   {
+    "h": "Three routes",
+    "text": "The home page splits into fix a building, buy equipment or build a high-rise."
+   },
+   {
+    "h": "A grouped menu",
+    "text": "Products, services, projects, about and resources, with a page for each product and repair service."
+   },
+   {
+    "h": "Emergency first",
+    "text": "The emergency phone number sits at the top of the site, with an online service-call request."
+   },
+   {
+    "h": "Proof by project",
+    "text": "Projects have their own section, with towers, hotels and hospitals across the region and the number of homes in each."
+   },
+   {
+    "h": "Easy downloads",
+    "text": "Spec sheets, drawings and fire-rating certificates are easy to download."
+   },
+   {
+    "h": "Visual editing",
+    "text": "The pages are built in Elementor, so the team can edit text and photos visually."
+   }
+  ],
+  "map": [
+   "Products",
+   "Services",
+   "Projects",
+   "About",
+   "Resources",
+   "Service call"
+  ]
+ },
+ "focusnorthacademy-com": {
+  "title": "Focus North Academy: tutoring website",
+  "seoTitle": "Focus North Academy Website Case Study | Mahekgiri",
+  "seoDesc": "A website for a private tutoring academy for high-school students in Toronto and the GTA, with a dark, starry hero, clear booking paths and WhatsApp contact.",
+  "what": "A website for a private tutoring academy for high-school students in Toronto and the GTA, with a dark, starry hero, clear booking paths and WhatsApp contact.",
+  "url": "https://focusnorthacademy.com/",
+  "problem": [
+   "The academy tutors high-school students in Toronto, North York and Mississauga: private 1-on-1 tutoring, small groups, test prep and homework help. Its process has an assessment session, a structured plan and a written report after each session.",
+   "The site had to explain this to parents in plain language, show why it beats worksheets or a standard curriculum, and turn interest into booked calls."
+  ],
+  "clientName": "Focus North Academy",
+  "cat": "Education",
+  "place": "Toronto and the GTA",
+  "role": "Lead WordPress developer",
+  "stack": "PHP, ACF Flexible Content, jQuery",
+  "needs": [
+   {
+    "text": "Parents search on a phone and want a fast page",
+    "parts": "2, 3"
+   },
+   {
+    "text": "Parents need to understand the process before they book",
+    "parts": "4, 5"
+   },
+   {
+    "text": "The academy wants pages for Toronto, North York and Mississauga",
+    "parts": "1, 4"
+   },
+   {
+    "text": "The team wants to publish without a developer",
+    "parts": "6"
+   }
+  ],
+  "parts": [
+   {
+    "h": "Flexible layouts",
+    "text": "Templates were restructured into ACF Flexible Content layouts with a clean hierarchy that search engines can read."
+   },
+   {
+    "h": "Figma to responsive",
+    "text": "The Figma design became responsive layouts that editors can reuse."
+   },
+   {
+    "h": "Speed and indexing",
+    "text": "Caching, lighter assets, XML sitemaps and on-page fixes for Core Web Vitals."
+   },
+   {
+    "h": "Reusable blocks",
+    "text": "Service, process and results sections are blocks for new landing pages."
+   },
+   {
+    "h": "One clear action",
+    "text": "Calls to action, a contact form and a \"Book A Call\" path sit on every key page."
+   },
+   {
+    "h": "Named for humans",
+    "text": "Every field and layout has a clear name, so the team can add posts, FAQs and services."
+   }
+  ],
+  "map": [
+   "Private tutoring",
+   "Small groups",
+   "Test prep",
+   "Homework help",
+   "Blog and FAQ",
+   "Book a call"
+  ]
+ },
+ "seraphimsupercars-com": {
+  "title": "Seraphim Supercars: car rental website",
+  "seoTitle": "Seraphim Supercars Website Case Study | Mahekgiri",
+  "seoDesc": "A website for an exotic and luxury car rental company in Miami, built to feel as premium as the cars. See the problem, the approach and the live site.",
+  "what": "A website for an exotic and luxury car rental company in Miami, built to feel as premium as the cars.",
+  "url": "https://seraphimsupercars.com/",
+  "problem": [
+   "Seraphim Supercars rents a hand-picked fleet in Miami: Lamborghini, Ferrari, McLaren, Rolls-Royce and Bentley, with concierge delivery across South Florida.",
+   "The site had to show the fleet well, make rates easy to compare and keep booking simple. It also had to present consulting, performance driving and a wheels and tires shop without distracting from bookings."
+  ],
+  "clientName": "Seraphim Supercars",
+  "cat": "Cars and travel",
+  "place": "Miami, Florida",
+  "role": "",
+  "stack": "",
+  "needs": [
+   {
+    "text": "A visitor wants to see the cars first",
+    "parts": "1"
+   },
+   {
+    "text": "A renter compares four hours, a day and a week",
+    "parts": "3"
+   },
+   {
+    "text": "A first-time renter asks how it works",
+    "parts": "2"
+   },
+   {
+    "text": "Other services should not get in the way of booking",
+    "parts": "4"
+   },
+   {
+    "text": "People search for exotic car rental in Miami",
+    "parts": "5"
+   }
+  ],
+  "parts": [
+   {
+    "h": "A fleet by brand",
+    "text": "Each of the five car brands has strong imagery and clear rental details."
+   },
+   {
+    "h": "Three steps to drive",
+    "text": "Browse and select, reserve and confirm, then drive."
+   },
+   {
+    "h": "Rates side by side",
+    "text": "Four-hour, daily and weekly rates are shown clearly, with the savings for longer rentals."
+   },
+   {
+    "h": "\"Book Now\" stays in view",
+    "text": "Consulting, performance driving and wheels and tires have their own sections, and booking is always visible."
+   },
+   {
+    "h": "Fast images, local search",
+    "text": "Image delivery, speed and on-page SEO tuned for Miami and South Florida searches."
+   }
+  ],
+  "map": [
+   "Fleet",
+   "How it works",
+   "Rates",
+   "Consulting",
+   "Performance driving",
+   "Wheels and tires"
+  ]
+ },
+ "physiomaxwellness-ca": {
+  "title": "Physiomax Wellness: clinic website",
+  "seoTitle": "Physiomax Wellness Website Case Study | Mahekgiri",
+  "seoDesc": "A website for a physiotherapy and rehab clinic in Burlington, Ontario, with online booking. See the problem, the approach and the live site.",
+  "what": "A website for a physiotherapy and rehab clinic in Burlington, Ontario, with online booking.",
+  "url": "https://physiomaxwellness.ca/",
+  "problem": [
+   "Patients usually arrive with one specific problem, such as an injury, pain after surgery or a condition that limits movement. They want to know fast whether the clinic can help.",
+   "The site had to explain treatments in clear, reassuring words and make it easy to book from any page. Most patients search on their phones for physiotherapy nearby."
+  ],
+  "clientName": "Physiomax Wellness",
+  "cat": "Health and care",
+  "place": "Burlington, Ontario",
+  "role": "",
+  "stack": "WordPress, custom theme",
+  "needs": [
+   {
+    "text": "A patient wants to know if the clinic treats their problem",
+    "parts": "1"
+   },
+   {
+    "text": "Most people look on a phone",
+    "parts": "2, 5"
+   },
+   {
+    "text": "Booking should take one step from any page",
+    "parts": "3"
+   },
+   {
+    "text": "Staff want to edit services themselves",
+    "parts": "4"
+   },
+   {
+    "text": "Each treatment should be found in local search",
+    "parts": "1, 5"
+   }
+  ],
+  "parts": [
+   {
+    "h": "One page per treatment",
+    "text": "Each page explains what the treatment is, who it helps and how to start."
+   },
+   {
+    "h": "A calm theme",
+    "text": "A responsive WordPress theme that works well on phones."
+   },
+   {
+    "h": "Booking everywhere",
+    "text": "Booking and contact prompts sit on every key page."
+   },
+   {
+    "h": "Editable sections",
+    "text": "Staff can update services and clinic details without a developer."
+   },
+   {
+    "h": "Speed and local SEO",
+    "text": "Clean headings, meta data, XML sitemaps and lighter images."
+   }
+  ],
+  "map": [
+   "Treatments",
+   "Who it helps",
+   "About the clinic",
+   "Contact",
+   "Book online"
+  ]
+ },
+ "futurimmobilier-ca": {
+  "title": "Futur Immobilier: bilingual real estate website",
+  "seoTitle": "Futur Immobilier Website Case Study | Mahekgiri",
+  "seoDesc": "A French and English website for a Québec developer that builds homes around health, longevity and well-being. See the problem, the approach and the live site.",
+  "what": "A French and English website for a Québec developer that builds homes around health, longevity and well-being.",
+  "url": "https://futurimmobilier.ca/",
+  "problem": [
+   "Futur Immobilier builds residential spaces focused on health, longevity and well-being. The site had to match the quality of its buildings and make that vision clear.",
+   "Investors, partners and future residents all needed an easy way to learn more. The company publishes often, so it also needed a simple way to add posts and project news in both languages."
+  ],
+  "clientName": "Futur Immobilier",
+  "cat": "Home and property",
+  "place": "Québec",
+  "role": "",
+  "stack": "Custom WordPress, French and English",
+  "needs": [
+   {
+    "text": "Visitors read French or English",
+    "parts": "2"
+   },
+   {
+    "text": "Investors want to see the developments",
+    "parts": "1, 3"
+   },
+   {
+    "text": "The team publishes news often",
+    "parts": "4"
+   },
+   {
+    "text": "Large images must still load fast",
+    "parts": "5"
+   }
+  ],
+  "parts": [
+   {
+    "h": "From story to building",
+    "text": "Visitors can move from the brand vision to individual developments."
+   },
+   {
+    "h": "Fully bilingual",
+    "text": "Pages, menus and metadata are translated into French and English."
+   },
+   {
+    "h": "Project templates",
+    "text": "Large images and key details, so a new development is easy to add."
+   },
+   {
+    "h": "A bilingual blog",
+    "text": "The team publishes news and updates in both languages on its own."
+   },
+   {
+    "h": "Fast and indexable",
+    "text": "Caching, lighter images, clean headings and XML sitemaps."
+   }
+  ],
+  "map": [
+   "Vision",
+   "Projects",
+   "Complexe Saint-Jacques",
+   "94 Saint-Charles Sud",
+   "Le 3462 Rawdon",
+   "Blog"
+  ]
+ },
+ "americanadventure-com": {
+  "title": "American Adventure: rafting website",
+  "seoTitle": "American Adventure Website Case Study | Mahekgiri",
+  "seoDesc": "A website for a Colorado outfitter that runs whitewater rafting and kayak trips. See the problem, the approach and the live site.",
+  "what": "A website for a Colorado outfitter that runs whitewater rafting and kayak trips.",
+  "url": "https://americanadventure.com/",
+  "problem": [
+   "Visitors compare rivers, trip lengths and difficulty to decide whether a trip suits their family or group.",
+   "The site had to show the adventure, answer practical questions quickly and still load fast on phones. The team also needed to change trips, seasons and details all year without rebuilding layouts."
+  ],
+  "clientName": "American Adventure",
+  "cat": "Cars and travel",
+  "place": "Colorado",
+  "role": "",
+  "stack": "WordPress, responsive theme",
+  "needs": [
+   {
+    "text": "A family compares rivers, length and difficulty",
+    "parts": "1"
+   },
+   {
+    "text": "Big pictures must load fast on a phone",
+    "parts": "2, 5"
+   },
+   {
+    "text": "Trips and seasons change all year",
+    "parts": "3"
+   },
+   {
+    "text": "Each trip should be found in search",
+    "parts": "1, 5"
+   },
+   {
+    "text": "Booking should be close at every moment",
+    "parts": "4"
+   }
+  ],
+  "parts": [
+   {
+    "h": "A page per trip",
+    "text": "Each rafting and kayak expedition has its own page with the details visitors compare."
+   },
+   {
+    "h": "Big pictures, light pages",
+    "text": "A responsive theme with large imagery that loads quickly on mobile."
+   },
+   {
+    "h": "Reusable trip sections",
+    "text": "The team can add or edit trips and seasons without a developer."
+   },
+   {
+    "h": "Book from anywhere",
+    "text": "Booking and contact calls to action run through the trip pages."
+   },
+   {
+    "h": "Built to be found",
+    "text": "Caching, clean headings, meta data and XML sitemaps."
+   }
+  ],
+  "map": [
+   "Rafting trips",
+   "Kayak trips",
+   "Seasons",
+   "Trip details",
+   "Contact",
+   "Book"
+  ]
+ },
+ "gothamride-com": {
+  "title": "Gotham Ride: chauffeur booking website",
+  "seoTitle": "Gotham Ride Website Case Study | Mahekgiri",
+  "seoDesc": "A website for a chauffeur and black car service in New York, with live trip booking. See the problem, the approach and the live site.",
+  "what": "A website for a chauffeur and black car service in New York, with live trip booking.",
+  "url": "https://gothamride.com/",
+  "problem": [
+   "Gotham Ride is a 24-hour chauffeur and black car service: airport transfers, hourly chauffeur, city-to-city trips and point-to-point rides. Tolls and gratuity are included, and there is no surge pricing.",
+   "The site had to earn trust quickly with business travelers and private clients, explain the fleet and turn visitors into bookings."
+  ],
+  "clientName": "Gotham Ride",
+  "cat": "Cars and travel",
+  "place": "New York",
+  "role": "",
+  "stack": "Custom WordPress",
+  "needs": [
+   {
+    "text": "A traveler needs a quote and a booking now",
+    "parts": "3"
+   },
+   {
+    "text": "A client compares cars for a group",
+    "parts": "2"
+   },
+   {
+    "text": "Pricing has to feel open",
+    "parts": "4"
+   },
+   {
+    "text": "Each ride type should be found in search",
+    "parts": "1, 5"
+   }
+  ],
+  "parts": [
+   {
+    "h": "Service, fleet, pricing, booking",
+    "text": "Four clear sections, with a page for each type of ride."
+   },
+   {
+    "h": "Cars side by side",
+    "text": "From business sedans to Sprinter vans for larger groups."
+   },
+   {
+    "h": "Quote and live booking",
+    "text": "The booking flow is built in, with call and text options on every page."
+   },
+   {
+    "h": "What the price includes",
+    "text": "A pricing section lists what comes with each ride."
+   },
+   {
+    "h": "Speed and search",
+    "text": "Headings, meta data and structured content for New York chauffeur searches."
+   }
+  ],
+  "map": [
+   "Airport transfers",
+   "Hourly chauffeur",
+   "City to city",
+   "Point to point",
+   "Fleet",
+   "Pricing"
+  ]
+ },
+ "metaledgepro-com": {
+  "title": "Metaledge Pro: bilingual manufacturing website",
+  "seoTitle": "Metaledge Pro Website Case Study | Mahekgiri",
+  "seoDesc": "An English and French website for a custom sheet-metal fabrication company in Québec. See the problem, the approach and the live site.",
+  "what": "An English and French website for a custom sheet-metal fabrication company in Québec.",
+  "url": "https://metaledgepro.com/",
+  "problem": [
+   "Metaledge Pro is ISO 9001:2015 certified and makes precision metalwork for construction, industrial and telecom clients, from design to finishing, on its own machines.",
+   "Engineers, contractors and procurement teams had to grasp the services and machinery quickly, find proof and ask for a quote. Québec buyers search in both languages, so the two versions had to match."
+  ],
+  "clientName": "Metaledge Pro",
+  "cat": "Business",
+  "place": "Québec",
+  "role": "",
+  "stack": "WordPress, English and French",
+  "needs": [
+   {
+    "text": "Buyers search in English and in French",
+    "parts": "2"
+   },
+   {
+    "text": "An engineer checks services and machinery",
+    "parts": "1"
+   },
+   {
+    "text": "Procurement wants proof before a quote",
+    "parts": "3"
+   },
+   {
+    "text": "The team adds articles and machines",
+    "parts": "4"
+   },
+   {
+    "text": "Pages should load fast and rank locally",
+    "parts": "5"
+   }
+  ],
+  "parts": [
+   {
+    "h": "Planned like a buyer thinks",
+    "text": "Separate templates for services, industries, machinery, insights and contact."
+   },
+   {
+    "h": "Two full languages",
+    "text": "A language switcher, translated pages and menus, and titles for search in each language."
+   },
+   {
+    "h": "Proof next to the quote",
+    "text": "A process section, testimonials and certifications beside quote calls to action."
+   },
+   {
+    "h": "Editable content",
+    "text": "Services, industries and machinery can be added without a developer."
+   },
+   {
+    "h": "Fast and visible",
+    "text": "Caching, lighter assets, XML sitemaps and on-page SEO."
+   }
+  ],
+  "map": [
+   "Services",
+   "Industries",
+   "Machinery",
+   "Insights",
+   "Contact",
+   "Get a quote"
+  ]
+ },
+ "thedigitalpobox-com": {
+  "title": "The Digital PO Box: multilingual service website",
+  "seoTitle": "The Digital PO Box Website Case Study | Mahekgiri",
+  "seoDesc": "A multilingual website for a service that gives people one stable, private mailing address. See the problem, the approach and the live site.",
+  "what": "A multilingual website for a service that gives people one stable, private mailing address.",
+  "url": "https://thedigitalpobox.com/",
+  "problem": [
+   "The Digital PO Box helps people who move often, live abroad or want to keep their home address private.",
+   "Many visitors had never used a service like this. The site had to explain how it works, why a stable address matters, privacy, locations and pricing, without too much at once."
+  ],
+  "clientName": "The Digital PO Box",
+  "cat": "Business",
+  "place": "International",
+  "role": "",
+  "stack": "WordPress, multilingual",
+  "needs": [
+   {
+    "text": "A first-time visitor asks how it works",
+    "parts": "3"
+   },
+   {
+    "text": "Readers come from many countries",
+    "parts": "2"
+   },
+   {
+    "text": "People worry about privacy",
+    "parts": "1"
+   },
+   {
+    "text": "Rates and locations change",
+    "parts": "4"
+   },
+   {
+    "text": "Each language should be found in search",
+    "parts": "5"
+   }
+  ],
+  "parts": [
+   {
+    "h": "A clear order",
+    "text": "How it works, solutions, privacy and security, rates, locations and partner pages."
+   },
+   {
+    "h": "Read it in your language",
+    "text": "A multilingual WordPress site with its own pages for each language."
+   },
+   {
+    "h": "Step by step",
+    "text": "A how-it-works flow and an address-location chooser."
+   },
+   {
+    "h": "Editable rates",
+    "text": "Rates, payment and invoicing details and locations are content the client can change."
+   },
+   {
+    "h": "Fast in every language",
+    "text": "Clean headings, meta data per language and XML sitemaps."
+   }
+  ],
+  "map": [
+   "How it works",
+   "Solutions",
+   "Privacy and security",
+   "Rates",
+   "Locations",
+   "Partners"
+  ]
+ },
+ "colombohurdlaw-com": {
+  "title": "Colombo & Hurd: immigration law website",
+  "seoTitle": "Colombo & Hurd Website Case Study | Mahekgiri",
+  "seoDesc": "A website for a US immigration law firm in English, Spanish and Portuguese. See the problem, the approach and the live site.",
+  "what": "A website for a US immigration law firm in English, Spanish and Portuguese.",
+  "url": "https://colombohurdlaw.com/",
+  "problem": [
+   "The firm helps clients who speak English, Spanish or Portuguese, often during a stressful visa, green card or citizenship matter.",
+   "The site had to build trust quickly, present practice areas in each language and make it easy to book a consultation."
+  ],
+  "clientName": "Colombo & Hurd",
+  "cat": "Business",
+  "place": "United States",
+  "role": "",
+  "stack": "Custom WordPress, three languages",
+  "needs": [
+   {
+    "text": "Clients read English, Spanish or Portuguese",
+    "parts": "1, 3"
+   },
+   {
+    "text": "A worried visitor needs to trust the firm fast",
+    "parts": "2"
+   },
+   {
+    "text": "Booking a consultation must be easy",
+    "parts": "4"
+   },
+   {
+    "text": "Practice areas should rank in each language",
+    "parts": "3, 5"
+   }
+  ],
+  "parts": [
+   {
+    "h": "Three languages",
+    "text": "A language switcher with translated pages, menus and metadata."
+   },
+   {
+    "h": "A hero that speaks",
+    "text": "The home page slider rotates key messages without slowing the page."
+   },
+   {
+    "h": "A page per service",
+    "text": "Each immigration service has its own page, in every language."
+   },
+   {
+    "h": "Consultation close by",
+    "text": "Contact and consultation calls to action run across the site."
+   },
+   {
+    "h": "Multilingual SEO",
+    "text": "Clean headings, metadata per language and XML sitemaps."
+   }
+  ],
+  "map": [
+   "Visas",
+   "Green cards",
+   "Citizenship",
+   "English",
+   "Español",
+   "Português"
+  ]
+ },
+ "stylebitestaging-com": {
+  "title": "Style Bite Staging: home staging website",
+  "seoTitle": "Style Bite Staging Website Case Study | Mahekgiri",
+  "seoDesc": "A portfolio-led website for a home staging company in Toronto and the GTA. See the problem, the approach and the live site.",
+  "what": "A portfolio-led website for a home staging company in Toronto and the GTA.",
+  "url": "https://stylebitestaging.com/",
+  "problem": [
+   "Home staging is a visual business, so the work had to come first: large images, a clear portfolio and services that are easy to scan.",
+   "The main visitors are realtors and sellers on a deadline. They need to see examples fast and get in touch without searching."
+  ],
+  "clientName": "Style Bite Staging",
+  "cat": "Home and property",
+  "place": "Toronto and the GTA",
+  "role": "",
+  "stack": "Custom WordPress",
+  "needs": [
+   {
+    "text": "A realtor wants to see examples fast",
+    "parts": "1"
+   },
+   {
+    "text": "Builders and homeowners ask if staging fits them",
+    "parts": "2"
+   },
+   {
+    "text": "Contact should be next to the work",
+    "parts": "3"
+   },
+   {
+    "text": "The team adds new homes often",
+    "parts": "4"
+   },
+   {
+    "text": "People search for staging in Toronto",
+    "parts": "5"
+   }
+  ],
+  "parts": [
+   {
+    "h": "Portfolio first",
+    "text": "Staged homes are shown in large galleries."
+   },
+   {
+    "h": "Services by visitor",
+    "text": "Realtors, builders and homeowners each see how staging applies to them."
+   },
+   {
+    "h": "Ask beside the work",
+    "text": "Contact and enquiry calls to action sit next to the portfolio."
+   },
+   {
+    "h": "Add a home yourself",
+    "text": "Projects and services are editable without a developer."
+   },
+   {
+    "h": "Images and local search",
+    "text": "Image delivery, speed and local SEO for Toronto and the GTA."
+   }
+  ],
+  "map": [
+   "Portfolio",
+   "For realtors",
+   "For builders",
+   "For homeowners",
+   "Contact"
+  ]
+ },
+ "aaronallen-com": {
+  "title": "Aaron Allen: restaurant consulting website",
+  "seoTitle": "Aaron Allen & Associates Website Case Study | Mahekgiri",
+  "seoDesc": "A website for a global restaurant strategy firm that is also a publication. See the problem, the approach and the live site.",
+  "what": "A website for a global restaurant strategy firm that is also a publication.",
+  "url": "https://aaronallen.com/",
+  "problem": [
+   "The firm is widely quoted on the restaurant industry and publishes research on growth, expansion, turnarounds, automation and operations.",
+   "Its website works as a company site and as a library. Articles had to be easy to publish and popular ones easy to find, and service pages had to lead to the research behind them."
+  ],
+  "clientName": "Aaron Allen & Associates",
+  "cat": "Business",
+  "place": "Global",
+  "role": "",
+  "stack": "Custom WordPress",
+  "needs": [
+   {
+    "text": "A reader arrives on an article",
+    "parts": "2, 1"
+   },
+   {
+    "text": "A client wants the service behind the research",
+    "parts": "1"
+   },
+   {
+    "text": "Popular insights should surface",
+    "parts": "3"
+   },
+   {
+    "text": "The brand has to look premium",
+    "parts": "4"
+   },
+   {
+    "text": "A large library must stay fast",
+    "parts": "5"
+   }
+  ],
+  "parts": [
+   {
+    "h": "Services meet research",
+    "text": "Articles and related services link to each other."
+   },
+   {
+    "h": "Made for reading",
+    "text": "Article and research templates with clear headings and highlights."
+   },
+   {
+    "h": "Recent and popular",
+    "text": "Sections the team can update without layout work."
+   },
+   {
+    "h": "Premium on any screen",
+    "text": "A responsive design for a global consulting brand."
+   },
+   {
+    "h": "Fast with a lot of content",
+    "text": "Clean structure, meta data and XML sitemaps for a large site."
+   }
+  ],
+  "map": [
+   "Services",
+   "Research",
+   "Insights",
+   "Popular",
+   "About",
+   "Contact"
+  ]
+ },
+ "springbranchac-com": {
+  "title": "Spring Branch AC: home services website",
+  "seoTitle": "Spring Branch AC Website Case Study | Mahekgiri",
+  "seoDesc": "A website for a heating, cooling and plumbing company in Houston, Texas. See the problem, the approach and the live site.",
+  "what": "A website for a heating, cooling and plumbing company in Houston, Texas.",
+  "url": "https://springbranchac.com/",
+  "problem": [
+   "Spring Branch AC has served greater Houston since 1956, with NATE-certified technicians and 24/7 availability.",
+   "Visitors often need urgent help. The site had to make it easy to call, ask for a free estimate or check emergency service, and show why homeowners trust the company."
+  ],
+  "clientName": "Spring Branch AC",
+  "cat": "Home and property",
+  "place": "Houston, Texas",
+  "role": "",
+  "stack": "Custom WordPress",
+  "needs": [
+   {
+    "text": "The AC stopped and someone needs to call now",
+    "parts": "2"
+   },
+   {
+    "text": "A homeowner asks why this company",
+    "parts": "3"
+   },
+   {
+    "text": "Each service should rank in Houston",
+    "parts": "1, 5"
+   },
+   {
+    "text": "Offers change through the year",
+    "parts": "4"
+   }
+  ],
+  "parts": [
+   {
+    "h": "A page per service",
+    "text": "Cooling, heating and other services each target their own Houston search."
+   },
+   {
+    "h": "Call stays visible",
+    "text": "Call, free estimate and emergency service are on every page."
+   },
+   {
+    "h": "Reasons and reviews",
+    "text": "Each service page shows why homeowners choose the company, reviews and special offers."
+   },
+   {
+    "h": "Editable offers",
+    "text": "The team updates promotions, services and posts without a developer."
+   },
+   {
+    "h": "Fast on a phone",
+    "text": "Headings, meta data, XML sitemaps and quick mobile pages."
+   }
+  ],
+  "map": [
+   "Cooling",
+   "Heating",
+   "Plumbing",
+   "Emergency",
+   "Offers",
+   "Free estimate"
+  ]
+ },
+ "suncoastseniorcare-com": {
+  "title": "Suncoast Senior Care: home care website",
+  "seoTitle": "Suncoast Senior Care Website Case Study | Mahekgiri",
+  "seoDesc": "A website for an in-home senior care office in the Tampa Bay region, in English and Spanish. See the problem, the approach and the live site.",
+  "what": "A website for an in-home senior care office in the Tampa Bay region, in English and Spanish.",
+  "url": "https://suncoastseniorcare.com/",
+  "problem": [
+   "The office gives non-medical care at home in Sarasota, Bradenton and the Tampa Bay region, from companion care to dementia support.",
+   "Visitors are usually adult children or spouses making an urgent decision. The site had to feel warm, explain each service and make it easy to call. It also had to recruit caregivers on a separate path."
+  ],
+  "clientName": "Suncoast Senior Care",
+  "cat": "Health and care",
+  "place": "Tampa Bay, Florida",
+  "role": "",
+  "stack": "Custom WordPress, English and Spanish",
+  "needs": [
+   {
+    "text": "A daughter needs care for a parent soon",
+    "parts": "1, 3"
+   },
+   {
+    "text": "Families read English or Spanish",
+    "parts": "2"
+   },
+   {
+    "text": "Caregivers look for a job",
+    "parts": "4"
+   },
+   {
+    "text": "People search in their own town",
+    "parts": "4, 5"
+   }
+  ],
+  "parts": [
+   {
+    "h": "A page per service",
+    "text": "Each in-home service has its own page."
+   },
+   {
+    "h": "Two languages",
+    "text": "English and Spanish versions."
+   },
+   {
+    "h": "A form and a phone",
+    "text": "A lead form and a clear phone number on every page."
+   },
+   {
+    "h": "Places and positions",
+    "text": "Pages for each location and for caregiver positions."
+   },
+   {
+    "h": "Local search",
+    "text": "Clean headings, meta data and XML sitemaps."
+   }
+  ],
+  "map": [
+   "Personal care",
+   "Dementia support",
+   "Companion care",
+   "Veterans",
+   "Locations",
+   "Careers"
+  ]
+ },
+ "fanvestor-com": {
+  "title": "Fanvestor: investment platform website",
+  "seoTitle": "Fanvestor Website Case Study | Mahekgiri",
+  "seoDesc": "A website for a platform where fans invest in the musicians, athletes and creators they already support. See the problem, the approach and the live site.",
+  "what": "A website for a platform where fans invest in the musicians, athletes and creators they already support.",
+  "url": "https://fanvestor.com/",
+  "problem": [
+   "The site had to excite fans and, at the same time, present offerings, risk factors and legal disclosures clearly.",
+   "Creators had to stand out, a mailing list had to keep interest between launches, and FAQ, press and company pages had to be easy to maintain."
+  ],
+  "clientName": "Fanvestor",
+  "cat": "Business",
+  "place": "",
+  "role": "",
+  "stack": "WordPress, responsive theme",
+  "needs": [
+   {
+    "text": "A fan wants to see who they can back",
+    "parts": "1, 2"
+   },
+   {
+    "text": "An investor looks for risk and legal details",
+    "parts": "1, 3"
+   },
+   {
+    "text": "Rules change and text must follow",
+    "parts": "3"
+   },
+   {
+    "text": "Interest has to last between launches",
+    "parts": "4"
+   },
+   {
+    "text": "Pages should load fast and be found",
+    "parts": "5"
+   }
+  ],
+  "parts": [
+   {
+    "h": "Clear paths",
+    "text": "Offerings, creators and company pages lead to how it works, risk and legal information."
+   },
+   {
+    "h": "Bold creator sections",
+    "text": "A responsive theme with offering and creator sections that read well on any screen."
+   },
+   {
+    "h": "Editable legal pages",
+    "text": "The team can update compliance text quickly when rules change."
+   },
+   {
+    "h": "A list before launch",
+    "text": "A mailing-list signup lets fans follow offerings early."
+   },
+   {
+    "h": "Light and findable",
+    "text": "Clean headings, meta data, XML sitemaps and fast assets."
+   }
+  ],
+  "map": [
+   "Offerings",
+   "Creators",
+   "How it works",
+   "Risk and legal",
+   "Press",
+   "FAQ"
+  ]
+ }
+}

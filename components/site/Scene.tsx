@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-export type SceneOpts = { jobs?: { s: string[][]; e: string }[]; models?: string[]; stop?: number; icons?: string[]; shapes?: string[]; at?: () => number; fade?: boolean; sites?: unknown[]; places?: unknown[]; go?: (url: string) => void; from?: number; to?: number; bot?: () => { think: boolean; ok: boolean; hi: number } };
+export type SceneOpts = { jobs?: { s: string[][]; e: string }[]; models?: string[]; stop?: number; msgs?: string[][]; icons?: string[]; shapes?: string[]; at?: () => number; fade?: boolean; sites?: unknown[]; places?: unknown[]; go?: (url: string) => void; from?: number; to?: number; bot?: () => { think: boolean; ok: boolean; hi: number } };
 /** Connects a 3D scene to the part of the page around it. The code is only fetched in the browser, and a still picture shows until it is ready. */
 export function useScene(kind: string, o: SceneOpts = {}) {
   const root = useRef<HTMLElement>(null), ctl = useRef<{ pick: (n: number) => void; end: () => void } | null>(null), opts = useRef(o); opts.current = o;

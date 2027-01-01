@@ -68,8 +68,8 @@ export function guidesFor(slug: string, every: Item[], max = 3) {
   return [...new Set([...own, ...near, ...next])].slice(0, max);
 }
 
-/** Projects from the same industry, nearest first in the list. */
-export const similarWork = (i: Item, every: Item[], max = 3) => every.filter((x) => x.type === "work" && x.id !== i.id && x.data.cat === i.data.cat).slice(0, max);
+/** Websites from the same industry first, then others that have a picture. */
+export const similarWork = (i: Item, every: Item[], max = 3) => { const l = sitesOf(every).filter((x) => x.id !== i.id && x.data.image); return [...l.filter((x) => x.data.cat === i.data.cat), ...l.filter((x) => x.data.cat !== i.data.cat)].slice(0, max); };
 
 const drop = (o: any): any => {
   if (Array.isArray(o)) return o.map(drop).filter((x) => x !== undefined);

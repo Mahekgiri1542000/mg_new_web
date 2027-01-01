@@ -27,6 +27,11 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ### 1 January 2027
 
+- New design version applied. Each of the 15 website projects has a full page: a 3D screen, the problem, the client's details, needs to press that light up their answers, a map of the site, similar websites and the next project.
+- Five service pages (Google and Meta Ads, SEO, CRM and CMS, SaaS, WordPress) have an example to play with beside the heading, moving cards and a scale that says if the service fits.
+- GUJ Patolas case study: climbing steps, moving numbers, a picture to zoom into, staff roles to try and a counter sale to try.
+- Questions are answered in a small chat on every page that has them. GUJ Patolas is first in the Work menu.
+- All new parts can be edited in the admin. Checked: 48 page views on phone and desktop with every button pressed, 44 screen sizes, 136 links, menus, accessibility, and saving all 81 pages without losing a field.
 - Website pictures are no longer trimmed at the sides: the 3D wall, project list, hover preview, cards and home slides now follow the shape of each picture.
 - Clicking "Work" or "Services" in the top menu now opens that page. The panel still opens on hover, and the small arrow opens it by keyboard or touch.
 - New, sharper pictures for the 14 websites that have one: 1920 px wide instead of about 1040, taken from the live sites without pop-ups. A smaller copy is used on phones, in the menu and in lists.

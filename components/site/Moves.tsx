@@ -6,13 +6,16 @@ type Card = { h?: string; text?: string; art?: string; href?: string; link?: str
 const Svg = ({ d, w = 2.2, join }: { d: string; w?: number; join?: boolean }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={w} strokeLinejoin={join ? "round" : undefined}><path d={d} /></svg>;
 export const Check = () => <svg className="x-ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="square"><path pathLength={1} d="M4 10.5l4 4L16 6" /></svg>;
 const FORM = "M4 3h16v18H4zM8 8h8M8 12h8M8 16h4", CHAT = "M3 4h18v13H10l-5 4v-4H3zM7.5 9h9M7.5 12.5h5", PHONE = "M5 3h4l2 5-2.5 2a13 13 0 005.5 5.5L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z", DAY = "M3 5h18v16H3zM3 10h18M8 2v5M16 2v5M8 15l3 3 5-5", BOT = "M5 8h14v11H5zM12 4v4M9 12v3M15 12v3M2 12v4M22 12v4", TABLE = "M4 4h16v16H4zM4 10h16M10 10v10";
+const PAGE = "M3 4h18v16H3zM3 9h18M7 13h10M7 16h6", MAIL = "M3 5h18v14H3zM3 6l9 7 9-7";
+/** The icon that fits the word below it. */
+const ICON: [RegExp, string][] = [[/mail/i, MAIL], [/calendar|booking/i, "M3 5h18v16H3zM3 10h18M8 2v5M16 2v5"], [/crm|customer|client/i, "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-5 3-7 8-7s8 2 8 7"], [/system|your app|data/i, "M3 4h18v6H3zM3 14h18v6H3zM7 7h1M7 17h1"], [/phone|call/i, PHONE], [/app/i, "M7 2h10v20H7zM11 18h2"]];
 const Flow = ({ icons, w }: { icons: string[]; w: string[] }) => <span className="x-bfl"><svg viewBox="0 0 560 150" preserveAspectRatio="none"><path className="x-w" d="M50 75H510" /><path className="x-wo" pathLength={1} d="M50 75H510" /></svg>{icons.map((d, i) => <span key={i} className={`x-n${i + 1}`}><Svg d={d} />{w[i]}</span>)}</span>;
 const BARS = [22, 48, 34, 72, 96, 58, 84, 40, 66, 100, 74, 46, 88, 60, 30, 52, 24];
 
 /** The usual words of each moving example. The admin can replace them line by line. */
 const WORDS: Record<string, string[]> = {
   chat: ["Do you have this in blue?", "Yes, we do. Should I reserve one for you?", "You approved this reply"], product: ["Add to cart", "Added"], board: ["New", "Talking", "Won"], search: ["web agency near me", "Your website"], growth: [], page: [], calls: ["Form", "SMS", "Call", "Booked"], flow: ["Form", "AI", "You check", "CRM"], backup: ["Backup saved"],
-  checks: ["Finds the order", "Checks the courier", "Writes the reply"], voice: ["Booked for Tuesday"], answer: ["How long do refunds take?", "Seven days after we get it", "Source: refund policy, page 4"], switches: ["Gift message", "Delivery date", "Stock alert"], total: ["2 items", "Delivery", "Bundle offer", "-15%", "Total"], move: [], spec: ["24 px"], review: ["Second look done"], own: ["Your account", "Code", "Logins", "Data"], buy: ["A bag for my laptop?", "Canvas bag", "In stock", "Buy"], hand: [],
+  checks: ["Finds the order", "Checks the courier", "Writes the reply"], voice: ["Booked for Tuesday"], answer: ["How long do refunds take?", "Seven days after we get it", "Source: refund policy, page 4"], switches: ["Gift message", "Delivery date", "Stock alert"], total: ["2 items", "Delivery", "Bundle offer", "-15%", "Total"], move: [], spec: ["24 px"], review: ["Second look done"], own: ["Your account", "Code", "Logins", "Data"], link: ["Your system", "Website", "App", "Email"], buy: ["A bag for my laptop?", "Canvas bag", "In stock", "Buy"], hand: [],
 };
 function Moving({ scene, say, art }: { scene: string; say?: string[]; art?: string }) {
   const w = (WORDS[scene] ?? []).map((x, i) => say?.[i] || x);
@@ -23,6 +26,7 @@ function Moving({ scene, say, art }: { scene: string; say?: string[]; art?: stri
     case "search": return <span className="x-sr"><span className="x-sb"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.6"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l5 5" /></svg><em>{w[0]}</em></span><i /><i /><i /><u>{w[1]}</u></span>;
     case "growth": return <span className="x-ds"><svg viewBox="0 0 320 150"><path className="x-gr" d="M0 149H320M0 100H320M0 50H320" /><path className="x-ar" d="M0 150V128L54 116 108 122 162 82 216 74 270 34 320 16V150Z" /><path className="x-lnn" pathLength={1} d="M0 128L54 116 108 122 162 82 216 74 270 34 320 16" /></svg><Art k={art || "mega"} /></span>;
     case "page": return <span className="x-pb"><i className="x-h" /><i className="x-r" /><i className="x-bc1" /><i className="x-bc2" /><i className="x-bc3" /></span>;
+    case "link": return <Flow icons={w.map((x) => ICON.find(([r]) => r.test(x))?.[1] ?? PAGE)} w={w} />;
     case "calls": return <Flow icons={[FORM, CHAT, PHONE, DAY]} w={w} />;
     case "flow": return <Flow icons={[FORM, BOT, CHAT, TABLE]} w={w} />;
     case "backup": return <span className="x-ga"><svg viewBox="0 0 200 200"><circle className="t" cx="100" cy="100" r="82" /><circle className="x-v" pathLength={1} cx="100" cy="100" r="82" /></svg><Art k={art || "bolt"} /><span className="x-bbk"><Check />{w[0]}</span></span>;
@@ -52,6 +56,8 @@ export function MovingCards({ items }: { items: Card[] }) {
   const big = items[0]?.size === "wide", home = big && items.length === 8, w = big ? [0, 5, 5, ...widths(Math.max(0, items.length - 3))] : widths(items.length), linked = items.some((x) => x.href);
   // A shop card needs less room than its neighbour.
   if (!big && items[0]?.scene === "product" && w[0] === 7) [w[0], w[1]] = [w[1], w[0]];
+  // A flow needs the wide place.
+  if (!big && items.length === 4 && ["link", "flow", "calls"].includes(items[2].scene ?? "")) w.splice(0, 4, 5, 7, 7, 5);
   return <Scene kind="bento" className={home ? "x-bn8" : linked ? "x-bn8 x-bnx x-bnl" : "x-bn8 x-bnx"}>{items.map((x, i) => {
     const cls = `x-bx ${home ? HOME[i] : big && !i ? "x-b-ai" : `x-s${w[i]}`}`, inner = <><span className="x-bt"><h3>{x.h}</h3><span className="x-p">{x.text}</span>{x.href && x.link && <span className="go">{x.link} <Arr /></span>}</span><span className="x-sc" aria-hidden="true"><Moving scene={x.scene || ""} say={x.say} art={x.art} /></span></>;
     return x.href ? <A key={i} className={cls} href={x.href}>{inner}</A> : <div key={i} className={cls}>{inner}</div>;
@@ -65,7 +71,7 @@ export const Gates = ({ items }: { items: { h?: string; text?: string; icon?: st
 const Ico = ({ d }: { d: string }) => <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true"><path d={d} /></svg>;
 /** Websites as tall strips. One is open, and the next one opens by itself, on hover or with the arrows. */
 export const Showcase = ({ sites, buttons }: { sites: { name: string; line: string; image: string; alt: string; href: string }[]; buttons?: { label: string; href: string }[] }) => <Scene kind="showcase" className="x-sw" n={sites.length}>
-  <ul className="x-sw-l">{sites.map((x, i) => <li key={i} className="x-sp"><div className="x-sp-i"><img {...pic(x.image, "(max-width: 860px) 90vw, 70vw")} alt={x.alt} loading="lazy" decoding="async" /></div><div className="x-sp-c"><div><b>{x.name}</b><span>{x.line}</span></div><A href={x.href} aria-label={`Visit website: ${x.name}`}>Visit website<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" /></svg></A></div><button type="button" className="x-sp-b" aria-label={`Show ${x.name}`}><span>{x.name}</span></button><i className="x-sp-p" /></li>)}</ul>
+  <ul className="x-sw-l">{sites.map((x, i) => <li key={i} className="x-sp"><div className="x-sp-i"><img {...pic(x.image, "(max-width: 860px) 90vw, 70vw")} alt={x.alt} loading="lazy" decoding="async" /></div><div className="x-sp-c"><div><b>{x.name}</b><span>{x.line}</span></div><A href={x.href} aria-label={`See the project: ${x.name}`}>See the project<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" /></svg></A></div><button type="button" className="x-sp-b" aria-label={`Show ${x.name}`}><span>{x.name}</span></button><i className="x-sp-p" /></li>)}</ul>
   <div className="x-sw-n"><button type="button" className="x-sw-a" aria-label="Previous website"><Ico d="M12 4L6 10l6 6" /></button><button type="button" className="x-sw-a" aria-label="Next website"><Ico d="M8 4l6 6-6 6" /></button><button type="button" className="x-sw-a x-sw-z" aria-label="Pause"><Ico d="M7 4v12M13 4v12" /></button>{buttons?.[0] && <A className="btn" href={buttons[0].href}>{buttons[0].label} <Arr /></A>}</div>
 </Scene>;
 
@@ -84,10 +90,11 @@ export function ToolBoard({ items, jobs, models }: { items: { h?: string; text?:
 
 const M = "M0 204V16Q0 0 12 11L120 112L228 11Q240 0 240 16V204H174V152L128 193Q120 200 112 193L66 152V204Z";
 /** Two lists as a scale. Every line the visitor presses drops a block on its side. */
-export function Scale({ left, right, leftList, rightList, stop }: { left: string; right: string; leftList: string[]; rightList: string[]; stop?: string }) {
+export function Scale({ left, right, leftList, rightList, stop, msgs }: { left: string; right: string; leftList: string[]; rightList: string[]; stop?: string; msgs?: string[] }) {
+  const words = (msgs ?? []).map((x) => x.split("|").map((y) => y.trim())).filter((x) => x.length === 2), own = words.length === 5 ? words : undefined;
   const side = (s: number, h: string, l: string[]) => <div className="x-ssb"><h3>{h}</h3>{l.map((x, i) => <button key={i} type="button" data-s={s} data-i={i} aria-pressed="false"><i /><span>{x}</span></button>)}</div>;
-  return <Scene kind="seesaw" className="x-ssw" stop={rightList.findIndex((x) => x === stop)}>{side(0, left, leftList)}
-    <div className="x-ssm"><svg viewBox="0 0 640 560" role="img" aria-label={`A scale made from the logo. Blocks for "${left}" go on the left, blocks for "${right}" on the right`}><path className="x-gd" d="M40 520H600" /><g transform="translate(200 316)"><circle className="x-sn2" cx="120" cy="35" r="35" /><path className="x-mm" d={M} /></g><g className="x-bm"><rect className="x-bar" x="-268" y="-16" width="536" height="16" />{leftList.map((_, i) => <g key={i} className="x-blk x-f" data-s="0" data-i={i}><rect x="-260" y="-52" width="124" height="50" /><path d="M-211 -27l9 9 18-19" /></g>)}{rightList.map((_, i) => <g key={i} className="x-blk x-n" data-s="1" data-i={i}><rect x="136" y="-52" width="124" height="50" /><path d="M187 -38l22 22M209 -38l-22 22" /></g>)}</g></svg><p className="x-ssv" aria-live="polite"><b>Press a line to start</b><span>The scale shows if AI makes sense.</span></p></div>
+  return <Scene kind="seesaw" className="x-ssw" msgs={own} stop={rightList.findIndex((x) => x === stop)}>{side(0, left, leftList)}
+    <div className="x-ssm"><svg viewBox="0 0 640 560" role="img" aria-label={`A scale made from the logo. Blocks for "${left}" go on the left, blocks for "${right}" on the right`}><path className="x-gd" d="M40 520H600" /><g transform="translate(200 316)"><circle className="x-sn2" cx="120" cy="35" r="35" /><path className="x-mm" d={M} /></g><g className="x-bm"><rect className="x-bar" x="-268" y="-16" width="536" height="16" />{leftList.map((_, i) => <g key={i} className="x-blk x-f" data-s="0" data-i={i}><rect x="-260" y="-52" width="124" height="50" /><path d="M-211 -27l9 9 18-19" /></g>)}{rightList.map((_, i) => <g key={i} className="x-blk x-n" data-s="1" data-i={i}><rect x="136" y="-52" width="124" height="50" /><path d="M187 -38l22 22M209 -38l-22 22" /></g>)}</g></svg><p className="x-ssv" aria-live="polite"><b>{own?.[0][0] ?? "Press a line to start"}</b><span>{own?.[0][1] ?? "The scale shows if AI makes sense."}</span></p></div>
     {side(1, right, rightList)}</Scene>;
 }
 

@@ -15,6 +15,8 @@ import { DEFAULT_FORMS } from "../lib/forms";
 import { cases, locations, pages, services, work, type Seed } from "../seed/content";
 
 const live = JSON.parse(readFileSync("seed/work-live.json", "utf8")) as Record<string, any>;
+/** The project pages as written in the design. */
+const sheet = JSON.parse(readFileSync("seed/work-pages.json", "utf8")) as Record<string, any>;
 const REDESIGN = process.argv.includes("--redesign"), UPDATE = process.argv.includes("--update"), REFRESH = UPDATE || REDESIGN || process.argv.includes("--refresh"), MISSING = (REFRESH && !UPDATE) || process.argv.includes("--missing"), START = Date.now();
 /** These pages are made of new sections, so they are replaced even when someone edited them. */
 const MAIN = ["home", "about", "contact", "work", "services", "blog", "locations"];
@@ -63,7 +65,8 @@ async function main() {
   for (const [type, list] of [["page", pages], ["service", services], ["location", locations], ["topic", topics], ["post", posts]] as [TypeKey, Seed[]][]) for (const [i, s] of list.entries()) await put(type, s, i);
   for (const [i, [host, slug, image, what, cat, client, place, title]] of work.entries()) {
     const l = live[slug], m: string[] = l?.meta ?? [], at = (k: string) => (m.indexOf(k) > 0 ? m[m.indexOf(k) + 1] : ""), desc = what || m[m.indexOf(host) + 1] || "";
-    await put("work", { slug, title, seo: { title: l?.seoTitle, description: l?.seoDesc || `${desc} Website by our founder.`, keyword: client }, data: { host, url: slug !== "york-chutes" ? `https://${host}/` : "https://yorksheetmetal.tempurl.host/home/", what: desc, cat, client, place, image: image && `/work/${image}.webp`, alt: `Home page of ${host}`, clientName: at("client"), role: at("role"), stack: at("stack"), problem: l?.problem, steps: l?.steps } }, i);
+    const { title: name, seoTitle, seoDesc, ...page } = sheet[slug] ?? {}; if (sheet[slug]) page.steps = [];
+    await put("work", { slug, title: name || title, seo: { title: seoTitle || l?.seoTitle, description: seoDesc || l?.seoDesc || `${desc} Website by our founder.`, keyword: client }, data: { host, url: slug !== "york-chutes" ? `https://${host}/` : "https://yorksheetmetal.tempurl.host/home/", what: desc, cat, client, place, image: image && `/work/${image}.webp`, alt: `Home page of ${host}`, clientName: at("client"), role: at("role"), stack: at("stack"), problem: l?.problem, steps: l?.steps, ...page } }, i);
   }
   for (const [i, s] of cases.entries()) await put("work", s, work.length + i);
   if (REDESIGN) await settings();

@@ -4,16 +4,17 @@ import type { Block } from "@/lib/schema";
 import type { Settings } from "@/lib/settings";
 import { CATS } from "@/lib/schema";
 import { sitesOf } from "@/lib/seo";
-import { A, Arr, Art, Buttons, Go, Plus, Ticks, artKey, Mark } from "./A";
+import { A, Arr, Art, Buttons, Go, Ticks, artKey, Mark } from "./A";
 import { Brief, PlainForm } from "./Forms";
 import { BlogIndex, PostCards, type Card } from "./BlogIndex";
 import { Places, type Place } from "./Places";
 import { Climb } from "./Climb";
 import { Gates, MovingCards, Ready, Scale, Showcase, ToolBoard, toolJobs } from "./Moves";
+import { ChatFaq, CounterDemo, LitRows, LiveNumbers, RoleDemo, StatusLine, ZoomPicture } from "./Live";
 import { Scene } from "./Scene";
 import { AgentDemo, Finder, FlowDemo, Hours, JobPicker, ServiceStack, Simulator, StoreDemo, ToyHero, WorkIndex, WorkMap, WorkWall, type Site } from "./Toys";
 
-type Ctx = { every: Item[]; s: Settings; crumb?: React.ReactNode };
+type Ctx = { every: Item[]; s: Settings; crumb?: React.ReactNode; art?: string };
 const Html = ({ html, className = "rt" }: { html?: string; className?: string }) => (html ? <div className={className} dangerouslySetInnerHTML={{ __html: html }} /> : null);
 export const Head = ({ title, intro }: { title?: string; intro?: string }) => title || intro ? <div className={intro ? "hd" : "hd hd1"}>{title && <h2 className="h2">{title}</h2>}{intro && <p className="lead">{intro}</p>}</div> : null;
 /** Page heading with the picture that breaks into 3D blocks. */
@@ -25,9 +26,6 @@ const siteOf = (x: Item): Site => ({ host: x.data.host || x.title, what: x.data.
 const iconsOf = (b: Block): string[] => (b.icons ?? []).map((x: any) => x.art);
 const mins = (v: string, or: number) => { const m = /^(\d{1,2}):(\d{2})$/.exec(v); return m ? +m[1] * 60 + +m[2] : or; };
 
-export function Faq({ items, name }: { items: { q: string; a: string }[]; name: string }) {
-  return <div className="fq">{items.map((f, i) => <details key={f.q + i} name={name} open={i === 0}><summary>{f.q}<Plus /></summary><p>{f.a}</p></details>)}</div>;
-}
 const ZONE: Record<string, string> = { US: "America/New_York", GB: "Europe/London", IN: "Asia/Kolkata", CA: "America/Toronto", AU: "Australia/Sydney", AE: "Asia/Dubai", NZ: "Pacific/Auckland", SG: "Asia/Singapore", DE: "Europe/Berlin", FR: "Europe/Paris", NL: "Europe/Amsterdam", IE: "Europe/Dublin", SA: "Asia/Riyadh", QA: "Asia/Qatar", ZA: "Africa/Johannesburg" };
 export const placeName = (v: string) => v.replace(/^the /, "").replace(/^./, (x) => x.toUpperCase());
 /** Every service in every published country. A local page is used when one exists. */
@@ -45,7 +43,7 @@ export function cardsOf(every: Item[]): Card[] {
 export const day = (t: number) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 const STORY: Record<string, { cls: string; img: string; w: number; h: number }> = { flow: { cls: "", img: "/art/bot.webp", w: 720, h: 720 }, shop: { cls: " pth pst", img: "/scene/shop.webp", w: 794, h: 566 }, town: { cls: " pth", img: "/scene/town.webp", w: 1008, h: 523 }, board: { cls: " pth pmp", img: "/scene/board.webp", w: 1600, h: 923 } };
 
-function One({ b, every, s, crumb }: { b: Block } & Ctx) {
+function One({ b, every, s, crumb, art }: { b: Block } & Ctx) {
   const id = b.anchor || undefined, cls = b.inv ? "inv s" : "s", items: any[] = b.items ?? [], sites = sitesOf(every);
   const svcs = every.filter((x) => x.type === "service"), biz = s.business, head = <Head title={b.title} intro={b.intro} />;
   switch (b.type) {
@@ -72,27 +70,31 @@ function One({ b, every, s, crumb }: { b: Block } & Ctx) {
 
     case "workWall": return <><section className="wkh"><h1 className="h1">{b.title}</h1><p className="lead">{b.intro}</p></section><WorkWall sites={sites.map(siteOf)} /></>;
     case "workIndex": return <section id={id} className={cls}><WorkIndex title={b.title} sites={sites.map(siteOf)} cats={CATS.filter((c) => sites.some((x) => x.data.cat === c))} /></section>;
-    case "workPicks": { const list = items.map((x) => ({ line: x.line, name: x.name, w: sites.find((w) => w.data.host === x.site) })).filter((x) => x.w?.data.image); if (b.look === "slides" && list.length > 1) return <section id={id} className={cls}>{head}<Showcase buttons={b.buttons} sites={list.map(({ w, line, name }) => ({ name: name || w!.data.host, line, image: w!.data.image, alt: w!.data.alt || `Home page of ${w!.data.host}`, href: w!.data.url || w!.path }))} /></section>; return <section id={id} className={cls}>{head}<div className="wk">{list.map(({ w, line }) => <A key={w!.id} href={w!.path}><span className="im"><img {...pic(w!.data.image, "(max-width: 860px) 100vw, 50vw")} alt={w!.data.alt || `Home page of ${w!.data.host}`} loading="lazy" decoding="async" /></span><span className="cp"><b>{w!.data.host}</b><span>{line}</span></span></A>)}</div><Buttons list={b.buttons} style={{ marginTop: 48 }} /></section>; }
+    case "workPicks": { const list = items.map((x) => ({ line: x.line, name: x.name, w: sites.find((w) => w.data.host === x.site) })).filter((x) => x.w?.data.image); if (b.look === "slides" && list.length > 1) return <section id={id} className={cls}>{head}<Showcase buttons={b.buttons} sites={list.map(({ w, line, name }) => ({ name: name || w!.data.host, line, image: w!.data.image, alt: w!.data.alt || `Home page of ${w!.data.host}`, href: w!.path }))} /></section>; return <section id={id} className={cls}>{head}<div className="wk">{list.map(({ w, line }) => <A key={w!.id} href={w!.path}><span className="im"><img {...pic(w!.data.image, "(max-width: 860px) 100vw, 50vw")} alt={w!.data.alt || `Home page of ${w!.data.host}`} loading="lazy" decoding="async" /></span><span className="cp"><b>{w!.data.host}</b><span>{line}</span></span></A>)}</div><Buttons list={b.buttons} style={{ marginTop: 48 }} /></section>; }
     case "workMap": return <section id={id} className={cls}><WorkMap title={b.title} intro={b.intro} places={b.places} /></section>;
     case "caseCard": return <section id={id} className={`${cls} cs0`}><div className="csf"><div>{b.meta && <p className="meta0">{b.meta}</p>}<h2 className="h2">{b.title}</h2><p className="lead" style={{ margin: "18px 0 0", maxWidth: "31em" }}>{b.text}</p><Buttons list={b.buttons} /></div>{b.image && <A className="csi" href={b.buttons?.[0]?.href} aria-label={b.alt || b.title}><img {...pic(b.image, "(max-width: 860px) 100vw, 50vw")} alt="" loading="lazy" decoding="async" /></A>}</div></section>;
     case "simulator": return <section id={id} className={cls}>{head}<Simulator /></section>;
-    case "progress": return <section id={id} className={cls}>{head}<ol className="stt" style={{ "--n": Math.min(6, items.length) } as any}>{items.map((x, i) => <li key={i} data-d={x.done ? 1 : 0}>{x.h}<span className="vh">{x.done ? ", done" : ", still open"}</span></li>)}</ol><Buttons list={b.buttons} style={{ marginTop: 44 }} /></section>;
+    case "progress": return <section id={id} className={cls}>{head}{b.look === "line" ? <StatusLine items={b.items ?? []} /> : <ol className="stt" style={{ "--n": Math.min(6, items.length) } as any}>{items.map((x, i) => <li key={i} data-d={x.done ? 1 : 0}>{x.h}<span className="vh">{x.done ? ", done" : ", still open"}</span></li>)}</ol>}<Buttons list={b.buttons} style={{ marginTop: 44 }} /></section>;
 
     case "cards": return b.look === "moving" ? <section id={id} className={cls}>{head}<MovingCards items={items} /></section> : <section id={id} className={cls}>{head}{b.look === "side" ? <div className="vl">{items.map((x, i) => <div key={i} className="card"><Art k={x.art} className="i3" /><div><h3 className="h3">{x.h}</h3><p>{x.text}</p></div></div>)}</div> : <div className={b.look === "plain" ? "wy3" : "cg"}>{items.map((x, i) => <div key={i} className="card">{b.look !== "plain" && <Art k={x.art} className="i3" />}<h3 className="h3">{x.h}</h3><p>{x.text}</p></div>)}</div>}</section>;
     case "rows": return b.look === "moving" ? <section id={id} className={cls}>{head}<MovingCards items={items} /></section> : <section id={id} className={cls}>{head}<ul className="rw">{items.map((x, i) => <li key={i}><Art k={x.art} className="i3" /><h3>{x.h}</h3><p>{x.text}</p></li>)}</ul></section>;
     case "toolRows": { const jobs = toolJobs(items, b.jobs ?? []); return <section id={id} className={cls}>{head}{jobs.length ? <ToolBoard items={items} jobs={jobs} models={b.models ?? []} /> : <ul className="tbx">{items.map((x, i) => <li key={i}><h3>{x.h}</h3><p>{x.text}</p></li>)}</ul>}{b.note && <p className="tbn">{b.note}</p>}<Buttons list={b.buttons} /></section>; }
     case "features": return <section id={id} className={cls}>{head}{b.look === "gates" && items.length === 4 ? <Gates items={items} /> : <ul className="sf">{items.map((x, i) => <li key={i}><h3 className="h3">{x.h}</h3><p>{x.text}</p></li>)}</ul>}</section>;
     case "columns": return b.look === "moving" ? <section id={id} className={cls}>{head}<MovingCards items={items} /></section> : <section id={id} className={cls}>{head}<ul className="ch3">{items.map((x, i) => <li key={i}><h3 className="h3">{x.h}</h3><p>{x.text}</p><Go label={x.link} href={x.href} /></li>)}</ul></section>;
-    case "pairs": return <section id={id} className={cls}>{head}<ul className="bgl">{items.map((x, i) => <li key={i}><h3>{x.h}</h3><p>{x.text}</p></li>)}</ul></section>;
-    case "compare": if (b.look === "scale" && b.leftList?.length <= 5 && b.rightList?.length <= 5) return <section id={id} className={cls}>{head}<Scale left={b.left} right={b.right} leftList={b.leftList} rightList={b.rightList} stop={b.stop} /></section>;
+    case "pairs": return <section id={id} className={cls}>{head}{b.look === "lit" ? <LitRows items={items} /> : <ul className="bgl">{items.map((x, i) => <li key={i}><h3>{x.h}</h3><p>{x.text}</p></li>)}</ul>}</section>;
+    case "compare": if (b.look === "scale" && b.leftList?.length <= 5 && b.rightList?.length <= 5) return <section id={id} className={cls}>{head}<Scale left={b.left} right={b.right} leftList={b.leftList} rightList={b.rightList} stop={b.stop} msgs={b.msgs} /></section>;
       return <section id={id} className={cls}><h2 className="h2" style={{ marginBottom: "clamp(36px, 4vw, 56px)" }}>{b.title}</h2><div className="ntx"><div><h3 className="h3">{b.left}</h3><Ticks list={b.leftList} /></div><div><h3 className="h3">{b.right}</h3><Ticks list={b.rightList} no /></div></div></section>;
     case "split": return <section id={id} className={`${cls} ac`}><div><h2 className="h2">{b.title}</h2>{b.intro && <p className="lead" style={{ marginTop: 20 }}>{b.intro}</p>}</div><div>{b.text && <p className="lead">{b.text}</p>}{b.look === "chat" && b.points?.length === 4 ? <Ready points={b.points} /> : <Ticks list={b.points} />}<Buttons list={b.buttons} /></div></section>;
     case "steps": return <section id={id} className={cls}>{head}{b.look === "climb" && items.length === 4 ? <Climb items={items} pics={b.pics} /> : <ol className="st4">{items.map((x, i) => <li key={i}><h3 className="h3">{x.h}</h3><p>{x.text}</p></li>)}</ol>}</section>;
-    case "stats": return b.title ? <section id={id} className={cls}>{head}<div className="nm">{items.map((x, i) => <div key={i}><b>{x.n}</b><p>{x.text}</p></div>)}</div></section> : <div id={id} className="cfx">{items.map((x, i) => <div key={i}><b>{x.n}</b><p>{x.text}</p></div>)}</div>;
-    case "faq": return <section id={id} className={`${cls} sp2`}><div><h2 className="h2">{b.title}</h2>{b.intro && <p className="lead" style={{ margin: "18px 0 28px", maxWidth: "24em" }}>{b.intro}</p>}<Buttons list={b.buttons} from={1} style={{ marginTop: b.intro ? 0 : undefined }} /></div><Faq items={b.items} name={`f-${b.id}`} /></section>;
+    case "stats": if (b.look === "live") return <section id={id} className={cls}>{b.title ? head : <h2 className="vh">In numbers</h2>}<LiveNumbers items={items as any} /></section>;
+      return b.title ? <section id={id} className={cls}>{head}<div className="nm">{items.map((x, i) => <div key={i}><b>{x.n}</b><p>{x.text}</p></div>)}</div></section> : <div id={id} className="cfx">{items.map((x, i) => <div key={i}><b>{x.n}</b><p>{x.text}</p></div>)}</div>;
+    case "faq": return <section id={id} className={cls}>{head}<ChatFaq items={b.items} name={`f-${b.id}`} art={b.art || art} ask={b.buttons?.[0]?.href} /></section>;
     case "answer": return <section id={id} className={`${cls} fdx`}><div><h2 className="h2" style={{ marginBottom: 24 }}>{b.title}</h2><p className="lead quick">{b.answer}</p><Html html={b.html} className="rt lead" /><Buttons list={b.buttons} /></div>{b.facts?.length > 0 && <dl className="fx0">{b.facts.map((f: any, i: number) => <div key={i}><dt>{f.k}</dt><dd>{f.href ? <A href={f.href}>{f.v}</A> : f.v}</dd></div>)}</dl>}</section>;
     case "richText": return <section id={id} className={cls}>{b.title && <h2 className="h2" style={{ marginBottom: 28 }}>{b.title}</h2>}<Html html={b.html} /></section>;
     case "mediaText": return <section id={id} className={`${cls} mt ${b.side === "left" ? "mtl" : ""}`}><div>{b.title && <h2 className="h2" style={{ marginBottom: 24 }}>{b.title}</h2>}<Html html={b.html} /><Buttons list={b.buttons} /></div>{b.image && <img {...pic(b.image, "(max-width: 860px) 100vw, 50vw")} alt={b.alt} loading="lazy" decoding="async" />}</section>;
+    case "zoomPicture": return <section id={id} className={cls}><ZoomPicture b={b} /></section>;
+    case "roleDemo": return <section id={id} className={cls}><RoleDemo b={b} /></section>;
+    case "counterDemo": return <section id={id} className={cls}><CounterDemo b={b} /></section>;
     case "stack": return <section id={id} className={cls}>{head}<ul className="bgl">{b.groups.map((g: any, i: number) => <li key={i}><h3>{g.h}</h3><p>{g.items.join(", ")}</p></li>)}</ul></section>;
     case "plugin": return <section id={id} className={`${cls} pfs`}><div className="pf">{b.image ? <A className="bn" href={b.buttons?.[0]?.href}><img src={b.image} alt={b.alt || b.title} width={1389} height={448} loading="lazy" decoding="async" /></A> : <span />}<div><h2 className="h2">{b.title}</h2><p className="lead" style={{ marginTop: 18 }}>{b.text}</p><Buttons list={b.buttons} from={1} /></div></div></section>;
     case "topicList": return <section id={id} className={cls}>{head}<div className="tp0">{every.filter((x) => x.type === "topic").map((x) => <A key={x.id} className="card" href={x.path}><Art k={x.data.art} className="i3" /><h3 className="h3">{x.data.name}</h3><p>{x.data.tip}</p></A>)}{b.askTitle && <A className="card ink" href="/contact/"><Art k="chat" className="i3" /><h3 className="h3">{b.askTitle}</h3><p>{b.askText}</p></A>}</div></section>;
@@ -108,5 +110,5 @@ function One({ b, every, s, crumb }: { b: Block } & Ctx) {
 }
 export function Blocks({ blocks, ...c }: { blocks?: Block[] } & Ctx) {
   let first = true;
-  return <>{(blocks ?? []).filter((b) => !b.hidden).map((b) => { const crumb = first ? c.crumb : undefined; first = false; return <One key={b.id} b={b} every={c.every} s={c.s} crumb={crumb} />; })}</>;
+  return <>{(blocks ?? []).filter((b) => !b.hidden).map((b) => { const crumb = first ? c.crumb : undefined; first = false; return <One key={b.id} b={b} every={c.every} s={c.s} crumb={crumb} art={c.art} />; })}</>;
 }
