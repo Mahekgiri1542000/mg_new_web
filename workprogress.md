@@ -17,7 +17,7 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Keep a safe copy of `AUTH_SECRET` from the Hostinger settings. Without it, saved messages can't be read | Owner |
 | Submit `https://mahekgiri.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools | Owner |
 | Strengthen the domain against fake email: change the DMARC record from `p=none` to `p=quarantine`. WordPress no longer sends from this domain | Owner's yes |
-| Delete the 11 "TEST please delete" entries | Owner's yes |
+| Delete the 12 "TEST please delete" entries | Owner's yes |
 | Optional: sign in to the Hostinger connector | Owner |
 
 ## Log
@@ -26,7 +26,7 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 - Google PageSpeed on the live home page before this update: SEO, accessibility and best practices 100, speed 62 on phones and 60 on computers.
 - Cause: devices without a graphics card drew the 3D blocks with the main processor, which froze the page for seconds. They now get a picture of each shape instead. Everyone else keeps the 3D. The check runs in the background.
-- Local speed after the fix: 89 on phones, 99 on computers.
+- Google PageSpeed on live after the fix: home page 100 on phones and 98 on computers, Shopify page 96 on phones.
 - `www.mahekgiri.com` now forwards to `mahekgiri.com`, so search engines see one address.
 - York Chutes has a real case study, written only from what its website shows.
 - Six blog topic pages have more questions and answers. Topic, services, work and places pages have clearer main headings. The privacy page has a full search description.
