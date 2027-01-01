@@ -43,8 +43,7 @@ export async function proxy(req: NextRequest) {
     return res;
   }
   const admin = /^\/admin(\/|$)/i.test(path);
-  // The same page as any other missing address, so it gives nothing away.
-  if (admin && !gateOpen(req.cookies.get(GATE_COOKIE)?.value)) return NextResponse.rewrite(new URL("/page-not-found/", req.url), { headers: { "Cache-Control": "no-store" } });
+  const shut = admin && !gateOpen(req.cookies.get(GATE_COOKIE)?.value);
 
   if (!["GET", "HEAD", "POST", "OPTIONS"].includes(req.method)) return plain("Not allowed", 405);
   if (req.method === "POST" && !admin) {
@@ -53,13 +52,15 @@ export async function proxy(req: NextRequest) {
   }
 
   const dev = process.env.NODE_ENV !== "production", nonce = btoa(crypto.randomUUID());
-  const script = admin
+  const script = admin && !shut
     ? `'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`
     : `'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`;
   const csp = [
     "default-src 'self'", `script-src ${script}`, "script-src-attr 'none'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self'",
     `connect-src 'self'${dev ? " ws:" : ""}`, "object-src 'none'", "frame-src 'none'", "worker-src 'self'", "manifest-src 'self'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
   ].join("; ");
+  // The same page and the same script rules as any other missing address.
+  if (shut) return NextResponse.rewrite(new URL("/page-not-found/", req.url), { headers: { "Cache-Control": "no-store", "Content-Security-Policy": csp } });
   const h = new Headers(req.headers);
   if (admin) { h.set("x-nonce", nonce); h.set("content-security-policy", csp); }
   const res = NextResponse.next({ request: { headers: h } });
