@@ -17,12 +17,18 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Add street address and Google Business Profile link in Settings | Owner |
 | List other Indian cities really served, then add pages for them | Owner |
 | Keep a safe copy of `AUTH_SECRET` from the Hostinger settings. Without it, saved messages can't be read | Owner |
-| Submit `https://mahekgiri.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools | Owner |
+| Ask Google to read the home and About pages again (Search Console, URL inspection, Request indexing). Google still shows the old WordPress text | Owner |
 | Strengthen the domain against fake email: change the DMARC record from `p=none` to `p=quarantine`. WordPress no longer sends from this domain | Owner's yes |
 | Delete the 12 "TEST please delete" entries | Owner's yes |
 | Optional: sign in to the Hostinger connector | Owner |
 
 ## Log
+
+### 1 January 2027
+
+- Google's AI answer still calls the founder an employee, because it uses its saved copy of the old WordPress home and About pages.
+- The About page now answers "Who is Mahekgiri Gosai (Mahek Giri)?" first, and its search title and description name the founder. The 2024 step no longer reads like a current job.
+- The sitemap was added to Google Search Console by the owner.
 
 ### Words people search for, three new pages (1 January 2027)
 

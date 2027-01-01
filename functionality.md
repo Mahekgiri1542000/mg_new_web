@@ -87,6 +87,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 - Bing and other IndexNow search engines are told when a page is published or changed
 - One address for the whole site: `www` forwards to the main address
 - Structured data for the person, business, services, articles, questions and breadcrumbs
+- The About page says who the founder is in its search title, first answer and structured data
 - Country versions (hreflang) for the US, UK, India, Canada, Australia and UAE
 - Direct answers at the top of service, location and blog pages
 - Related guides and related services on every service page, related projects on every project page, chosen automatically
