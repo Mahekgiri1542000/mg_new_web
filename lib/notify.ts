@@ -59,12 +59,12 @@ async function byPush(topic: string, title: string, text: string) {
 }
 
 /** Sends to one channel or to all that are on. One failing channel never stops the others. */
-async function deliver(a: Alerts, only: AlertKind | null, m: { title: string; text: string; short: string; posts: Omit<Post, "from">[] }) {
+async function deliver(a: Alerts, only: AlertKind | null, m: { title: string; /** For the push service, which others could read. Never a name. */ pushTitle?: string; text: string; short: string; posts: Omit<Post, "from">[] }) {
   const from = (await getSettings()).business.name;
   const jobs: [AlertKind, () => Promise<unknown>][] = [
     ["email", async () => { for (const x of m.posts) await byEmail(a.email, { ...x, from: x.auto ? from : `${from} website` }); }],
     ["telegram", () => telegram(a.telegram.token, "sendMessage", { chat_id: a.telegram.chat, text: `${m.title}\n\n${m.text}`.slice(0, 4000), link_preview_options: { is_disabled: true } })],
-    ["push", () => byPush(a.push.topic, m.title, m.short)],
+    ["push", () => byPush(a.push.topic, m.pushTitle ?? m.title, m.short)],
   ];
   const out: LastAlert = {};
   await Promise.all(jobs.filter(([k]) => (only ? k === only : a[k].on)).map(async ([k, go]) => {
@@ -76,7 +76,7 @@ async function deliver(a: Alerts, only: AlertKind | null, m: { title: string; te
 }
 export async function notifyLead(d: Lead, page = "") {
   const text = [`Name: ${d.name}`, d.email && `Email: ${d.email}`, d.company && `Company: ${d.company}`, ...Object.entries(d.extra ?? {}).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`), "", d.message].filter((x) => x !== undefined && x !== "").join("\n"), a = await loadAlerts(), s = await getSettings();
-  const out = await deliver(a, null, { title: line(`${d.form}: ${d.kinds.join(", ") || d.name}`).slice(0, 180), text, short: "Someone sent a message on your website. Open the admin to read it.", posts: [{ mail: teamMail(d, s, page), to: a.email.to, reply: d.email ? { name: line(d.name), address: d.email } : undefined }] });
+  const out = await deliver(a, null, { title: line(`${d.form}: ${d.kinds.join(", ") || d.name}`).slice(0, 180), pushTitle: `New message: ${line(d.form)}`.slice(0, 180), text, short: "Someone sent a message on your website. Open the admin to read it.", posts: [{ mail: teamMail(d, s, page), to: a.email.to, reply: d.email ? { name: line(d.name), address: d.email } : undefined }] });
   // The thank-you email. At most two a day to one address, so the form can't be used to flood someone.
   if (a.email.on && s.emails.on && d.email && /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(d.email) && (await allow(`reply:${sha(d.email.toLowerCase())}`, 2, 864e5)))
     await byEmail(a.email, { mail: visitorMail(d, s), from: s.business.name, to: d.email, reply: { name: s.business.name, address: s.business.email || a.email.to }, auto: true }).catch((e) => console.error("The thank-you email failed:", e?.message));
