@@ -61,10 +61,10 @@ export const DEFAULTS: Settings = {
     { group: "Growth and care", label: "Care, speed and backups", note: "Updates, monitoring and fast pages", href: "/services/#care", art: "bolt", points: ["Updates tested on staging", "Backups with MG True Backup", "Speed and Core Web Vitals fixes"] },
   ],
   menuWork: [
-    { label: "York Chutes Ltd.", note: "Chutes and ventilation, Ontario", href: "/work/york-chutes/", image: "/work/york-chutes.jpg" },
-    { label: "Focus North Academy", note: "Tutoring academy, Toronto", href: "/work/focusnorthacademy-com/", image: "/work/focus-north-academy.jpg" },
-    { label: "Seraphim Supercars", note: "Luxury car rental, Miami", href: "/work/seraphimsupercars-com/", image: "/work/seraphim-supercars.jpg" },
-    { label: "Futur Immobilier", note: "Real estate, Québec", href: "/work/futurimmobilier-ca/", image: "/work/futur-immobilier.jpg" },
+    { label: "York Chutes Ltd.", note: "Chutes and ventilation, Ontario", href: "/work/york-chutes/", image: "/work/york-chutes.webp" },
+    { label: "Focus North Academy", note: "Tutoring academy, Toronto", href: "/work/focusnorthacademy-com/", image: "/work/focus-north-academy.webp" },
+    { label: "Seraphim Supercars", note: "Luxury car rental, Miami", href: "/work/seraphimsupercars-com/", image: "/work/seraphim-supercars.webp" },
+    { label: "Futur Immobilier", note: "Real estate, Québec", href: "/work/futurimmobilier-ca/", image: "/work/futur-immobilier.webp" },
   ],
   menuText: {
     note: "Not sure which one you need?", helpLabel: "Tell us the problem", helpHref: "/contact/",

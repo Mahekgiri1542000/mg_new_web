@@ -88,6 +88,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 - One address for the whole site: `www` forwards to the main address
 - Structured data for the person, business, services, articles, questions and breadcrumbs
 - Separate service pages for AI agents, n8n, AI chatbots, AEO and GEO, each with direct answers and its own search title
+- Website pictures come in two sizes, and each device loads the one it needs
 - The About page says who the founder is in its search title, first answer and structured data
 - Country versions (hreflang) for the US, UK, India, Canada, Australia and UAE
 - Direct answers at the top of service, location and blog pages

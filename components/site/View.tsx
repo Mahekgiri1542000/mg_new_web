@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { pic } from "@/lib/pics";
 import type { Item } from "@/lib/content";
 import type { Settings } from "@/lib/settings";
 import { hasHero } from "@/lib/schema";
@@ -41,7 +42,7 @@ export function View({ i, every, s }: { i: Item; every: Item[]; s: Settings }) {
     const like = similarWork(i, every), craft = every.find((x) => x.type === "service" && x.slug === (/elementor/i.test(`${i.title} ${d.stack} ${d.what}`) ? "elementor-divi" : /next\.js/i.test(d.stack ?? "") ? "custom-cms" : "wordpress-development"));
     const facts = [["Client", d.clientName], ["Industry", d.cat], ["Place", d.place], ["Role", d.role], ["Built with", d.stack]].filter((x) => x[1]);
     body = <article><section className="phs"><div><Crumbs i={i} every={every} /><h1 className="h1">{i.title}</h1></div><div><p className="lead quick">{d.what}</p>{d.url && <div className="cta"><a href={d.url} className="btn" rel="noopener">Visit {d.host} <Arr /></a></div>}</div></section>
-      {d.image && <div className="pimg"><img src={d.image} alt={d.alt || `Home page of ${d.host}`} fetchPriority="high" /></div>}
+      {d.image && <div className="pimg"><img {...pic(d.image, "95vw")} alt={d.alt || `Home page of ${d.host}`} fetchPriority="high" /></div>}
       {(d.problem?.length > 0 || facts.length > 0) && <section className="inv s fdx"><div>{d.problem?.length > 0 && <><h2 className="h2" style={{ marginBottom: 24 }}>The problem</h2>{d.problem.map((x: string, n: number) => <p key={n} className="lead">{x}</p>)}</>}</div>{facts.length > 0 && <dl className="fx0">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}</section>}
       {d.steps?.length > 0 && <section className="s"><Head title="The approach" /><ol className="apr">{d.steps.map((x: string, n: number) => <li key={n}><b aria-hidden="true">{n + 1}</b><p>{x}</p></li>)}</ol></section>}
       <Blocks blocks={d.blocks} {...c} />

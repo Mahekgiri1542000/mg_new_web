@@ -1,4 +1,5 @@
 import { A, Arr, Art, Buttons } from "./A";
+import { pic } from "@/lib/pics";
 import { Scene } from "./Scene";
 
 type Card = { h?: string; text?: string; art?: string; href?: string; link?: string; size?: string; scene?: string; say?: string[] };
@@ -64,7 +65,7 @@ export const Gates = ({ items }: { items: { h?: string; text?: string; icon?: st
 const Ico = ({ d }: { d: string }) => <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true"><path d={d} /></svg>;
 /** Websites as tall strips. One is open, and the next one opens by itself, on hover or with the arrows. */
 export const Showcase = ({ sites, buttons }: { sites: { name: string; line: string; image: string; alt: string; href: string }[]; buttons?: { label: string; href: string }[] }) => <Scene kind="showcase" className="x-sw" n={sites.length}>
-  <ul className="x-sw-l">{sites.map((x, i) => <li key={i} className="x-sp"><div className="x-sp-i"><img src={x.image} alt={x.alt} loading="lazy" decoding="async" /></div><div className="x-sp-c"><div><b>{x.name}</b><span>{x.line}</span></div><A href={x.href} aria-label={`Visit website: ${x.name}`}>Visit website<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" /></svg></A></div><button type="button" className="x-sp-b" aria-label={`Show ${x.name}`}><span>{x.name}</span></button><i className="x-sp-p" /></li>)}</ul>
+  <ul className="x-sw-l">{sites.map((x, i) => <li key={i} className="x-sp"><div className="x-sp-i"><img {...pic(x.image, "(max-width: 860px) 90vw, 70vw")} alt={x.alt} loading="lazy" decoding="async" /></div><div className="x-sp-c"><div><b>{x.name}</b><span>{x.line}</span></div><A href={x.href} aria-label={`Visit website: ${x.name}`}>Visit website<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" /></svg></A></div><button type="button" className="x-sp-b" aria-label={`Show ${x.name}`}><span>{x.name}</span></button><i className="x-sp-p" /></li>)}</ul>
   <div className="x-sw-n"><button type="button" className="x-sw-a" aria-label="Previous website"><Ico d="M12 4L6 10l6 6" /></button><button type="button" className="x-sw-a" aria-label="Next website"><Ico d="M8 4l6 6-6 6" /></button><button type="button" className="x-sw-a x-sw-z" aria-label="Pause"><Ico d="M7 4v12M13 4v12" /></button>{buttons?.[0] && <A className="btn" href={buttons[0].href}>{buttons[0].label} <Arr /></A>}</div>
 </Scene>;
 

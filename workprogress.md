@@ -27,6 +27,8 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ### 1 January 2027
 
+- New, sharper pictures for the 14 websites that have one: 1920 px wide instead of about 1040, taken from the live sites without pop-ups. A smaller copy is used on phones, in the menu and in lists.
+- The 3D wall on the Work page no longer drops to half resolution.
 - Added the GUJ Patolas case study (custom online store and shop management) to Work, with cards on the Work, custom CRM and SaaS pages. It says clearly that the store is not launched yet.
 - Checks passed: 81 pages and 122 links with no broken ones.
 - Added five service pages for worldwide searches: AI agent development, n8n automation, AI chatbots, AEO and GEO. They are linked from the services, AI and SEO pages and from each other.

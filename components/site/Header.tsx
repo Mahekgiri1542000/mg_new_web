@@ -1,4 +1,5 @@
 "use client";
+import { small } from "@/lib/pics";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { A, Arr, Art, Chev, Mark, Word } from "./A";
@@ -14,8 +15,8 @@ function ServicesPanel({ services, text, all }: Pick<Panels, "services" | "text"
     <div className="mg-b"><span>{text.note}</span>{text.helpLabel && <A href={text.helpHref}>{text.helpLabel} <Arr /></A>}<A href={all}>See all services <Arr /></A></div></div>;
 }
 function WorkPanel({ work, text, all }: Pick<Panels, "work" | "text"> & { all: string }) {
-  return <div className={`mg ${text.caseTitle ? "mg-w" : "mg-w1"}`}>{text.caseTitle && <A className="mg-cs" href={text.caseHref}>{text.caseImage && <img src={text.caseImage} alt="" decoding="async" />}<span><small>{text.caseMeta}</small><b>{text.caseTitle}</b><span className="mg-go">{text.caseLink} <Arr /></span></span></A>}
-    <div className="mg-s"><h3>{text.workTitle}</h3><ul>{work.map((x, i) => <li key={i}><A href={x.href}><span className="mg-t">{x.image && <img src={x.image} alt="" decoding="async" />}</span><b>{x.label}</b><small>{x.note}</small></A></li>)}</ul></div>
+  return <div className={`mg ${text.caseTitle ? "mg-w" : "mg-w1"}`}>{text.caseTitle && <A className="mg-cs" href={text.caseHref}>{text.caseImage && <img src={small(text.caseImage)} alt="" decoding="async" />}<span><small>{text.caseMeta}</small><b>{text.caseTitle}</b><span className="mg-go">{text.caseLink} <Arr /></span></span></A>}
+    <div className="mg-s"><h3>{text.workTitle}</h3><ul>{work.map((x, i) => <li key={i}><A href={x.href}><span className="mg-t">{x.image && <img src={small(x.image)} alt="" decoding="async" />}</span><b>{x.label}</b><small>{x.note}</small></A></li>)}</ul></div>
     <div className="mg-b"><span>{text.workNote}</span><A href={all}>See all work <Arr /></A></div></div>;
 }
 

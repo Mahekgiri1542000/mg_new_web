@@ -25,7 +25,7 @@ const config: NextConfig = {
       { source: "/:path*", headers },
       { source: "/art/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
       { source: "/scene/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
-      { source: "/work/:file(.*\\.jpg)", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
+      { source: "/work/:file(.*\\.(?:jpg|webp))", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
     ];
   },
 };

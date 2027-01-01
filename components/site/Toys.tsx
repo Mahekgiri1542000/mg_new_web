@@ -1,4 +1,5 @@
 "use client";
+import { big, pic, small } from "@/lib/pics";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { A, Arr, Art, Buttons, Go, Tick, Ticks } from "./A";
 import { useScene } from "./Scene";
@@ -134,9 +135,9 @@ export function ServiceStack({ items }: { items: { h: string; key: string; text:
 export type Site = { host: string; what: string; cat: string; image: string; path: string; url: string };
 /** The wall fills the name, industry and link below it, so React leaves those three alone after the first draw. */
 export function WorkWall({ sites }: { sites: Site[] }) {
-  const pics = sites.filter((x) => x.image), first = pics[0], [root] = useScene("ring", { sites: pics.map((x) => ({ img: x.image, host: x.host, cat: x.cat, url: x.url || x.path })), go: (u) => { if (u.startsWith("/")) window.location.assign(u); else window.open(u, "_blank", "noopener"); } });
+  const pics = sites.filter((x) => x.image), first = pics[0], [root] = useScene("ring", { sites: pics.map((x) => ({ img: x.image, big: big(x.image), small: small(x.image), host: x.host, cat: x.cat, url: x.url || x.path })), go: (u) => { if (u.startsWith("/")) window.location.assign(u); else window.open(u, "_blank", "noopener"); } });
   if (!first) return null;
-  return <section ref={root as any}><div className="gl ring" aria-hidden="true"><div>{pics.slice(0, 3).map((x) => <img key={x.path} src={x.image} alt="" />)}</div></div><div className="rg-b"><b className="rg-n">{first.host}</b><div><span className="rg-c">{first.cat}</span><a className="btn ln rg-u" href={first.url || first.path} rel="noopener">Open the site</a></div></div></section>;
+  return <section ref={root as any}><div className="gl ring" aria-hidden="true"><div>{pics.slice(0, 3).map((x) => <img key={x.path} {...pic(x.image!, "33vw")} alt="" />)}</div></div><div className="rg-b"><b className="rg-n">{first.host}</b><div><span className="rg-c">{first.cat}</span><a className="btn ln rg-u" href={first.url || first.path} rel="noopener">Open the site</a></div></div></section>;
 }
 
 export function WorkIndex({ title, sites, cats }: { title: string; sites: Site[]; cats: string[] }) {
@@ -153,7 +154,7 @@ export function WorkIndex({ title, sites, cats }: { title: string; sites: Site[]
   }, []);
   const list = sites.filter((x) => c === "All" || x.cat === c);
   return <><div className="ix-t"><h2 className="h2">{title}</h2><div className="tabs" role="group" aria-label="Filter by industry">{["All", ...cats].map((n) => <button key={n} type="button" aria-pressed={c === n} onClick={() => setC(n)}>{n}</button>)}</div></div>
-    <ul className="ix" onMouseLeave={() => show.current("")}>{list.map((p) => <li key={p.path}><A href={p.path} onMouseEnter={() => show.current(p.image)}><b>{p.host}</b><span className="w0"><strong>{p.cat}</strong>{p.what}</span>{p.image && <span className="th0"><img src={p.image} alt="" loading="lazy" decoding="async" /></span>}</A></li>)}</ul><div className="pv" ref={pv} aria-hidden="true"><img src={sites.find((x) => x.image)?.image} alt="" loading="lazy" /><span>See the project</span></div></>;
+    <ul className="ix" onMouseLeave={() => show.current("")}>{list.map((p) => <li key={p.path}><A href={p.path} onMouseEnter={() => show.current(small(p.image))}><b>{p.host}</b><span className="w0"><strong>{p.cat}</strong>{p.what}</span>{p.image && <span className="th0"><img src={small(p.image)} alt="" loading="lazy" decoding="async" /></span>}</A></li>)}</ul><div className="pv" ref={pv} aria-hidden="true"><img src={small(sites.find((x) => x.image)?.image)} alt="" loading="lazy" /><span>See the project</span></div></>;
 }
 
 export function WorkMap({ title, intro, places }: { title: string; intro: string; places: { n: string; s: string; la: string; lo: string }[] }) {
