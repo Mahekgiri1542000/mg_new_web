@@ -28,6 +28,8 @@ async function tooBig(req: NextRequest) {
  * every outside script, frame, form target and plugin.
  */
 export async function proxy(req: NextRequest) {
+  // Next.js's own files are only ever read. Anything else sent there is an attempt to get past the limits below.
+  if (/^\/_next\/(static|image)(\/|$)/.test(req.nextUrl.pathname)) return req.method === "GET" || req.method === "HEAD" ? NextResponse.next() : plain("Not allowed", 405);
   let path: string;
   try { path = decodeURIComponent(req.nextUrl.pathname); } catch { return plain("Bad request", 400); }
   // One address for the whole site, so search engines do not see every page twice.
@@ -74,5 +76,4 @@ function publicUrl(req: NextRequest) {
   return host ? `${(req.headers.get("x-forwarded-proto") || req.nextUrl.protocol).replace(/:$/, "").split(",")[0]}://${host}` : req.url;
 }
 
-// Only Next.js's own files skip this. A missing address under /art/ or /favicon… shows a page, so it needs the same limits.
-export const config = { matcher: ["/((?!_next/static/|_next/image/).*)"] };
+// There is no matcher on purpose: an address that skips this file also skips its limits, and actions can be sent to any address.
