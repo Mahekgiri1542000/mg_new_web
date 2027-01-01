@@ -19,11 +19,14 @@ const REDESIGN = process.argv.includes("--redesign"), UPDATE = process.argv.incl
 /** These pages are made of new sections, so they are replaced even when someone edited them. */
 const MAIN = ["home", "about", "contact", "work", "services", "blog", "locations"];
 let added = 0, updated = 0, kept = 0;
+/** Pages added after the launch. Each one is added once, so a page the owner deletes does not come back. */
+const ADDED = ["location/in/rajkot/seo", "location/in/shopify-development", "location/in/ai-agents"];
+const firstTime = async (type: TypeKey, slug: string) => ADDED.includes(`${type}/${slug}`) && !(await one("SELECT key FROM settings WHERE key=?", [`added:${type}/${slug}`]));
 async function put(type: TypeKey, s: Seed, sort: number) {
   const old = await one<any>("SELECT id,title,data,seo,published_at,created_at,updated_at FROM content WHERE type=? AND slug=?", [type, s.slug]);
   const force = REDESIGN && type === "page" && MAIN.includes(s.slug);
   if (old && !force && (!REFRESH || old.created_at !== old.updated_at)) { kept++; return; }
-  if (!old && UPDATE) return;
+  if (!old && UPDATE && !(await firstTime(type, s.slug))) return;
   const now = type === "post" ? (REDESIGN && old?.published_at) || START - sort * 6e4 : Date.now(), T = TYPES[type];
   const data: any = cleanFields(T.fields, s.data);
   if (T.blocks) data.blocks = cleanBlocks((s.data.blocks ?? []).map((b: any, i: number) => ({ ...b, id: `s${i + 1}` })));
@@ -64,6 +67,7 @@ async function main() {
   }
   for (const [i, s] of cases.entries()) await put("work", s, work.length + i);
   if (REDESIGN) await settings();
+  for (const k of ADDED) await run("INSERT OR IGNORE INTO settings(key,value) VALUES(?,?)", [`added:${k}`, JSON.stringify(true)]);
   await run("INSERT OR IGNORE INTO settings(key,value) VALUES('redesign',?)", [JSON.stringify("2026-12-30")]);
   for (const k of ["education", "consulting", "travel", "law", "fintech", "real-estate", "transport", "manufacturing", "health", "automotive", "home-services", "services"]) await run("INSERT OR IGNORE INTO redirects(source,target,created_at) VALUES(?,?,?)", [`/industry/${k}/`, "/work/", Date.now()]);
   console.log(`Added ${added}, updated ${updated}, left ${kept} as they were.`);

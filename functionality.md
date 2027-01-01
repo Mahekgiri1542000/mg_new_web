@@ -84,6 +84,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 
 - Search title, description, share picture and canonical address for every page
 - Automatic share pictures
+- Bing and other IndexNow search engines are told when a page is published or changed
 - One address for the whole site: `www` forwards to the main address
 - Structured data for the person, business, services, articles, questions and breadcrumbs
 - Country versions (hreflang) for the US, UK, India, Canada, Australia and UAE

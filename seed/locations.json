@@ -1,11 +1,11 @@
 [
  {
   "slug": "us",
-  "title": "AI and web agency for US businesses",
+  "title": "Web development and AI agency for US businesses",
   "seo": {
-   "title": "AI and web agency for US businesses | Mahekgiri",
+   "title": "Web Development & AI Agency for US Businesses | Mahekgiri",
    "description": "AI agents, Shopify and WordPress for US businesses from an agency in India. Our founder built live sites in Miami, Houston, Tampa Bay and New York.",
-   "keyword": "AI and web agency for US businesses"
+   "keyword": "web development agency for US businesses"
   },
   "data": {
    "level": "country",
@@ -68,11 +68,11 @@
  },
  {
   "slug": "uk",
-  "title": "AI and web agency for UK businesses",
+  "title": "Web development and AI agency for UK businesses",
   "seo": {
-   "title": "AI and web agency for UK businesses | Mahekgiri",
+   "title": "Web Development & AI Agency for UK Businesses | Mahekgiri",
    "description": "AI agents, Shopify and WordPress for UK businesses and agencies. Working hours that cover your morning, with UK GDPR and accessibility built in.",
-   "keyword": "AI and web agency for UK businesses"
+   "keyword": "web development agency for UK businesses"
   },
   "data": {
    "level": "country",
@@ -135,11 +135,11 @@
  },
  {
   "slug": "in",
-  "title": "AI and web agency in India",
+  "title": "Web development and AI agency in India",
   "seo": {
-   "title": "AI and web agency in India | Mahekgiri",
-   "description": "AI and web agency in India, based in Rajkot, Gujarat: AI agents, Shopify, WordPress, local SEO, Google Ads and automation for Indian businesses.",
-   "keyword": "AI and web agency in India"
+   "title": "Web Development & AI Agency in India | Mahekgiri",
+   "description": "Web development and AI agency in India, based in Rajkot, Gujarat: websites, Shopify stores, AI agents, local SEO and Google Ads for Indian businesses.",
+   "keyword": "web development agency in India"
   },
   "data": {
    "level": "country",
@@ -221,11 +221,11 @@
  },
  {
   "slug": "ca",
-  "title": "AI and web agency for Canadian businesses",
+  "title": "Web development and AI agency for Canadian businesses",
   "seo": {
-   "title": "AI and web agency for Canadian businesses | Mahekgiri",
+   "title": "Web Development & AI Agency for Canadian Businesses",
    "description": "AI, Shopify and web agency for Canadian businesses. Our founder built live sites in Toronto, Burlington and Québec, including bilingual EN / FR.",
-   "keyword": "AI and web agency for Canadian businesses"
+   "keyword": "web development agency for Canadian businesses"
   },
   "data": {
    "level": "country",
@@ -284,11 +284,11 @@
  },
  {
   "slug": "au",
-  "title": "AI and web agency for Australian businesses",
+  "title": "Web development and AI agency for Australian businesses",
   "seo": {
-   "title": "AI and web agency for Australian businesses | Mahekgiri",
+   "title": "Web Development & AI Agency for Australian Businesses",
    "description": "AI agents, Shopify and WordPress for Australian businesses and agencies, from a team in India that shares your afternoon every working day.",
-   "keyword": "AI and web agency for Australian businesses"
+   "keyword": "web development agency for Australian businesses"
   },
   "data": {
    "level": "country",
@@ -374,11 +374,11 @@
  },
  {
   "slug": "ae",
-  "title": "AI and web agency for UAE businesses",
+  "title": "Web development and AI agency for UAE businesses",
   "seo": {
-   "title": "AI and web agency for UAE businesses | Mahekgiri",
+   "title": "Web Development & AI Agency for UAE Businesses | Mahekgiri",
    "description": "AI agents, Shopify and WordPress for businesses in Dubai and across the UAE, from a team in India that shares almost your full working day.",
-   "keyword": "AI and web agency for UAE businesses"
+   "keyword": "web development agency for UAE businesses"
   },
   "data": {
    "level": "country",
@@ -464,18 +464,18 @@
  },
  {
   "slug": "in/rajkot",
-  "title": "AI and web agency in Rajkot",
+  "title": "Web development company in Rajkot",
   "seo": {
-   "title": "AI and web agency in Rajkot | Mahekgiri",
-   "description": "AI and web agency in Rajkot, Gujarat: AI agents, Shopify, WordPress sites, local SEO and Google Ads, with in-person meetings when you need them.",
-   "keyword": "AI and web agency in Rajkot"
+   "title": "Web Development Company in Rajkot | Mahekgiri",
+   "description": "Web development company in Rajkot, Gujarat: WordPress websites, Shopify stores, AI agents, local SEO and Google Ads, with in-person meetings when needed.",
+   "keyword": "web development company in Rajkot"
   },
   "data": {
    "level": "city",
    "place": "Rajkot",
    "country": "IN",
    "art": "bot",
-   "answer": "Mahekgiri is a web and AI agency in Rajkot, Gujarat. Our founder studied here and has built WordPress sites since 2021. We build AI agents, online stores and WordPress sites, run local SEO and manage ads for businesses in Rajkot, with in-person meetings when a project needs one.",
+   "answer": "Mahekgiri is a web development company and AI agency in Rajkot, Gujarat. We build WordPress websites, Shopify stores and AI agents, run local SEO and manage ads. Our founder studied in Rajkot and has built WordPress sites since 2021. We can meet in person when a project needs it.",
    "blocks": [
     {
      "type": "features",
@@ -527,8 +527,32 @@
      ]
     },
     {
-     "type": "faq",
+     "type": "pairs",
      "inv": true,
+     "title": "Services for businesses in Rajkot",
+     "intro": "",
+     "items": [
+      {
+       "h": "WordPress website development",
+       "text": "Company and product websites your own staff can edit. Our founder has worked as a WordPress developer since 2021."
+      },
+      {
+       "h": "Shopify store development",
+       "text": "New stores, theme changes and custom apps, with UPI and card payments through an Indian payment gateway."
+      },
+      {
+       "h": "SEO and Google Maps",
+       "text": "Google Business Profile, local pages and site speed, so customers nearby can find and call you."
+      },
+      {
+       "h": "AI agents and automation",
+       "text": "Assistants that answer common questions, sort enquiries and follow up on WhatsApp, with a person approving what matters."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "inv": false,
      "title": "Questions from Rajkot",
      "items": [
       {
@@ -542,6 +566,14 @@
       {
        "q": "Can you improve our Google ranking in Rajkot?",
        "a": "We can improve what ranking depends on: your Business Profile, local pages, speed and structured data. Google decides the final position."
+      },
+      {
+       "q": "How much does a website cost in Rajkot?",
+       "a": "It depends on the number of page types, the design and features such as payments or booking. Send us a short brief and we reply with a written scope and a fixed price before any work starts."
+      },
+      {
+       "q": "How do I choose a web development company in Rajkot?",
+       "a": "Open websites they have built and try them on your phone. Ask who will do the work, who owns the domain, hosting and code, and what happens after launch. Get the scope and price in writing."
       }
      ]
     }
@@ -550,11 +582,11 @@
  },
  {
   "slug": "in/ahmedabad",
-  "title": "AI and web agency for Ahmedabad",
+  "title": "Web development and AI agency for Ahmedabad",
   "seo": {
-   "title": "AI and web agency for Ahmedabad | Mahekgiri",
-   "description": "AI and web agency for businesses in Ahmedabad: AI agents, Shopify, WordPress, SEO and automation from Rajkot, with visits when a project needs it.",
-   "keyword": "AI and web agency for Ahmedabad"
+   "title": "Web Development & AI Agency for Ahmedabad | Mahekgiri",
+   "description": "Web development for businesses in Ahmedabad: websites, Shopify, AI agents, SEO and automation from Rajkot, with visits when a project needs it.",
+   "keyword": "web development for Ahmedabad"
   },
   "data": {
    "level": "city",
@@ -1189,6 +1221,274 @@
       }
      ],
      "inv": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "in/rajkot/seo",
+  "title": "SEO company in Rajkot",
+  "seo": {
+   "title": "SEO Company in Rajkot: Local SEO & AI Search | Mahekgiri",
+   "description": "SEO company in Rajkot for local businesses, shops and manufacturers: Google Business Profile, local pages, site speed and AI search.",
+   "keyword": "SEO company in Rajkot"
+  },
+  "data": {
+   "level": "service",
+   "place": "Rajkot",
+   "country": "IN",
+   "service": "seo",
+   "art": "seo",
+   "answer": "Mahekgiri is a web agency in Rajkot that does SEO for local businesses. We work on the things that bring calls and visits: your Google Business Profile, pages for the services people search for, a fast website, and clear answers that Google and AI tools can quote.",
+   "blocks": [
+    {
+     "type": "steps",
+     "inv": true,
+     "title": "What we fix first",
+     "intro": "Each step builds on the one before it.",
+     "items": [
+      {
+       "h": "Google Business Profile",
+       "text": "Claim the profile, choose the right main category, and add services, hours and real photos."
+      },
+      {
+       "h": "Matching details",
+       "text": "Use the same name, address and phone number on your website, Maps, Justdial and IndiaMART."
+      },
+      {
+       "h": "Service pages",
+       "text": "Write one useful page for each service people in Rajkot search for."
+      },
+      {
+       "h": "Speed on phones",
+       "text": "Make pages load quickly on mobile data, so visitors stay long enough to call."
+      }
+     ]
+    },
+    {
+     "type": "pairs",
+     "inv": false,
+     "title": "SEO for the way Rajkot does business",
+     "intro": "",
+     "items": [
+      {
+       "h": "Shops and clinics",
+       "text": "Most customers search nearby and look at the map first. The profile, photos and real reviews matter most."
+      },
+      {
+       "h": "Manufacturers and exporters",
+       "text": "Buyers search by product, size and material, often from other states or countries. Each product range needs its own clear page."
+      },
+      {
+       "h": "English, Hindi and Gujarati",
+       "text": "People mix languages when they search. We check real searches before we choose the words on a page."
+      },
+      {
+       "h": "AI answers",
+       "text": "Short, direct answers and structured data help Google's AI answers and ChatGPT understand what you do."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "inv": true,
+     "title": "SEO questions from Rajkot",
+     "items": [
+      {
+       "q": "How long does SEO take in Rajkot?",
+       "a": "Business Profile fixes can show within weeks. Ranking a website for searches with many competitors usually takes months. We show you what changed each month."
+      },
+      {
+       "q": "Can you put us first on Google?",
+       "a": "No one can promise a position, because Google decides it. We improve what it looks at: your profile, your pages, speed, and mentions on other websites."
+      },
+      {
+       "q": "Do I need a website if I already have a Google Business Profile?",
+       "a": "A profile can bring calls on its own. A website helps you appear for more services, gives buyers details they can check, and supports the profile."
+      },
+      {
+       "q": "How do I get more Google reviews?",
+       "a": "Ask happy customers soon after the job and send them your review link. Reply to every review. Never buy reviews, because Google can remove them and restrict the profile."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "in/shopify-development",
+  "title": "Shopify development company in India",
+  "seo": {
+   "title": "Shopify Development Company in India | Mahekgiri",
+   "description": "Shopify development in India: store setup, theme customization, custom apps, UPI payments and AI-ready product data, by an agency in Rajkot.",
+   "keyword": "Shopify development company in India"
+  },
+  "data": {
+   "level": "service",
+   "place": "India",
+   "country": "IN",
+   "service": "shopify",
+   "art": "bag",
+   "answer": "Mahekgiri is a Shopify development agency in Rajkot, India. We set up new stores, customize themes and build apps for Indian businesses, with UPI and card payments through an Indian payment gateway, GST details planned early, and product data that AI shopping tools can read.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "What an Indian Shopify store needs",
+     "items": [
+      {
+       "h": "UPI and cards",
+       "text": "Payments through an Indian gateway opened in your business name."
+      },
+      {
+       "h": "Cash on delivery",
+       "text": "Clear rules for where it is offered, and a check before the order ships."
+      },
+      {
+       "h": "GST details",
+       "text": "Tax settings and invoice details agreed with your accountant before launch."
+      },
+      {
+       "h": "Fast on phones",
+       "text": "Light pages and small pictures for shoppers on mobile data."
+      }
+     ]
+    },
+    {
+     "type": "pairs",
+     "inv": false,
+     "title": "What we build on Shopify",
+     "intro": "",
+     "items": [
+      {
+       "h": "New stores",
+       "text": "Theme, products, collections, shipping and payments, set up and tested with real orders before launch."
+      },
+      {
+       "h": "Theme customization",
+       "text": "New sections and product pages that match your brand and that your team can edit."
+      },
+      {
+       "h": "Custom apps",
+       "text": "For rules the app store does not cover, such as special pricing or a link to your stock system."
+      },
+      {
+       "h": "Moving to Shopify",
+       "text": "Products, customers and page addresses moved from WooCommerce or another platform, with redirects for the old links."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "inv": true,
+     "title": "Shopify questions from India",
+     "items": [
+      {
+       "q": "How much does a Shopify store cost in India?",
+       "a": "Shopify charges a monthly plan, and apps can add to it. Our work is a separate one-time price that depends on design, number of product types and custom features. You get it in writing first."
+      },
+      {
+       "q": "Can Shopify take UPI payments in India?",
+       "a": "Yes. UPI works through an Indian payment gateway connected to your store. The gateway account is opened in your business name."
+      },
+      {
+       "q": "Shopify or WooCommerce: which is better in India?",
+       "a": "Shopify is simpler to run because hosting and security are included. WooCommerce gives more control and has no platform fee, but someone has to look after it. We build both."
+      },
+      {
+       "q": "Can you work with a store we already have?",
+       "a": "Yes. We can fix speed, change the theme, replace costly apps or add features without starting again."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "in/ai-agents",
+  "title": "AI agent development company in India",
+  "seo": {
+   "title": "AI Agent Development Company in India | Mahekgiri",
+   "description": "AI agent development in India for small businesses: chat and WhatsApp assistants, n8n workflows and GoHighLevel, with a person approving key steps.",
+   "keyword": "AI agent development company in India"
+  },
+  "data": {
+   "level": "service",
+   "place": "India",
+   "country": "IN",
+   "service": "ai-solutions",
+   "art": "bot",
+   "answer": "Mahekgiri builds AI agents for small and mid-size businesses in India. An agent can answer common questions, sort enquiries, prepare drafts and update your CRM, using tools such as n8n and GoHighLevel. A person in your team approves anything that matters.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "Good first jobs for an AI agent",
+     "items": [
+      {
+       "h": "Answer enquiries",
+       "text": "Reply to common questions on your website or WhatsApp, day and night."
+      },
+      {
+       "h": "Sort leads",
+       "text": "Read each enquiry, note what the person wants and send it to the right team member."
+      },
+      {
+       "h": "Prepare documents",
+       "text": "Draft a quotation, order or reply from your own price list for a person to check."
+      },
+      {
+       "h": "Follow up",
+       "text": "Remind leads who went quiet, and stop as soon as they answer."
+      }
+     ]
+    },
+    {
+     "type": "pairs",
+     "inv": false,
+     "title": "How we keep it safe and useful",
+     "intro": "",
+     "items": [
+      {
+       "h": "One job first",
+       "text": "We start with one weekly task that is easy to check. You see if it helps before you spend more."
+      },
+      {
+       "h": "A person decides",
+       "text": "Prices, refunds and orders wait for approval. The agent prepares, your team confirms."
+      },
+      {
+       "h": "Your data stays limited",
+       "text": "The agent only gets access to what its job needs, with consent in line with India's data protection law."
+      },
+      {
+       "h": "English, Hindi and Gujarati",
+       "text": "The assistant can reply in the language the customer writes in. We test real questions in each one before launch."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "inv": true,
+     "title": "AI agent questions from India",
+     "items": [
+      {
+       "q": "How much does an AI agent cost in India?",
+       "a": "There is a one-time price to build it and a monthly cost for the AI model and tools, which depends on how much it is used. We estimate both in writing before work starts."
+      },
+      {
+       "q": "Can an AI agent work on WhatsApp?",
+       "a": "Yes, through the official WhatsApp Business Platform. It needs a business account and approved message templates for messages you send first."
+      },
+      {
+       "q": "What is the difference between n8n and an AI agent?",
+       "a": "n8n moves information between tools in fixed steps. An AI agent reads, decides and writes inside those steps. Most useful systems combine the two."
+      },
+      {
+       "q": "Is it right for a very small business?",
+       "a": "Only if a task repeats often. If you get a few enquiries a week, a good form and a saved reply may be enough, and we will tell you so."
+      }
+     ]
     }
    ]
   }

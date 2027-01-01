@@ -3,6 +3,7 @@ import { randomBytes, randomInt } from "node:crypto";
 import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { revalidatePath } from "next/cache";
+import { tellSearch } from "@/lib/indexnow";
 import { cookies } from "next/headers";
 import { after } from "next/server";
 import { redirect } from "next/navigation";
@@ -200,6 +201,7 @@ export async function saveItem(x: Input): Promise<Result> {
       id = (await run("INSERT INTO content(type,slug,title,status,sort,data,seo,author_id,published_at,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)", [type, slug, title, status, s!.n, JSON.stringify(data), JSON.stringify(seo), u.id, pub, now, now])).id;
     }
     await log(u, `${old ? "Updated" : "Created"} ${T.one}${status === "published" ? "" : " (draft)"}`, title); refresh();
+    if (status === "published" && pub! <= now && !seo.noindex) after(() => tellSearch([pathOf(type, slug)]));
     return yes(status === "published" ? (pub! > now ? "Scheduled." : "Published.") : "Draft saved.", { id, at: now, slug, status });
   });
 }

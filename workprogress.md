@@ -8,6 +8,8 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 | Task | Waiting on |
 |---|---|
+| Create the Google Business Profile, ask clients for reviews, and correct the Clutch profile (team size and services) | Owner |
+| Add the website link to the MG True Backup plugin header | Owner |
 | Upload one picture in the live admin and check that it shows | Owner |
 | Read and approve the text the design did not include: service, country, city and privacy pages, and the blog guides | Owner |
 | Confirm experience: the new design says "4+ years", the old WordPress site says "5+ years" | Owner |
@@ -21,6 +23,14 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Optional: sign in to the Hostinger connector | Owner |
 
 ## Log
+
+### Words people search for, three new pages (1 January 2027)
+
+- Checked Google: we are first for "mahekgiri", but Google still shows the old WordPress text. For "web development company in Rajkot" the map, an AI answer and directories come first.
+- Country and city pages now use the words people search for, such as "web development company in Rajkot".
+- New pages: SEO company in Rajkot, Shopify development company in India, AI agent development company in India. 75 pages in total.
+- Bing and other IndexNow engines are told at once when a page is published. Google does not use this; it needs Search Console.
+- A list of free places for real backlinks, with text to paste, was given to the owner. Each needs the owner's own account.
 
 ### Speed and search check on mahekgiri.com (1 January 2027)
 
