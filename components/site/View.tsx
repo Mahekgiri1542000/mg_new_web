@@ -38,7 +38,7 @@ export function View({ i, every, s }: { i: Item; every: Item[]; s: Settings }) {
       {d.faq?.length > 0 && <section className="inv s sp2"><div><h2 className="h2">Quick answers</h2><p className="lead" style={{ marginTop: 16 }}>{d.faq.length === 2 ? "Two questions" : "Questions"} people ask about {d.name === "WordPress" ? "WordPress sites" : d.name}.</p></div><Faq items={d.faq} name="topic" /></section>}</>;
   } else if (i.type === "work" && !hasHero(d.blocks)) {
     const sites = sitesOf(every), next = sites[(sites.findIndex((x) => x.id === i.id) + 1) % Math.max(1, sites.length)];
-    const like = similarWork(i, every), craft = every.find((x) => x.type === "service" && x.slug === (/elementor/i.test(`${i.title} ${d.stack} ${d.what}`) ? "elementor-divi" : "wordpress-development"));
+    const like = similarWork(i, every), craft = every.find((x) => x.type === "service" && x.slug === (/elementor/i.test(`${i.title} ${d.stack} ${d.what}`) ? "elementor-divi" : /next\.js/i.test(d.stack ?? "") ? "custom-cms" : "wordpress-development"));
     const facts = [["Client", d.clientName], ["Industry", d.cat], ["Place", d.place], ["Role", d.role], ["Built with", d.stack]].filter((x) => x[1]);
     body = <article><section className="phs"><div><Crumbs i={i} every={every} /><h1 className="h1">{i.title}</h1></div><div><p className="lead quick">{d.what}</p>{d.url && <div className="cta"><a href={d.url} className="btn" rel="noopener">Visit {d.host} <Arr /></a></div>}</div></section>
       {d.image && <div className="pimg"><img src={d.image} alt={d.alt || `Home page of ${d.host}`} fetchPriority="high" /></div>}

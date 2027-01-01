@@ -29,7 +29,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Moving logo | The logo builds itself when a page opens, moves every 6 seconds and jumps when pointed at. It stays still for visitors who prefer less motion |
 | Step builds | Each step of "How a project runs" has a small build that grows |
 | 3D scenes | Home, Shopify and about stories that change while scrolling. A still picture is shown to visitors who prefer less motion. Devices without a graphics card get still pictures, so the page stays fast |
-| Work | 3D wall, industry filter, globe with clients, and a case study for each site |
+| Work | 3D wall, industry filter, globe with clients, a case study for each site, and longer case studies (GUJ Patolas online store, GoHighLevel automation) |
 | Follow-up simulator | On the GoHighLevel case study: visitors play a lead and see what the automation does |
 | Locations | Country, city and local service pages, each listing every service |
 | Every service, anywhere | Pick a country to see all services, local time and shared hours |

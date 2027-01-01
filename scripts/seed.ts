@@ -20,7 +20,7 @@ const REDESIGN = process.argv.includes("--redesign"), UPDATE = process.argv.incl
 const MAIN = ["home", "about", "contact", "work", "services", "blog", "locations"];
 let added = 0, updated = 0, kept = 0;
 /** Pages added after the launch. Each one is added once, so a page the owner deletes does not come back. */
-const ADDED = ["location/in/rajkot/seo", "location/in/shopify-development", "location/in/ai-agents", "service/ai-agent-development", "service/n8n-automation", "service/ai-chatbot-development", "service/aeo", "service/geo"];
+const ADDED = ["location/in/rajkot/seo", "location/in/shopify-development", "location/in/ai-agents", "service/ai-agent-development", "service/n8n-automation", "service/ai-chatbot-development", "service/aeo", "service/geo", "work/guj-patolas-online-store"];
 const firstTime = async (type: TypeKey, slug: string) => ADDED.includes(`${type}/${slug}`) && !(await one("SELECT key FROM settings WHERE key=?", [`added:${type}/${slug}`]));
 async function put(type: TypeKey, s: Seed, sort: number) {
   const old = await one<any>("SELECT id,title,data,seo,published_at,created_at,updated_at FROM content WHERE type=? AND slug=?", [type, s.slug]);

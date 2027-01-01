@@ -20,12 +20,15 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Ask Google to read the home and About pages again (Search Console, URL inspection, Request indexing). Google still shows the old WordPress text | Owner |
 | Strengthen the domain against fake email: change the DMARC record from `p=none` to `p=quarantine`. WordPress no longer sends from this domain | Owner's yes |
 | Delete the 12 "TEST please delete" entries | Owner's yes |
+| Send the GUJ Patolas address after its launch, so the case study can link to it | Owner |
 | Optional: sign in to the Hostinger connector | Owner |
 
 ## Log
 
 ### 1 January 2027
 
+- Added the GUJ Patolas case study (custom online store and shop management) to Work, with cards on the Work, custom CRM and SaaS pages. It says clearly that the store is not launched yet.
+- Checks passed: 81 pages and 122 links with no broken ones.
 - Added five service pages for worldwide searches: AI agent development, n8n automation, AI chatbots, AEO and GEO. They are linked from the services, AI and SEO pages and from each other.
 - Checks passed: 80 pages and 116 links with no broken ones, and the new pages on phone and computer with no accessibility or width problems.
 - Google's AI answer still calls the founder an employee, because it uses its saved copy of the old WordPress home and About pages.

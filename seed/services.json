@@ -607,8 +607,23 @@
      "inv": false
     },
     {
-     "type": "faq",
+     "type": "caseCard",
      "inv": true,
+     "meta": "Case study: custom online store",
+     "title": "One system for the online store and the shop counter",
+     "text": "GUJ Patolas, a handwoven textile business, gets a store in 3 languages, staff roles and QR stock in one admin panel. Built by our founder.",
+     "buttons": [
+      {
+       "label": "Read the case study",
+       "href": "/work/guj-patolas-online-store/"
+      }
+     ],
+     "image": "/work/guj-patolas-dashboard.webp",
+     "alt": "Open the GUJ Patolas case study"
+    },
+    {
+     "type": "faq",
+     "inv": false,
      "title": "Common questions",
      "intro": "Anything else? Just send a message.",
      "items": [
@@ -750,8 +765,23 @@
      "inv": false
     },
     {
-     "type": "faq",
+     "type": "caseCard",
      "inv": true,
+     "meta": "Case study: custom online store",
+     "title": "One system for the online store and the shop counter",
+     "text": "GUJ Patolas, a handwoven textile business, gets a store in 3 languages, staff roles and QR stock in one admin panel. Built by our founder.",
+     "buttons": [
+      {
+       "label": "Read the case study",
+       "href": "/work/guj-patolas-online-store/"
+      }
+     ],
+     "image": "/work/guj-patolas-home.webp",
+     "alt": "Open the GUJ Patolas case study"
+    },
+    {
+     "type": "faq",
+     "inv": false,
      "title": "Common questions",
      "intro": "Anything else? Just send a message.",
      "items": [
