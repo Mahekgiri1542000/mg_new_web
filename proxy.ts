@@ -13,13 +13,21 @@ function tooMuch(req: NextRequest) {
   if (sent.size < 50_000 || sent.has(ip)) sent.set(ip, n);
   return n > PER_MINUTE;
 }
+/** Some requests do not say how big they are, so those are counted. */
+async function tooBig(req: NextRequest) {
+  const said = req.headers.get("content-length");
+  if (said !== null) return !(Number(said) <= BIGGEST);
+  if (!req.body) return false;
+  const r = req.body.getReader(); let n = 0;
+  for (;;) { const { done, value } = await r.read(); if (done) return false; if ((n += value.byteLength) > BIGGEST) { r.cancel().catch(() => {}); return true; } }
+}
 
 /**
  * Admin pages render per request, so they get a strict Content Security Policy with a one-time
  * nonce. Public pages are cached for speed, so a nonce is not possible there; they still block
  * every outside script, frame, form target and plugin.
  */
-export function proxy(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   let path: string;
   try { path = decodeURIComponent(req.nextUrl.pathname); } catch { return plain("Bad request", 400); }
   // One address for the whole site, so search engines do not see every page twice.
@@ -40,8 +48,8 @@ export function proxy(req: NextRequest) {
 
   if (!["GET", "HEAD", "POST", "OPTIONS"].includes(req.method)) return plain("Not allowed", 405);
   if (req.method === "POST" && !admin) {
-    if (Number(req.headers.get("content-length")) > BIGGEST) return plain("Too large", 413);
     if (tooMuch(req)) return plain("Too many requests. Try again in a minute.", 429);
+    if (await tooBig(req)) return plain("Too large", 413);
   }
 
   const dev = process.env.NODE_ENV !== "production", nonce = btoa(crypto.randomUUID());
