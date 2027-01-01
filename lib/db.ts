@@ -1,5 +1,5 @@
 import { createClient, type Client, type InValue } from "@libsql/client";
-import { mkdirSync } from "node:fs";
+import { chmodSync, mkdirSync } from "node:fs";
 import path from "node:path";
 
 const SCHEMA = [
@@ -40,6 +40,8 @@ function open(): Promise<Client> {
     const c = createClient({ url, authToken: process.env.DATABASE_TOKEN || undefined });
     if (url.startsWith("file:")) { await c.execute("PRAGMA busy_timeout=8000"); await c.execute("PRAGMA secure_delete=ON"); } // deleted and replaced text is wiped from the file
     for (const s of SCHEMA) await c.execute(s);
+    // Shared hosting: only this account may open the database file.
+    if (url.startsWith("file:")) try { chmodSync(url.slice(5).split("?")[0], 0o600); } catch (e) { console.error("The database file's permissions could not be tightened:", (e as Error).message); }
     // Columns added after the first release.
     const cols = (await c.execute("PRAGMA table_info(users)")).rows.map((x) => String(x.name));
     if (!cols.includes("backup")) await c.execute("ALTER TABLE users ADD COLUMN backup TEXT NOT NULL DEFAULT '[]'").catch((e) => { if (!/duplicate/i.test(String(e))) throw e; });
