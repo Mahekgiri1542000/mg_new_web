@@ -82,6 +82,9 @@ export async function allow(key: string, max: number, windowMs: number) {
 }
 export const clearHits = (key: string) => run("DELETE FROM hits WHERE key=?", [key]);
 
+/** The activity log holds names and network addresses, so it is not kept longer than a year. */
+const KEEP_ACTIVITY = 365 * 864e5;
 export async function audit(user: string | null, action: string, detail = "", ip = "") {
+  if (Math.random() < 0.05) await run("DELETE FROM audit WHERE created_at<?", [Date.now() - KEEP_ACTIVITY]);
   await run("INSERT INTO audit(user_name,action,detail,ip,created_at) VALUES(?,?,?,?,?)", [user, action, detail.slice(0, 300), ip, Date.now()]);
 }

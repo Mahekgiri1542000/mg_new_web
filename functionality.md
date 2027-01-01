@@ -72,7 +72,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Settings | Business details, footer, search and AI access |
 | Chat helper settings | In Settings: switch it on or off, change the first message and suggested questions, and add your own answers |
 | People | Add people with an email and an optional username, change roles, reset sign-in and turn off access |
-| Activity | Record of sign-ins and changes |
+| Activity | Record of sign-ins and changes, kept for 12 months |
 | My account | Username, password, two-step sign-in, backup codes and signed-in devices |
 
 ## Roles
