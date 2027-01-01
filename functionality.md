@@ -28,7 +28,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 | AI shopping chat | A look for four ticks on Shopify: a product answer fills in step by step |
 | Moving logo | The logo builds itself when a page opens, moves every 6 seconds and jumps when pointed at. It stays still for visitors who prefer less motion |
 | Step builds | Each step of "How a project runs" has a small build that grows |
-| 3D scenes | Home, Shopify and about stories that change while scrolling. A still picture is shown to visitors who prefer less motion |
+| 3D scenes | Home, Shopify and about stories that change while scrolling. A still picture is shown to visitors who prefer less motion. Devices without a graphics card get still pictures, so the page stays fast |
 | Work | 3D wall, industry filter, globe with clients, and a case study for each site |
 | Follow-up simulator | On the GoHighLevel case study: visitors play a lead and see what the automation does |
 | Locations | Country, city and local service pages, each listing every service |
@@ -84,6 +84,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 
 - Search title, description, share picture and canonical address for every page
 - Automatic share pictures
+- One address for the whole site: `www` forwards to the main address
 - Structured data for the person, business, services, articles, questions and breadcrumbs
 - Country versions (hreflang) for the US, UK, India, Canada, Australia and UAE
 - Direct answers at the top of service, location and blog pages

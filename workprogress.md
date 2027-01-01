@@ -2,7 +2,7 @@
 
 What is done, what is next, and what is waiting on a decision. Newest work goes at the top of the log.
 
-**Status:** live on the test address `early-gray-heron-71.hostingersite.com`. The current WordPress site at `mahekgiri.com` has not been switched yet.
+**Status:** live at `https://mahekgiri.com` since 31 December 2026. The old WordPress site is kept on a temporary Hostinger address. A full backup of it was downloaded and checked.
 
 ## To do
 
@@ -15,14 +15,22 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | Add street address and Google Business Profile link in Settings | Owner |
 | List other Indian cities really served, then add pages for them | Owner |
 | Keep a safe copy of `AUTH_SECRET` from the Hostinger settings. Without it, saved messages can't be read | Owner |
-| Strengthen `mahekgiri.com` against fake email: change the DMARC record from `p=none` to `p=quarantine`, later `p=reject`. The WordPress site also sends as this domain, so check first that its emails pass | After the switch |
-| Set up regular backups of the `mg-data` folder on Hostinger | Owner |
-| Back up WordPress, then switch `mahekgiri.com` to the new site | Owner |
-| Submit the sitemap in Google Search Console and Bing Webmaster Tools | After the switch |
-| Check that `robots.txt` no longer blocks Googlebot. The test address serves its own version that does; ours does not | After the switch |
+| Submit `https://mahekgiri.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools | Owner |
+| Strengthen the domain against fake email: change the DMARC record from `p=none` to `p=quarantine`. WordPress no longer sends from this domain | Owner's yes |
+| Delete the 11 "TEST please delete" entries | Owner's yes |
 | Optional: sign in to the Hostinger connector | Owner |
 
 ## Log
+
+### Speed and search check on mahekgiri.com (1 January 2027)
+
+- Google PageSpeed on the live home page before this update: SEO, accessibility and best practices 100, speed 62 on phones and 60 on computers.
+- Cause: devices without a graphics card drew the 3D blocks with the main processor, which froze the page for seconds. They now get a picture of each shape instead. Everyone else keeps the 3D. The check runs in the background.
+- Local speed after the fix: 89 on phones, 99 on computers.
+- `www.mahekgiri.com` now forwards to `mahekgiri.com`, so search engines see one address.
+- York Chutes has a real case study, written only from what its website shows.
+- Six blog topic pages have more questions and answers. Topic, services, work and places pages have clearer main headings. The privacy page has a full search description.
+- All 72 pages checked: titles, descriptions, headings, picture texts, structured data, links.
 
 ### Email alerts work on live (31 December 2026)
 

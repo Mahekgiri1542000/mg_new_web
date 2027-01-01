@@ -9,6 +9,12 @@ const FH = () => face("--f-head", "Arial"), FB = () => face("--f-sans", "Arial")
 /** True when the visitor or the owner asked for less movement. */
 export const calm = () => { const q = window.matchMedia("(prefers-reduced-motion: reduce)"); return { get matches() { return q.matches || document.documentElement.dataset.motion === "calm"; } }; };
 
+/** Without a graphics card the browser draws 3D with the main processor, which freezes the page for seconds. Those visitors keep the still pictures. Browsers that cannot check in the background get the 3D scene. */
+let card;
+const fast = () => card = card || new Promise((done) => {
+  if (!window.Worker || !window.OffscreenCanvas) return done(true);
+  try { const w = new Worker('/scene/gpu.js'), end = (v) => { clearTimeout(t); w.terminate(); done(v); }, t = setTimeout(() => end(false), 6000); w.onmessage = (e) => end(e.data !== false); w.onerror = () => end(true); } catch { done(true); }
+});
 /** Order of the shapes in `blocks`. */
 const SHAPES = ['mountain', 'robot', 'flow', 'store', 'board', 'logo'];
 /** Block colours for any colour combination. The original black, white and orange keeps the exact tones of the design. */
@@ -27,8 +33,8 @@ stage(root, calm, box, o) {
 let S = null, dead = false, raf = 0, seen = false, p = calm.matches ? 1 : 0, mx = 0, my = 0, t0 = 0, busy = false, kt = 0, hov = false, lt = 0, av = 16, low = 0, tm = 0;
 const ss = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const tick = (t) => { raf = 0; if (dead || !S) return; if (box.__cv && box.__cv.parentNode !== box) box.appendChild(box.__cv); if (!t0) t0 = t; const g = o.goal(t - t0, this.armed && !calm.matches, calm.matches); p += (g - p) * (calm.matches ? 1 : 0.09); if (o.after) o.after(p, this.armed && !calm.matches); S.draw(p, t / 1000, dark(), ss, mx, my, calm.matches, hov); if (!box.dataset.live) box.dataset.live = '1'; if (lt && t - lt < 1500) av += (Math.min(400, t - lt) - av) * 0.12; lt = t; if (low < 2 && av > (low ? 90 : 42)) { low += 1; av = 30; if (S.low) S.low(low); } if (seen && !calm.matches) { if (av > 60) { clearTimeout(tm); tm = setTimeout(go, av); } else raf = requestAnimationFrame(tick); } };
-const go = () => { if (!raf && S && !dead) raf = requestAnimationFrame(tick); }, stop = () => { cancelAnimationFrame(raf); clearTimeout(tm); raf = 0; lt = 0; if (S) S.end(); S = null; delete box.dataset.live; }, bad = () => { busy = false; box.dataset.no = '1'; };
-const start = () => { if (S || busy || dead || !seen || box.dataset.no) return; if (box.getBoundingClientRect().width < 90) return; busy = true; let once = false; this.three(() => { if (once) return; once = true; (document.fonts && document.fonts.load ? document.fonts.load("700 40px " + FH()).catch(() => 0) : Promise.resolve()).then(() => o.make(box, window.THREE)).then((s) => { busy = false; if (dead || !seen) { s.end(); return; } S = s; go(); }).catch(bad); }, bad); };
+const go = () => { if (!raf && S && !dead) raf = requestAnimationFrame(tick); }, stop = () => { cancelAnimationFrame(raf); clearTimeout(tm); raf = 0; lt = 0; if (S) S.end(); S = null; delete box.dataset.live; }, bad = () => { busy = false; box.dataset.no = '1'; if (o.still) o.still(); };
+const start = () => { if (S || busy || dead || !seen || box.dataset.no) return; if (box.getBoundingClientRect().width < 90) return; busy = true; let once = false; fast().then((ok) => { if (dead) return; if (!ok) { bad(); return; } this.three(() => { if (once) return; once = true; (document.fonts && document.fonts.load ? document.fonts.load("700 40px " + FH()).catch(() => 0) : Promise.resolve()).then(() => o.make(box, window.THREE)).then((s) => { busy = false; if (dead || !seen) { s.end(); return; } S = s; go(); }).catch(bad); }, bad); }); };
 const io = new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; clearTimeout(kt); if (seen) { start(); go(); } else kt = setTimeout(stop, 2500); }, { rootMargin: '160px' }); io.observe(box);
 const poll = setInterval(() => { if (!seen) return; if (S && box.getBoundingClientRect().width < 70) stop(); else if (!S) start(); else go(); }, 900);
 const mv = (e) => { const r = box.getBoundingClientRect(); mx = Math.max(-1.6, Math.min(1.6, (e.clientX - r.left) / r.width * 2 - 1)); my = Math.max(-1.6, Math.min(1.6, (e.clientY - r.top) / r.height * 2 - 1)); hov = Math.abs(mx) < 1.1 && Math.abs(my) < 1.1; }; window.addEventListener('pointermove', mv);
@@ -190,11 +196,15 @@ story(root, calm) {
   const ts = Array.from(root.querySelectorAll('.sty-t')), bs = Array.from(root.querySelectorAll('.sty-n button')), n = ts.length, pin = !calm.matches; let at = 0, want = 0;
   const seg = () => Math.max(1, (wrap.offsetHeight - stick.offsetHeight) / Math.max(1, n - 1)), top = () => parseFloat(getComputedStyle(stick).top) || 0;
   const pos = () => Math.max(0, Math.min(n - 1, (top() - wrap.getBoundingClientRect().top) / seg()));
-  const show = (v) => { const i = Math.round(v); ts.forEach((e, j) => { const on = String(i === j); if (e.dataset.on !== on) { e.dataset.on = on; bs[j].setAttribute('aria-current', on); } }); at = i; bs.forEach((b, j) => b.style.setProperty('--f', String(Math.max(0, Math.min(1, v - j + 1))))); };
+  // The still picture of the current shape, for devices that cannot draw the 3D one.
+  const im = document.createElement('img'), fr = root.querySelector('.sty-f'); let flat = false; im.alt = '';
+  const pic = () => { if (!flat || (!at && !im.src && window.innerWidth < 961)) return; const s = this.o.shapes[at], u = `/scene/blocks-${SHAPES.includes(s) ? s : 'mountain'}${dark() ? '' : '-light'}.webp`; if (im.getAttribute('src') !== u) im.src = u; };
+  const still = () => { flat = true; im.onload = () => { if (!im.parentNode) fr.replaceChildren(im); }; pic(); const mo = new MutationObserver(pic); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); this.offs.push(() => mo.disconnect()); };
+  const show = (v) => { const i = Math.round(v); ts.forEach((e, j) => { const on = String(i === j); if (e.dataset.on !== on) { e.dataset.on = on; bs[j].setAttribute('aria-current', on); } }); at = i; bs.forEach((b, j) => b.style.setProperty('--f', String(Math.max(0, Math.min(1, v - j + 1))))); pic(); };
   if (!pin) wrap.dataset.flat = '1'; wrap.dataset.run = '1'; const sc = () => { if (pin) show(pos()); }; show(pin ? pos() : 0);
   window.addEventListener('scroll', sc, { passive: true }); window.addEventListener('resize', sc);
   const ck = bs.map((b, i) => { const f = () => { if (pin) window.scrollTo({ top: window.scrollY + wrap.getBoundingClientRect().top - top() + i * seg(), behavior: 'smooth' }); else { want = i; show(i); } }; b.addEventListener('click', f); return () => b.removeEventListener('click', f); });
-  this.stage(root, calm, box, { make: (b, T) => this.blocks(b, T, this.o.shapes), goal: () => (pin ? pos() : want) });
+  this.stage(root, calm, box, { still, make: (b, T) => this.blocks(b, T, this.o.shapes), goal: () => (pin ? pos() : want) });
   this.offs.push(() => { window.removeEventListener('scroll', sc); window.removeEventListener('resize', sc); ck.forEach((f) => f()); });
 }
 blocks(box, T, names) { const K = this.kit(box, T, 26), N = 168, V = (x, y, z) => new T.Vector3(x, y, z); let sd = 5; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };

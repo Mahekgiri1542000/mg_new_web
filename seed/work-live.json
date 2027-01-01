@@ -356,5 +356,27 @@
    "thedigitalpobox.com ↗",
    "https://thedigitalpobox.com"
   ]
+ },
+ "york-chutes": {
+  "seoTitle": "York Chutes: Contractor Website Case Study | Mahekgiri",
+  "seoDesc": "How a garbage chute, compactor and ventilation contractor in Woodbridge, Ontario got an Elementor website for property managers and builders.",
+  "problem": [
+   "York Chutes and Fans makes, installs and services garbage chutes, compactors and high-rise ventilation from its plant in Woodbridge, Ontario. The family company has worked across the Greater Toronto Area since 1965.",
+   "Its visitors want very different things. A property manager with a jammed chute needs help today. A buyer wants sizes and spec sheets. A builder planning a tower wants to send drawings and get a price.",
+   "One website had to serve all three, explain technical products in plain words, and keep the emergency number easy to find."
+  ],
+  "steps": [
+   "Split the home page into three clear routes: fix a building, buy equipment or build a high-rise.",
+   "Grouped the menu into products, services, projects, about and resources, so each product and repair service has its own page.",
+   "Placed the emergency phone number at the top of the site, and added a way to request a service call online.",
+   "Gave projects their own section, with towers, hotels and hospitals across the region and the number of homes in each.",
+   "Made spec sheets, drawings and fire-rating certificates easy to download for builders and engineers.",
+   "Built the pages in Elementor, so the team can change text and photos in a visual editor."
+  ],
+  "meta": [
+   "case-study",
+   "stack",
+   "WordPress, Elementor"
+  ]
  }
 }

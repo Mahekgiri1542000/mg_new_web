@@ -72,7 +72,7 @@ html.dark{color-scheme:dark}html.light{color-scheme:light}
 .sty[data-pin] .sty-s{top:81px}
 .pg .sty-c{position:absolute;inset:0}
 .sty-f{position:absolute;right:9%;top:50%;width:34%;transform:translateY(-54%)}
-.sty-f svg{display:block;width:100%}
+.sty-f svg{display:block;width:100%}.sty-f img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
 .sty-c[data-live] .sty-f{visibility:hidden}
 .sty-t{position:absolute;left:var(--gx);top:46%;width:min(44%,640px);transform:translateY(-50%);transition:opacity .4s,translate .6s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .sty-t[data-on=false],.sty:not([data-run]) .sty-t~.sty-t{opacity:0;visibility:hidden;translate:0 36px;transition:opacity .25s,translate 0s .3s,visibility 0s .3s}

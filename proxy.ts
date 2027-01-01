@@ -22,6 +22,9 @@ function tooMuch(req: NextRequest) {
 export function proxy(req: NextRequest) {
   let path: string;
   try { path = decodeURIComponent(req.nextUrl.pathname); } catch { return plain("Bad request", 400); }
+  // One address for the whole site, so search engines do not see every page twice.
+  const main = process.env.SITE_URL?.replace(/\/+$/, ""), host = (req.headers.get("x-forwarded-host") || req.headers.get("host") || "").toLowerCase();
+  if (main && host === `www.${new URL(main).host}` && (req.method === "GET" || req.method === "HEAD")) return NextResponse.redirect(main + req.nextUrl.pathname.replace(/^\/{2,}/, "/") + req.nextUrl.search, 308);
   if (path.length > 300 || path.split("/").length > 9 || PROBE.test(path)) return plain("Not found", 404);
 
   const secret = adminPath();
