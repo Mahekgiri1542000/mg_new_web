@@ -18,7 +18,6 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 | List other Indian cities really served, then add pages for them | Owner |
 | Keep a safe copy of `AUTH_SECRET` from the Hostinger settings. Without it, saved messages can't be read | Owner |
 | Ask Google to read the home and About pages again (Search Console, URL inspection, Request indexing). Google still shows the old WordPress text | Owner |
-| Strengthen the domain against fake email: change the DMARC record from `p=none` to `p=quarantine`. WordPress no longer sends from this domain | Owner's yes |
 | Delete the 12 "TEST please delete" entries | Owner's yes |
 | Send the GUJ Patolas address after its launch, so the case study can link to it | Owner |
 | Optional: sign in to the Hostinger connector | Owner |
@@ -28,6 +27,11 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 ### 1 January 2027: maintenance
 
 - Small improvements to request handling, permissions and alerts. Tested on a local copy: 81 pages unchanged, all sign-in, role, upload and form tests passed.
+
+### Hosting upkeep (1 January 2027)
+
+- DMARC changed to `p=quarantine`, so fake email from this domain goes to spam.
+- Updated two plugins on the old WordPress site. It still loads.
 
 ### 1 January 2027
 
