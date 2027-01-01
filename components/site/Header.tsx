@@ -39,7 +39,7 @@ export function Header({ links, services, work, text, word, cta }: { links: Link
       <div className="hx-in"><A className="hx-logo" href="/" aria-label={`${word}, home`}><Mark /><Word>{word}</Word></A>
         <nav className="hx-nav" aria-label="Main">{links.map((l, i) => has(l) ? (
           <div className="hx-dd" key={l.label} onPointerEnter={(e) => { if (e.pointerType === "mouse") enter(i); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") leave(); }}>
-            <button type="button" className={`hx-a ${here(l.href) ? "on" : ""}`} aria-expanded={dd === i} aria-controls={dd === i ? `mg-${i}` : undefined} onClick={(e) => flip(i, e.detail === 0)}>{l.label} <Chev /></button>
+            <A className="hx-a" href={l.href} aria-current={here(l.href)}>{l.label}</A><button type="button" className="hx-a hx-ch" aria-label={`${l.label} menu`} aria-expanded={dd === i} aria-controls={dd === i ? `mg-${i}` : undefined} onClick={(e) => flip(i, e.detail === 0)}><Chev /></button>
             {dd === i && <div id={`mg-${i}`} className="hx-p">{l.menu === "work" ? <WorkPanel work={work} text={text} all={l.href} /> : <ServicesPanel services={services} text={text} all={l.href} />}</div>}
           </div>) : <A key={l.label} className="hx-a" href={l.href} aria-current={here(l.href)}>{l.label}</A>)}</nav>
         <div className="hx-r"><ThemeButton /><A className="hx-cta" href={cta.href}>{cta.label}</A><button type="button" className="hx-ic hx-mb" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><svg width="26" height="26" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d={open ? "M4 4l12 12M16 4L4 16" : "M2 7h16M2 13h16"} /></svg></button></div></div>

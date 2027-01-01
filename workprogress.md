@@ -27,6 +27,8 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ### 1 January 2027
 
+- Website pictures are no longer trimmed at the sides: the 3D wall, project list, hover preview, cards and home slides now follow the shape of each picture.
+- Clicking "Work" or "Services" in the top menu now opens that page. The panel still opens on hover, and the small arrow opens it by keyboard or touch.
 - New, sharper pictures for the 14 websites that have one: 1920 px wide instead of about 1040, taken from the live sites without pop-ups. A smaller copy is used on phones, in the menu and in lists.
 - The 3D wall on the Work page no longer drops to half resolution.
 - Added the GUJ Patolas case study (custom online store and shop management) to Work, with cards on the Work, custom CRM and SaaS pages. It says clearly that the store is not launched yet.
