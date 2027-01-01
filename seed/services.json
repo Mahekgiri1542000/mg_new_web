@@ -1237,5 +1237,727 @@
     }
    ]
   }
+ },
+ {
+  "slug": "ai-agent-development",
+  "title": "AI agent development for small businesses",
+  "seo": {
+   "title": "AI Agent Development Company | Mahekgiri",
+   "description": "AI agent development for small businesses and agencies worldwide: agents that sort leads, draft replies and update your CRM, with a person in control.",
+   "keyword": "AI agent development"
+  },
+  "data": {
+   "name": "AI agent development",
+   "tip": "Agents that finish a job across your tools",
+   "art": "bot",
+   "answer": "Mahekgiri builds custom AI agents for small businesses and agencies worldwide. An AI agent reads what comes in, decides the next step within your rules, and does it in your own tools, such as your inbox, CRM or store. A person approves anything that matters.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "Agents we can build for you",
+     "items": [
+      {
+       "h": "Lead agent",
+       "text": "Reads each enquiry, asks for what is missing, and puts a clear summary in your CRM."
+      },
+      {
+       "h": "Support agent",
+       "text": "Looks up the order or the policy, then drafts the reply for your team to send."
+      },
+      {
+       "h": "Document agent",
+       "text": "Reads invoices, forms or briefs and fills in your system, with unclear values marked."
+      },
+      {
+       "h": "Research agent",
+       "text": "Collects facts from the sources you choose and gives you a short note with links."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "inv": false,
+     "title": "Agent, automation or chatbot?",
+     "intro": "The cheapest tool that does the job is the right one.",
+     "left": "Choose an AI agent when",
+     "leftList": [
+      "The input is messy: emails, notes, documents",
+      "The next step depends on what it says",
+      "The work touches two or more tools",
+      "Someone can check the result quickly"
+     ],
+     "right": "Choose something simpler when",
+     "rightList": [
+      "Every step is always the same. A normal workflow is enough",
+      "People only ask questions. A chatbot is enough",
+      "The job happens a few times a year",
+      "Nobody can say what a correct result looks like"
+     ]
+    },
+    {
+     "type": "pairs",
+     "inv": true,
+     "title": "What is inside an agent we build",
+     "intro": "These parts decide whether an agent is useful after the first week.",
+     "items": [
+      {
+       "h": "A clear job",
+       "text": "One goal, written rules, and a list of things it must never do."
+      },
+      {
+       "h": "The right model",
+       "text": "GPT or Claude, chosen for the job, the price and your privacy needs. It can be replaced later."
+      },
+      {
+       "h": "Your knowledge",
+       "text": "Your prices, policies and examples, kept in one place your team can edit."
+      },
+      {
+       "h": "Limited access",
+       "text": "It can open only the tools and fields its job needs."
+      },
+      {
+       "h": "Approval points",
+       "text": "Money, promises and public messages wait for a person."
+      },
+      {
+       "h": "A record of every step",
+       "text": "You can see what it read, what it decided and what it did."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "inv": false,
+     "title": "From idea to a working agent",
+     "intro": "Four steps, and you can stop after any of them.",
+     "items": [
+      {
+       "h": "Pick one job",
+       "text": "We look at how the work is done today and choose the job with the clearest gain."
+      },
+      {
+       "h": "Write the test first",
+       "text": "You give us real examples with the right answers. They become the exam the agent has to pass."
+      },
+      {
+       "h": "Build and compare",
+       "text": "We run the agent on those examples, show you the mistakes, and fix the rules."
+      },
+      {
+       "h": "Start with approval on",
+       "text": "It works beside your team first. You give it more freedom only when the results earn it."
+      }
+     ]
+    },
+    {
+     "type": "caseCard",
+     "inv": true,
+     "meta": "Case study: real estate follow-up",
+     "title": "No open-house visitor forgotten",
+     "text": "11 connected GoHighLevel workflows follow up buyers and sellers by email and text for a real estate company in the USA. You can try it as a visitor.",
+     "buttons": [
+      {
+       "label": "Try the case study",
+       "href": "/work/gohighlevel-real-estate-automation/"
+      }
+     ],
+     "image": "/scene/board.webp",
+     "alt": "3D board with a form and 11 connected workflows"
+    },
+    {
+     "type": "faq",
+     "inv": false,
+     "title": "Questions about AI agent development",
+     "intro": "Not sure if your job fits? Describe it in two lines and we will tell you.",
+     "items": [
+      {
+       "q": "How much does it cost to build an AI agent?",
+       "a": "It depends on how many tools it touches and how many special cases it has to handle. You get a fixed price in writing for the first version, plus an estimate of the monthly AI usage, before any work starts."
+      },
+      {
+       "q": "Can you build an agent for a company outside India?",
+       "a": "Yes. We work remotely with businesses and agencies in the USA, the UK, Canada, Australia, the UAE and elsewhere. Calls are booked at a time that suits both sides."
+      },
+      {
+       "q": "Who owns the agent?",
+       "a": "You do. The accounts, the workflows, the prompts and the code are in your name, and you get notes that explain how it works."
+      },
+      {
+       "q": "What happens when the AI is wrong?",
+       "a": "Important actions wait for approval, so a wrong draft is corrected, not sent. Each correction is added to the test examples, so the same mistake is caught next time."
+      },
+      {
+       "q": "Do you work white-label for other agencies?",
+       "a": "Yes. We can build under your brand, work in your tools and sign an NDA first."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "n8n-automation",
+  "title": "n8n automation and AI workflows",
+  "seo": {
+   "title": "n8n Automation Agency: AI Workflows & Setup | Mahekgiri",
+   "description": "n8n automation for businesses worldwide: workflows that connect your forms, CRM, store and email, with AI steps, error alerts and full handover.",
+   "keyword": "n8n automation agency"
+  },
+  "data": {
+   "name": "n8n automation",
+   "tip": "Workflows that connect your apps",
+   "art": "plug",
+   "answer": "Mahekgiri sets up n8n automation for businesses and agencies worldwide. n8n is a workflow tool that connects the apps you already use, so data moves between them without copying. We design, build and repair n8n workflows, and add AI steps where reading or writing is needed.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "Workflows people ask for most",
+     "items": [
+      {
+       "h": "Form to CRM",
+       "text": "A new enquiry becomes a contact with its source, and the right person is told."
+      },
+      {
+       "h": "Order to team",
+       "text": "A store order updates the sheet, the stock list and the team chat."
+      },
+      {
+       "h": "Inbox sorting",
+       "text": "AI reads each email, adds a label and prepares a first draft."
+      },
+      {
+       "h": "Weekly report",
+       "text": "Numbers from several tools arrive in one short message."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "inv": false,
+     "title": "n8n, Zapier or Make?",
+     "intro": "All three connect apps. The difference is control, cost and who looks after it.",
+     "left": "n8n fits when",
+     "leftList": [
+      "You run many steps or high volumes",
+      "You want to host it yourself and keep data on your server",
+      "You need custom code or an unusual API",
+      "You want AI agents inside the workflow"
+     ],
+     "right": "Zapier or Make fits when",
+     "rightList": [
+      "You need two or three simple connections",
+      "Nobody wants to think about a server",
+      "Your app has a ready connector there but not in n8n",
+      "You want to change it yourself today"
+     ]
+    },
+    {
+     "type": "pairs",
+     "inv": true,
+     "title": "Built so it keeps working",
+     "intro": "A workflow that fails silently is worse than no workflow.",
+     "items": [
+      {
+       "h": "Error alerts",
+       "text": "If a step fails, you get a message that says which one and why."
+      },
+      {
+       "h": "Safe to run twice",
+       "text": "Repeated events do not create a second invoice or contact."
+      },
+      {
+       "h": "Keys kept private",
+       "text": "Passwords and API keys stay in the n8n credential store, never inside a step."
+      },
+      {
+       "h": "Test copy first",
+       "text": "Changes are tried with sample data before they touch real customers."
+      },
+      {
+       "h": "Clear names and notes",
+       "text": "Each step says what it does, so the next person can follow it."
+      },
+      {
+       "h": "Backups",
+       "text": "Your workflows are exported and saved, so they can be restored."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "inv": false,
+     "title": "How we set up n8n",
+     "intro": "You see something working early.",
+     "items": [
+      {
+       "h": "Draw the flow",
+       "text": "We map what starts it, what should happen, and what can go wrong."
+      },
+      {
+       "h": "Choose the hosting",
+       "text": "n8n Cloud or your own server. We explain the cost and the upkeep of each."
+      },
+      {
+       "h": "Build and break it",
+       "text": "We build the flow, then send bad data on purpose to see how it reacts."
+      },
+      {
+       "h": "Hand it over",
+       "text": "You get the workflow, the notes and a short walk-through in your own account."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "inv": true,
+     "title": "Questions about n8n",
+     "intro": "Already have a workflow that misbehaves? Send us a screenshot of it.",
+     "items": [
+      {
+       "q": "What is n8n used for?",
+       "a": "n8n connects apps and runs steps between them automatically. Common uses are sending form entries to a CRM, syncing orders, sorting email, building reports and running AI agents."
+      },
+      {
+       "q": "Is n8n free?",
+       "a": "The self-hosted community edition is free for your own internal business use, but you pay for the server and its upkeep. n8n Cloud is a paid subscription. AI models are billed separately by their provider."
+      },
+      {
+       "q": "Can you move our Zapier or Make automations to n8n?",
+       "a": "Yes. We list what you have, drop what nobody uses, rebuild the rest in n8n, and run both side by side until the results match."
+      },
+      {
+       "q": "Can you fix an n8n workflow someone else built?",
+       "a": "Yes. We read the error history, find the step that fails, and repair it. You also get a short list of other risks we noticed."
+      },
+      {
+       "q": "Can n8n connect to an app without a ready connector?",
+       "a": "Usually yes, if the app has an API or can send webhooks. We check this before we quote."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ai-chatbot-development",
+  "title": "AI chatbot development for websites and WhatsApp",
+  "seo": {
+   "title": "AI Chatbot Development for Websites & WhatsApp | Mahekgiri",
+   "description": "AI chatbot development for websites and WhatsApp: answers from your own content, lead capture and handover to a person. For businesses worldwide.",
+   "keyword": "AI chatbot development"
+  },
+  "data": {
+   "name": "AI chatbots",
+   "tip": "Answers on your website and WhatsApp",
+   "art": "chat",
+   "answer": "Mahekgiri builds AI chatbots for websites and WhatsApp that answer from your own content. The chatbot replies in plain language, collects the details you need from a new lead, and passes the chat to a person when it is unsure or when the customer asks.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "What a good chatbot does",
+     "items": [
+      {
+       "h": "Answers from your facts",
+       "text": "It uses your pages, prices and policies, not guesses from the internet."
+      },
+      {
+       "h": "Collects leads",
+       "text": "Name, need and contact details reach your inbox or CRM."
+      },
+      {
+       "h": "Speaks their language",
+       "text": "It can reply in the language the visitor writes in."
+      },
+      {
+       "h": "Knows when to stop",
+       "text": "Unusual, upset or urgent? It calls a person."
+      }
+     ]
+    },
+    {
+     "type": "pairs",
+     "inv": false,
+     "title": "Where it can work",
+     "intro": "One set of answers can serve every place your customers write.",
+     "items": [
+      {
+       "h": "Your website",
+       "text": "A small chat button that loads after the page, so it does not slow the site down."
+      },
+      {
+       "h": "WhatsApp",
+       "text": "Through the official WhatsApp Business Platform, with a business number."
+      },
+      {
+       "h": "Your online store",
+       "text": "Product questions, delivery times and returns, with links to the right product."
+      },
+      {
+       "h": "GoHighLevel",
+       "text": "Chat and text replies that book a slot and update the pipeline."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "inv": true,
+     "title": "Do you need an AI chatbot?",
+     "intro": "",
+     "left": "Yes, when",
+     "leftList": [
+      "The same questions arrive every day",
+      "People write in the evening and at weekends",
+      "The answers are already written somewhere",
+      "Slow replies cost you leads"
+     ],
+     "right": "Not yet, when",
+     "rightList": [
+      "You get a few messages a week",
+      "Your prices and rules change daily and live in someone's head",
+      "Most questions need professional advice",
+      "A clear FAQ page would answer them"
+     ]
+    },
+    {
+     "type": "steps",
+     "inv": false,
+     "title": "How we build it",
+     "intro": "The answers matter more than the chat window.",
+     "items": [
+      {
+       "h": "Collect real questions",
+       "text": "We take them from your inbox, chats and calls, not from imagination."
+      },
+      {
+       "h": "Write the source",
+       "text": "We turn your answers into a clean page the chatbot reads from. You can edit it."
+      },
+      {
+       "h": "Test it hard",
+       "text": "We ask wrong, rude and tricky questions, and check that it stays honest."
+      },
+      {
+       "h": "Launch and read",
+       "text": "You see the chats. Questions it could not answer become next week's improvements."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "inv": true,
+     "title": "Questions about AI chatbots",
+     "intro": "You can also try the small helper on this website. It follows fixed answers, so you can feel the difference a real AI chatbot would make.",
+     "items": [
+      {
+       "q": "How is an AI chatbot different from an AI agent?",
+       "a": "A chatbot talks: it answers and collects details. An agent also acts, for example by updating an order or your CRM. Many projects start with a chatbot and add actions later."
+      },
+      {
+       "q": "Will it make up answers?",
+       "a": "Any AI can. We lower the risk by limiting it to your content, telling it to say when it does not know, and testing it with hard questions before launch."
+      },
+      {
+       "q": "Does it work with WordPress and Shopify?",
+       "a": "Yes. It can be added to WordPress, Shopify and most other websites with a small piece of code or a plugin."
+      },
+      {
+       "q": "What does a chatbot cost each month?",
+       "a": "There is the AI usage, which grows with the number of chats, and sometimes a fee for the chat tool or for WhatsApp messages. We estimate it from your real numbers and set a spending limit."
+      },
+      {
+       "q": "Is customer data safe?",
+       "a": "We collect only what the chat needs, tell visitors they are talking to an assistant, and write down which company processes the messages, so you can add it to your privacy notice."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "aeo",
+  "title": "AEO services: answer engine optimization",
+  "seo": {
+   "title": "AEO Services: Answer Engine Optimization | Mahekgiri",
+   "description": "AEO services that help your pages get quoted in Google AI answers, ChatGPT and voice search: clear answers, clean structure and honest tracking.",
+   "keyword": "AEO services"
+  },
+  "data": {
+   "name": "AEO (answer engines)",
+   "tip": "Get your pages quoted in answers",
+   "art": "seo",
+   "answer": "Answer engine optimization (AEO) means writing and structuring your pages so that Google's AI answers, ChatGPT and similar tools can find, understand and quote them. Mahekgiri offers AEO services for businesses worldwide, as a one-time clean-up or as monthly work.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "What AEO work includes",
+     "items": [
+      {
+       "h": "Question research",
+       "text": "The real questions your customers ask, from your inbox, search data and AI tools."
+      },
+      {
+       "h": "Direct answers",
+       "text": "One clear answer near the top of each page, then the details."
+      },
+      {
+       "h": "Clean structure",
+       "text": "Headings, lists, tables and structured data that match what visitors see."
+      },
+      {
+       "h": "Open doors",
+       "text": "Checks that search and AI crawlers you want are allowed to read the page."
+      }
+     ]
+    },
+    {
+     "type": "pairs",
+     "inv": false,
+     "title": "What makes a page easy to quote",
+     "intro": "Answer engines look for a passage they can trust and lift out.",
+     "items": [
+      {
+       "h": "One page, one question",
+       "text": "A page that answers one thing well beats a page that mentions ten."
+      },
+      {
+       "h": "Facts with a source",
+       "text": "Numbers, dates and prices that can be checked, and a name behind the advice."
+      },
+      {
+       "h": "Plain words",
+       "text": "Short sentences that still make sense when read alone."
+      },
+      {
+       "h": "Fresh information",
+       "text": "A real update when the facts change, not only a new date."
+      },
+      {
+       "h": "Visible text",
+       "text": "Key facts are in the page itself, not hidden in a picture or a script."
+      },
+      {
+       "h": "Pages that support each other",
+       "text": "Links that lead from the short answer to the full guide."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "inv": true,
+     "title": "Is AEO worth it for you?",
+     "intro": "",
+     "left": "A good time to start",
+     "leftList": [
+      "Customers ask many questions before they buy",
+      "You have real experience to share",
+      "Your pages are indexed but rarely quoted",
+      "Competitors appear in AI answers and you do not"
+     ],
+     "right": "Fix this first",
+     "rightList": [
+      "Your site is not indexed or is very slow",
+      "Nobody can check or approve the facts",
+      "Your offer is not clear on the page yet"
+     ]
+    },
+    {
+     "type": "steps",
+     "inv": false,
+     "title": "How we work",
+     "intro": "You see what changed and why.",
+     "items": [
+      {
+       "h": "Take a starting picture",
+       "text": "We ask a fixed list of questions in search and AI tools and save who gets quoted."
+      },
+      {
+       "h": "Choose the pages",
+       "text": "We start with questions close to a sale, where you have something useful to say."
+      },
+      {
+       "h": "Rewrite and mark up",
+       "text": "We write the answers with you, then add structure and links."
+      },
+      {
+       "h": "Ask again",
+       "text": "We repeat the same questions every month and show the change, good or bad."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "inv": true,
+     "title": "Questions about AEO",
+     "intro": "Want to know if you are quoted today? Ask us to check a few questions.",
+     "items": [
+      {
+       "q": "What is the difference between AEO and SEO?",
+       "a": "SEO helps a page rank in the list of results. AEO helps a passage from that page become the answer. They share the same base: a fast, clear, trusted page that search engines can read."
+      },
+      {
+       "q": "Can you guarantee a place in Google's AI answers?",
+       "a": "No, and nobody can. Google and the AI companies choose the sources, and the answer can change from one person to the next. We improve the things that are in your control and measure the result."
+      },
+      {
+       "q": "Do I need special code for AI answers?",
+       "a": "No. Google says its normal search guidelines are enough for its AI features. Structured data helps machines read the page, but it does not replace a good answer."
+      },
+      {
+       "q": "How long does AEO take?",
+       "a": "Changes can show within days of a page being read again, but plan for two to three months before you judge the result. New websites usually need longer."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "geo",
+  "title": "GEO services: generative engine optimization",
+  "seo": {
+   "title": "GEO Services: Generative Engine Optimization | Mahekgiri",
+   "description": "GEO services that help ChatGPT, Gemini, Perplexity and Copilot understand and recommend your business: clear facts, real proof and regular checks.",
+   "keyword": "GEO services"
+  },
+  "data": {
+   "name": "GEO (AI recommendations)",
+   "tip": "Be named when people ask AI",
+   "art": "blocks",
+   "answer": "Generative engine optimization (GEO) means helping AI tools such as ChatGPT, Gemini, Perplexity and Copilot understand your business well enough to name it. Mahekgiri offers GEO services for businesses worldwide: consistent facts, real proof on other sites, and regular checks of what AI says about you.",
+   "blocks": [
+    {
+     "type": "features",
+     "inv": true,
+     "title": "What GEO work includes",
+     "items": [
+      {
+       "h": "AI brand check",
+       "text": "What the main AI tools say about you today, and what is wrong or missing."
+      },
+      {
+       "h": "One set of facts",
+       "text": "The same name, services, places and founder on every site and profile."
+      },
+      {
+       "h": "Proof elsewhere",
+       "text": "Real reviews, directory profiles and mentions, because AI tools read more than your website."
+      },
+      {
+       "h": "Clear comparison pages",
+       "text": "Who you are right for, who you are not, and what makes you different."
+      }
+     ]
+    },
+    {
+     "type": "pairs",
+     "inv": false,
+     "title": "Where AI tools get their picture of you",
+     "intro": "Your website is only one source. We work through the others in order of value.",
+     "items": [
+      {
+       "h": "Your own site",
+       "text": "An About page, service pages and case studies that state the facts plainly."
+      },
+      {
+       "h": "Search engines",
+       "text": "Many AI tools search the web before they answer, so normal rankings still matter."
+      },
+      {
+       "h": "Business profiles",
+       "text": "Google Business Profile, LinkedIn and trusted directories in your field."
+      },
+      {
+       "h": "Reviews",
+       "text": "What real customers say, in their own words."
+      },
+      {
+       "h": "Other people's articles",
+       "text": "Guides, interviews and lists that mention you for a good reason."
+      },
+      {
+       "h": "Old information",
+       "text": "Outdated pages and profiles that still describe the business you used to be."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "inv": true,
+     "title": "Honest GEO and the other kind",
+     "intro": "Some offers promise quick tricks. They can harm your name.",
+     "left": "What we do",
+     "leftList": [
+      "Correct wrong facts at their source",
+      "Publish things only you can know",
+      "Ask real customers for real reviews",
+      "Report what AI tools say, with dates"
+     ],
+     "right": "What we refuse",
+     "rightList": [
+      "Invented reviews or awards",
+      "Hidden text written for AI tools",
+      "Hundreds of thin, copied pages",
+      "A promise to be number one in ChatGPT"
+     ]
+    },
+    {
+     "type": "steps",
+     "inv": false,
+     "title": "How we work",
+     "intro": "Start with the picture AI has of you today.",
+     "items": [
+      {
+       "h": "Listen",
+       "text": "We ask the questions your buyers would ask, in several AI tools, and save the answers."
+      },
+      {
+       "h": "Correct",
+       "text": "We fix your site and profiles so that they tell one clear story."
+      },
+      {
+       "h": "Prove",
+       "text": "We plan case studies, reviews and mentions that back up that story."
+      },
+      {
+       "h": "Repeat",
+       "text": "We ask the same questions each month and show what changed."
+      }
+     ]
+    },
+    {
+     "type": "faq",
+     "inv": true,
+     "title": "Questions about GEO",
+     "intro": "Curious what AI says about your business? Send us its name.",
+     "items": [
+      {
+       "q": "What is the difference between AEO and GEO?",
+       "a": "AEO is about a page being quoted as the answer to a question. GEO is about your business being understood and named when someone asks for a recommendation. Most businesses need some of both."
+      },
+      {
+       "q": "How do I get ChatGPT to recommend my business?",
+       "a": "There is no form to fill in and no fixed position to buy. Make your facts clear and consistent, let its search crawler read your site, and earn real reviews and mentions on sites it can find."
+      },
+      {
+       "q": "Why does AI say something wrong about my business?",
+       "a": "Usually it found an old page or profile. We look for the source, correct it where you have access, and ask the site owner where you do not. The AI answer follows later, when it reads the new information."
+      },
+      {
+       "q": "Does an llms.txt file help?",
+       "a": "It is cheap to add and harmless, but there is no good evidence that the big AI tools rely on it. We treat it as an extra, never as the plan."
+      },
+      {
+       "q": "How do you measure GEO?",
+       "a": "We track a fixed list of questions, how often you are named, which sources are used, and visits that come from AI tools. Answers vary, so we look at the trend and not at one reply."
+      }
+     ]
+    }
+   ]
+  }
  }
 ]

@@ -26,6 +26,8 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ### 1 January 2027
 
+- Added five service pages for worldwide searches: AI agent development, n8n automation, AI chatbots, AEO and GEO. They are linked from the services, AI and SEO pages and from each other.
+- Checks passed: 80 pages and 116 links with no broken ones, and the new pages on phone and computer with no accessibility or width problems.
 - Google's AI answer still calls the founder an employee, because it uses its saved copy of the old WordPress home and About pages.
 - The About page now answers "Who is Mahekgiri Gosai (Mahek Giri)?" first, and its search title and description name the founder. The 2024 step no longer reads like a current job.
 - The sitemap was added to Google Search Console by the owner.
