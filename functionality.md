@@ -66,7 +66,7 @@ Everything the website and its admin can do. Update this file whenever a feature
 | Forms | Add, remove, reorder and edit fields, set required answers, and make new forms to place on any page |
 | Form entries | Every submission is stored with all its answers. Search, filter by form, set a status, reply, delete, and export to a spreadsheet |
 | Menus | Edit the main menu, the Services and Work panels with their pictures and text, and both footer lists |
-| Media | Upload pictures, which are resized and converted to WebP |
+| Media | Upload pictures, which are resized and converted to WebP. Authors can describe only their own pictures |
 | Redirects | Send old addresses to new ones. Added automatically when a published address changes |
 | Alerts | Tells you about new messages by Telegram, email or a free phone alert. Super admin only |
 | Settings | Business details, footer, search and AI access |

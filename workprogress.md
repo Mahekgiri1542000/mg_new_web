@@ -25,6 +25,10 @@ What is done, what is next, and what is waiting on a decision. Newest work goes 
 
 ## Log
 
+### 1 January 2027: maintenance
+
+- Small improvements to request handling, permissions and alerts. Tested on a local copy: 81 pages unchanged, all sign-in, role, upload and form tests passed.
+
 ### 1 January 2027
 
 - New design version applied. Each of the 15 website projects has a full page: a 3D screen, the problem, the client's details, needs to press that light up their answers, a map of the site, similar websites and the next project.
