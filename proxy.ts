@@ -65,4 +65,5 @@ function publicUrl(req: NextRequest) {
   return host ? `${(req.headers.get("x-forwarded-proto") || req.nextUrl.protocol).replace(/:$/, "").split(",")[0]}://${host}` : req.url;
 }
 
-export const config = { matcher: ["/((?!_next/static|_next/image|art/|scene/|media/|favicon).*)"] };
+// Only Next.js's own files skip this. A missing address under /art/ or /favicon… shows a page, so it needs the same limits.
+export const config = { matcher: ["/((?!_next/static/|_next/image/).*)"] };
