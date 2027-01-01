@@ -395,6 +395,7 @@ export async function createUser(f: { name: string; email: string; username?: st
   });
 }
 export async function updateUser(id: number, f: { role?: string; active?: boolean }): Promise<Result> {
+  id = Number(id); // the browser decides what it sends, so "1" has to count as 1
   return guard("users", async (u) => {
     if (id === u.id) return no("You can't change your own access. Ask another super admin."); const t = await one<{ email: string; role: string; active: number }>("SELECT email,role,active FROM users WHERE id=?", [Number(id)]); if (!t) return no("Not found.");
     const role = f.role ?? t.role, active = f.active ?? !!t.active; if (!(role in ROLES)) return no("Choose a role.");
@@ -404,6 +405,7 @@ export async function updateUser(id: number, f: { role?: string; active?: boolea
   });
 }
 export async function resetUser(id: number): Promise<Result> {
+  id = Number(id); // the browser decides what it sends, so "1" has to count as 1
   return guard("users", async (u) => {
     if (id === u.id) return no("Use My account to change your own password."); const t = await one<{ email: string }>("SELECT email FROM users WHERE id=?", [Number(id)]); if (!t) return no("Not found.");
     const pw = randomBytes(12).toString("base64url"); await run("UPDATE users SET pass=?,must_change=1,totp=NULL,totp_on=0,backup='[]' WHERE id=?", [await hashPassword(pw), id]); await run("DELETE FROM sessions WHERE user_id=?", [id]); await clearHits(`login:${t.email}`);
@@ -411,6 +413,7 @@ export async function resetUser(id: number): Promise<Result> {
   });
 }
 export async function deleteUser(id: number): Promise<Result> {
+  id = Number(id); // the browser decides what it sends, so "1" has to count as 1
   return guard("users", async (u) => {
     if (id === u.id) return no("You can't delete yourself."); const t = await one<{ email: string; role: string }>("SELECT email,role FROM users WHERE id=?", [Number(id)]); if (!t) return no("Not found.");
     if (t.role === "super_admin" && (await lastSuper(id))) return no("At least one super admin has to stay.");
